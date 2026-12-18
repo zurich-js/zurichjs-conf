@@ -69,7 +69,8 @@ export function LogoMask({
   const maskId = `logo-holes-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const layout = LAYOUTS[layoutId];
   const { x, y, width, height } = layout.viewBox;
-  const pad = bleed ? 6000 : 10;
+  // Bleed only has to cover the hero at scale 1; zooming only enlarges it.
+  const pad = bleed ? 600 : 2;
   const sheet = { x: x - pad, y: y - pad, width: width + pad * 2, height: height + pad * 2 };
   const zurich = LOGO_GLYPHS.filter((g) => !JS_GLYPHS.has(g.id));
   const js = LOGO_GLYPHS.filter((g) => JS_GLYPHS.has(g.id));
@@ -85,7 +86,7 @@ export function LogoMask({
             ? {
                 fillOpacity: live ? 0 : 1,
                 transition: `fill-opacity 500ms ${ease}`,
-                transitionDelay: `${(offset + i) * 50}ms`,
+                transitionDelay: live ? `${(offset + i) * 50}ms` : '0ms',
               }
             : undefined
         }
@@ -130,7 +131,7 @@ export function LogoMask({
       />
       {rows(true)}
       {outline && (
-        <g fill="none" stroke="var(--color-brand-gray-lightest)" strokeOpacity={0.55} strokeWidth={0.3}>
+        <g fill="none" stroke="var(--color-brand-gray-lightest)" strokeOpacity={live ? 0.85 : 0.55} strokeWidth={0.3}>
           {zurich.map((g) => <path key={g.id} d={g.d} />)}
           <g transform={layout.flagJs}>
             <g transform={layout.jsShift}>{js.map((g) => <path key={g.id} d={g.d} />)}</g>

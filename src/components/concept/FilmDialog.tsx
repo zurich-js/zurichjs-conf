@@ -41,7 +41,7 @@ export function FilmDialog({ open, src, posterSrc, title, onClose }: FilmDialogP
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-full bg-brand-black/60 focus-visible:outline-2 focus-visible:outline-brand-yellow-main"
+        className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-brand-black/60 focus-visible:outline-2 focus-visible:outline-brand-yellow-main"
       >
         <X className="size-5" aria-hidden="true" />
         <span className="sr-only">Close film</span>
@@ -51,7 +51,7 @@ export function FilmDialog({ open, src, posterSrc, title, onClose }: FilmDialogP
         controls
         playsInline
         preload="none"
-        poster={posterSrc}
+        poster={open ? posterSrc : undefined}
         className="block aspect-[1280/584] w-full bg-brand-black"
       >
         <source src={src} type="video/mp4" />

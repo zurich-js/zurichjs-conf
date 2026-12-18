@@ -8,9 +8,9 @@ export interface VideoPreview<T extends HTMLElement> {
   rootRef: RefObject<T | null>;
   videoRef: RefObject<HTMLVideoElement | null>;
   handlers: {
-    onPointerEnter: (e: PointerEvent<T>) => void;
-    onPointerLeave: (e: PointerEvent<T>) => void;
-    onFocus: (e: FocusEvent<T>) => void;
+    onPointerEnter: (e: PointerEvent<HTMLElement>) => void;
+    onPointerLeave: (e: PointerEvent<HTMLElement>) => void;
+    onFocus: (e: FocusEvent<HTMLElement>) => void;
     onBlur: () => void;
   };
 }
@@ -18,6 +18,15 @@ export interface VideoPreview<T extends HTMLElement> {
 interface Options {
   /** Also play whenever the element is on screen, on every device. */
   autoplay?: boolean;
+  /**
+   * On touch screens, being in view makes the preview `live` (the hover look).
+   * Set false to play in view but keep the resting look.
+   */
+  liveOnView?: boolean;
+  /** Stop playback regardless of engagement: the film dialog is open, or the viewer paused motion. */
+  suspended?: boolean;
+  /** Keep playing this long after engagement ends, so the video does not freeze mid-transition. */
+  pauseDelay?: number;
 }
 
 /**
@@ -25,20 +34,30 @@ interface Options {
  * with the element (or, with `autoplay`, while it is on screen). Under reduced
  * motion `live` still flips so visuals respond, but the video never plays.
  */
-export function useVideoPreview<T extends HTMLElement>({ autoplay = false }: Options = {}): VideoPreview<T> {
+export function useVideoPreview<T extends HTMLElement>({
+  autoplay = false,
+  liveOnView = true,
+  suspended = false,
+  pauseDelay = 700,
+}: Options = {}): VideoPreview<T> {
   const { shouldAnimate } = useMotion();
   const [live, setLive] = useState(false);
   const [inView, setInView] = useState(false);
   const rootRef = useRef<T>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const playing = live || (autoplay && inView);
+  const playsInView = autoplay || !liveOnView;
+  const playing = !suspended && shouldAnimate && (live || (playsInView && inView));
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (playing && shouldAnimate) video.play().catch(() => undefined);
-    else video.pause();
-  }, [playing, shouldAnimate]);
+    if (playing) {
+      video.play().catch(() => undefined);
+      return;
+    }
+    const timer = window.setTimeout(() => video.pause(), suspended ? 0 : pauseDelay);
+    return () => window.clearTimeout(timer);
+  }, [playing, suspended, pauseDelay]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -49,13 +68,13 @@ export function useVideoPreview<T extends HTMLElement>({ autoplay = false }: Opt
       ([entry]) => {
         const visible = entry.intersectionRatio >= (autoplay ? 0.15 : 0.6);
         setInView(visible);
-        if (!canHover) setLive(visible);
+        if (!canHover && liveOnView) setLive(visible);
       },
       { threshold: [0, 0.15, 0.6, 1] },
     );
     observer.observe(root);
     return () => observer.disconnect();
-  }, [autoplay]);
+  }, [autoplay, liveOnView]);
 
   return {
     live,

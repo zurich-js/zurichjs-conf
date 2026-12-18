@@ -27,16 +27,17 @@ export default function Concept2028Page(): React.JSX.Element {
         <Concept2028Hero
           data={concept2028Data}
           variant={variant}
+          filmOpen={filmOpen}
           onVariantChange={(v) => void setVariant(v)}
           onPlayFilm={playFilm}
         />
         <RewindSection rewind={rewind} posterSrc={media.filmPoster} onPlayFilm={playFilm} />
-        <div id="notify">
-          <ShapedSection shape="straight" variant="dark" compactTop>
-            <SiteFooter showContactLinks />
-          </ShapedSection>
-        </div>
       </main>
+      <div id="notify">
+        <ShapedSection shape="straight" variant="dark" compactTop>
+          <SiteFooter showContactLinks />
+        </ShapedSection>
+      </div>
       <FilmDialog
         open={filmOpen}
         src={media.filmSrc}

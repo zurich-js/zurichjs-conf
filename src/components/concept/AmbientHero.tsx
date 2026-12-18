@@ -2,15 +2,15 @@ import { FilmSticker, Headline, Kicker, LoopVideo, RewindLink, type VariantHeroP
 import { LogoMask } from './LogoMask';
 import { useVideoPreview } from './useVideoPreview';
 
-const sheet = { rest: 0.84, live: 0.72 };
+const sheet = { rest: 0.84, live: 0.8 };
 
 /**
  * C · The whole hero is the film, dimmed. The logo letters cut through the dim
  * layer, so they show the same footage at full brightness. Hovering the logo
  * eases the dim a little.
  */
-export function AmbientHero({ data, header, onPlayFilm }: VariantHeroProps): React.JSX.Element {
-  const { live, rootRef, videoRef, handlers } = useVideoPreview<HTMLElement>({ autoplay: true });
+export function AmbientHero({ data, header, suspended, onPlayFilm }: VariantHeroProps): React.JSX.Element {
+  const { live, rootRef, videoRef, handlers } = useVideoPreview<HTMLElement>({ autoplay: true, suspended });
   const { hero, rewind, media } = data;
 
   return (
@@ -49,13 +49,13 @@ export function AmbientHero({ data, header, onPlayFilm }: VariantHeroProps): Rea
           />
         </button>
         <div className="relative z-10 grid items-end gap-7 md:grid-cols-[1fr_auto_1fr]">
-          <FilmSticker rewind={rewind} onPlayFilm={onPlayFilm} />
-          <div className="md:justify-self-center [&_a]:text-brand-gray-light">
+          <FilmSticker rewind={rewind} onPlayFilm={onPlayFilm} className="md:self-end" />
+          <div className="hidden md:block md:justify-self-center [&_a]:text-brand-gray-light">
             <RewindLink rewind={rewind} />
           </div>
           <Headline
             hero={hero}
-            className="-order-1 text-5xl md:order-none md:justify-self-end md:text-right md:text-[clamp(2.5rem,4.4vw,4.75rem)]"
+            className="-order-1 text-5xl md:order-none md:justify-self-end md:text-right md:text-[clamp(2.5rem,5.2vw,7rem)]"
           />
         </div>
       </div>
