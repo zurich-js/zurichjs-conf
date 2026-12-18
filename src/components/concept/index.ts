@@ -1,8 +1,10 @@
 export { Concept2028Hero } from './Concept2028Hero';
-export type { Concept2028HeroProps } from './Concept2028Hero';
+export type { Concept2028HeroProps, ConceptVariant } from './Concept2028Hero';
 export { FilmDialog } from './FilmDialog';
 export type { FilmDialogProps } from './FilmDialog';
+export { FlagWindow } from './FlagWindow';
+export type { FlagWindowProps } from './FlagWindow';
+export { LogoWindow } from './LogoWindow';
+export type { LogoWindowProps } from './LogoWindow';
 export { RewindSection } from './RewindSection';
 export type { RewindSectionProps } from './RewindSection';
-export { VideoWordmark } from './VideoWordmark';
-export type { VideoWordmarkProps } from './VideoWordmark';

@@ -21,9 +21,11 @@ export const concept2028Data = {
     headline: { lead: 'See you in', accent: '2028.' },
     notifyLabel: 'Get notified',
     notifyHref: '#notify',
-    hint: 'Hover the letters',
-    edgeTab: 'Next up · 2028',
   },
+  variants: [
+    { id: 'logo', label: 'A · Logo window' },
+    { id: 'flag', label: 'B · Flag window' },
+  ],
   rewind: {
     kicker: 'Rewind',
     title: 'How it felt in 2026',
