@@ -185,12 +185,13 @@ export default function App({ Component, pageProps }: AppProps<ExtendedPageProps
     initEasterEgg();
   }, []);
 
-  // Hide NavBar on admin, share (networking), and door pages. Door station is a
-  // single-purpose screen held in one hand; a marketing nav and a shopping cart
-  // are mis-taps waiting to happen.
+  // Hide NavBar on admin, share (networking), door, and design-concept pages.
+  // Door station is a single-purpose screen held in one hand; a marketing nav
+  // and a shopping cart are mis-taps waiting to happen. Concepts bring their own nav.
   const showNavBar =
     !router.pathname.startsWith('/admin') &&
     !router.pathname.startsWith('/share') &&
+    !router.pathname.startsWith('/concept') &&
     !isSensitiveRoute(router.pathname);
   const isPrivateRoute = isPrivateAnalyticsRoute(router.pathname);
   const showGoogleAds = !isPrivateRoute;
