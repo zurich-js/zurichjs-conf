@@ -25,6 +25,9 @@ export const concept2028Data = {
   variants: [
     { id: 'logo', label: 'A · Logo window' },
     { id: 'flag', label: 'B · Flag window' },
+    { id: 'ambient', label: 'C · Ambient' },
+    { id: 'zoom', label: 'D · Zoom-through' },
+    { id: 'diagonal', label: 'E · Diagonal' },
   ],
   rewind: {
     kicker: 'Rewind',
