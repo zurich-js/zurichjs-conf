@@ -16,7 +16,7 @@ import { SEO, eventSchema, organizationSchema, websiteSchema, speakableSchema, g
 import { heroData, scheduleData, sponsorsData, learningData } from '@/data';
 import type { DehydratedState } from '@tanstack/react-query';
 import { getQueryClient } from '@/lib/query-client';
-import { createPrefetch } from '@/lib/prefetch';
+import { createPrefetch, revalidateAfter } from '@/lib/prefetch';
 import { publicSponsorsQueryOptions } from '@/lib/queries/sponsors';
 import { publicSpeakersQueryOptions } from '@/lib/queries/speakers';
 import { ticketPricingQueryOptions } from '@/lib/queries/tickets';
@@ -162,7 +162,7 @@ export default function Home({ blueskyFeed }: HomePageProps) {
 /**
  * Server-side data fetching with prefetch utility
  *
- * All queries use optionalQuery — if any fail or exceed the 1 s timeout,
+ * All queries use optionalQuery — if any fail or exceed the prefetch timeout,
  * the page still renders and the client recovers via useQuery with the
  * same query keys (TanStack Query sees no cached data and refetches).
  *
@@ -203,6 +203,8 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
       dehydratedState: dehydrate(),
       blueskyFeed,
     },
-    revalidate: 86400,
+    revalidate: revalidateAfter(
+      results.slice(0, 3).map((result) => (result.status === 'fulfilled' ? result.value : null)),
+    ),
   };
 };

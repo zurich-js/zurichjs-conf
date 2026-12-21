@@ -10,7 +10,7 @@ import { SectionContainer, ShapedSection, SiteFooter } from '@/components/organi
 import { useTicketPricing } from '@/hooks/useTicketPricing';
 import { analytics } from '@/lib/analytics';
 import { getQueryClient } from '@/lib/query-client';
-import { createPrefetch } from '@/lib/prefetch';
+import { createPrefetch, revalidateAfter } from '@/lib/prefetch';
 import { publicSpeakersQueryOptions } from '@/lib/queries/speakers';
 import { cn } from '@/lib/utils';
 import { Check, ChevronDown, ArrowDownAZ, ArrowUpAZ, ArrowUpDown, Filter } from 'lucide-react';
@@ -402,12 +402,12 @@ export const getStaticProps: GetStaticProps<SpeakersPageProps> = async () => {
   const queryClient = getQueryClient();
   const { optionalQuery, dehydrate } = createPrefetch(queryClient);
 
-  await optionalQuery(publicSpeakersQueryOptions());
+  const speakers = await optionalQuery(publicSpeakersQueryOptions());
 
   return {
     props: {
       dehydratedState: dehydrate(),
     },
-    revalidate: 86400,
+    revalidate: revalidateAfter([speakers]),
   };
 };

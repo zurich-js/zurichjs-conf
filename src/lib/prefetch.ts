@@ -20,12 +20,20 @@ type PrefetchSuccess<TData> = { type: 'data'; data: TData };
 type PrefetchError = { type: 'error'; error: Error };
 type PrefetchResult<TData> = PrefetchSuccess<TData> | PrefetchError;
 
+// Only getStaticProps uses this, so no visitor waits on it. The uncached speakers
+// query takes over a second: a tighter limit caches a page without speakers.
+const DEFAULT_TIMEOUT_MS = 10_000;
+
+/** ISR lifetime for a page: a page missing optional data is retried soon instead of cached for a day. */
+export const revalidateAfter = (results: readonly unknown[]): number =>
+  results.some((result) => result === null) ? 300 : 86_400;
+
 const timeout = (ms: number) =>
   new Promise<never>((_, reject) => {
     setTimeout(() => reject(new Error(`Prefetch timed out after ${ms}ms`)), ms);
   });
 
-export const createPrefetch = (queryClient: QueryClient, timeoutDuration = 1000) => {
+export const createPrefetch = (queryClient: QueryClient, timeoutDuration = DEFAULT_TIMEOUT_MS) => {
   const prefetch = async <
     TQueryFnData = unknown,
     TError = unknown,

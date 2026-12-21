@@ -1,0 +1,404 @@
+[
+  {
+    "path": "/",
+    "canonical": "https://conf.zurichjs.com/",
+    "title": "JavaScript Conference Sept 11 2026 Switzerland | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/about",
+    "canonical": "https://conf.zurichjs.com/about",
+    "title": "About ZurichJS Conference | Team, Venue &amp; Mission | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/blog",
+    "canonical": "https://conf.zurichjs.com/blog",
+    "title": "Blog | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/blog/feed.xml",
+    "canonical": null,
+    "title": "ZurichJS Conf Blog",
+    "noindex": false
+  },
+  {
+    "path": "/blog/how-zurichjs-got-here",
+    "canonical": "https://conf.zurichjs.com/blog/how-zurichjs-got-here",
+    "title": "How ZurichJS got here | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/blog/open-source-needs-community",
+    "canonical": "https://conf.zurichjs.com/blog/open-source-needs-community",
+    "title": "Open source needs community. Community needs open source. | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/blog/welcome-to-zurichjs-conf-2026",
+    "canonical": "https://conf.zurichjs.com/blog/welcome-to-zurichjs-conf-2026",
+    "title": "Welcome to ZurichJS Conf 2026 | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/cfp",
+    "canonical": "https://conf.zurichjs.com/cfp",
+    "title": "Call for Papers | ZurichJS Conf 2026 | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/contact",
+    "canonical": "https://conf.zurichjs.com/contact",
+    "title": "Contact Us | ZurichJS Conference 2026 | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/convince-your-boss",
+    "canonical": "https://conf.zurichjs.com/info/convince-your-boss",
+    "title": "Convince Your Boss | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/faq",
+    "canonical": "https://conf.zurichjs.com/info/faq",
+    "title": "Frequently Asked Questions | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/info/code-of-conduct",
+    "canonical": "https://conf.zurichjs.com/info/code-of-conduct",
+    "title": "Code of Conduct | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/info/privacy-policy",
+    "canonical": "https://conf.zurichjs.com/info/privacy-policy",
+    "title": "Privacy Policy | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/info/refund-policy",
+    "canonical": "https://conf.zurichjs.com/info/refund-policy",
+    "title": "Refund Policy | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/info/terms-of-service",
+    "canonical": "https://conf.zurichjs.com/info/terms-of-service",
+    "title": "Terms of Service | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/llms-full.txt",
+    "canonical": null,
+    "title": null,
+    "noindex": false
+  },
+  {
+    "path": "/llms.txt",
+    "canonical": null,
+    "title": null,
+    "noindex": false
+  },
+  {
+    "path": "/namespace",
+    "canonical": "https://conf.zurichjs.com/namespace",
+    "title": "Namespace Student Sponsorship | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/report-issue",
+    "canonical": "https://conf.zurichjs.com/report-issue",
+    "title": "Report an Issue | ZurichJS Conference 2026 | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/robots.txt",
+    "canonical": null,
+    "title": null,
+    "noindex": false
+  },
+  {
+    "path": "/schedule",
+    "canonical": "https://conf.zurichjs.com/schedule",
+    "title": "Schedule | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/sitemap.xml",
+    "canonical": null,
+    "title": null,
+    "noindex": false
+  },
+  {
+    "path": "/speakers",
+    "canonical": "https://conf.zurichjs.com/speakers",
+    "title": "Speakers | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/alexander-lichter",
+    "canonical": "https://conf.zurichjs.com/speakers/alexander-lichter",
+    "title": "Alexander Lichter | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/arnau-g-mez-farell",
+    "canonical": "https://conf.zurichjs.com/speakers/arnau-g-mez-farell",
+    "title": "Arnau Gómez Farell | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/atila-fassina",
+    "canonical": "https://conf.zurichjs.com/speakers/atila-fassina",
+    "title": "Atila Fassina | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/carmen-huidobro",
+    "canonical": "https://conf.zurichjs.com/speakers/carmen-huidobro",
+    "title": "Carmen Huidobro | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/daniel-afonso",
+    "canonical": "https://conf.zurichjs.com/speakers/daniel-afonso",
+    "title": "Daniel Afonso | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/daniel-noel-davies",
+    "canonical": "https://conf.zurichjs.com/speakers/daniel-noel-davies",
+    "title": "Daniel Noel-Davies | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/daniel-roe",
+    "canonical": "https://conf.zurichjs.com/speakers/daniel-roe",
+    "title": "Daniel Roe | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/debbie-o-brien",
+    "canonical": "https://conf.zurichjs.com/speakers/debbie-o-brien",
+    "title": "Debbie O&#x27;Brien | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/dominik-dorfmeister",
+    "canonical": "https://conf.zurichjs.com/speakers/dominik-dorfmeister",
+    "title": "Dominik Dorfmeister | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/james-garbutt",
+    "canonical": "https://conf.zurichjs.com/speakers/james-garbutt",
+    "title": "James Garbutt | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/kevin-powell",
+    "canonical": "https://conf.zurichjs.com/speakers/kevin-powell",
+    "title": "Kevin Powell | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/mark-erikson",
+    "canonical": "https://conf.zurichjs.com/speakers/mark-erikson",
+    "title": "Mark Erikson | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/matheus-albuquerque",
+    "canonical": "https://conf.zurichjs.com/speakers/matheus-albuquerque",
+    "title": "Matheus Albuquerque | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/philippe-serhal",
+    "canonical": "https://conf.zurichjs.com/speakers/philippe-serhal",
+    "title": "Philippe Serhal | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/ramona-schwering",
+    "canonical": "https://conf.zurichjs.com/speakers/ramona-schwering",
+    "title": "Ramona Schwering | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/salih-g-ler",
+    "canonical": "https://conf.zurichjs.com/speakers/salih-g-ler",
+    "title": "Salih Güler | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/santosh-yadav",
+    "canonical": "https://conf.zurichjs.com/speakers/santosh-yadav",
+    "title": "Santosh Yadav | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/scott-tolinski",
+    "canonical": "https://conf.zurichjs.com/speakers/scott-tolinski",
+    "title": "Scott Tolinski | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/tejas-kumar",
+    "canonical": "https://conf.zurichjs.com/speakers/tejas-kumar",
+    "title": "Tejas Kumar | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/tony-edwards",
+    "canonical": "https://conf.zurichjs.com/speakers/tony-edwards",
+    "title": "Tony Edwards | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/speakers/tracy-lee",
+    "canonical": "https://conf.zurichjs.com/speakers/tracy-lee",
+    "title": "Tracy Lee | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/sponsorship",
+    "canonical": "https://conf.zurichjs.com/sponsorship",
+    "title": "Sponsorship | Partner with ZurichJS Conference 2026 | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks",
+    "canonical": "https://conf.zurichjs.com/talks",
+    "title": "Talks | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/angular-in-the-era-of-autonomous-engineering",
+    "canonical": "https://conf.zurichjs.com/talks/angular-in-the-era-of-autonomous-engineering",
+    "title": "Angular in the Era of Autonomous Engineering | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/artful-defense-let-s-sketch-web-security",
+    "canonical": "https://conf.zurichjs.com/talks/artful-defense-let-s-sketch-web-security",
+    "title": "Artful Defense: Let&#x27;s Sketch Web Security | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/bug-report-in-pull-request-out-agentic-ci-with-playwright",
+    "canonical": "https://conf.zurichjs.com/talks/bug-report-in-pull-request-out-agentic-ci-with-playwright",
+    "title": "Bug Report In, Pull Request Out: Agentic CI with Playwright | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/building-for-the-open-web",
+    "canonical": "https://conf.zurichjs.com/talks/building-for-the-open-web",
+    "title": "Building for the Open Web | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/css-is-eating-javascript",
+    "canonical": "https://conf.zurichjs.com/talks/css-is-eating-javascript",
+    "title": "CSS is eating JavaScript | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/dead-code-shouldn-t-exist-how-we-removed-28k-lines-of-code-one-knip-at-a-time",
+    "canonical": "https://conf.zurichjs.com/talks/dead-code-shouldn-t-exist-how-we-removed-28k-lines-of-code-one-knip-at-a-time",
+    "title": "Dead Code Shouldn’t Exist: How We Removed 28k Lines of Code, One Knip at a Time | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/e18e-friends-live-episode",
+    "canonical": "https://conf.zurichjs.com/talks/e18e-friends-live-episode",
+    "title": "e18e &amp; friends - Live Episode | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/hold-my-beer-from-memory-scanning-to-grpc-in-the-pok-mon-world",
+    "canonical": "https://conf.zurichjs.com/talks/hold-my-beer-from-memory-scanning-to-grpc-in-the-pok-mon-world",
+    "title": "&quot;Hold My Beer&quot;: From Memory Scanning to gRPC in the Pokémon World | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/how-i-made-immer-twice-as-fast-performance-optimization-in-practice",
+    "canonical": "https://conf.zurichjs.com/talks/how-i-made-immer-twice-as-fast-performance-optimization-in-practice",
+    "title": "How I Made Immer Twice as Fast: Performance Optimization in Practice | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/how-to-make-full-stack-frameworks-work-on-a-platform-like-netlify",
+    "canonical": "https://conf.zurichjs.com/talks/how-to-make-full-stack-frameworks-work-on-a-platform-like-netlify",
+    "title": "How to make full-stack frameworks work on a platform like Netlify | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/re-building-a-framework-lessons-community-and-impostor-syndrome",
+    "canonical": "https://conf.zurichjs.com/talks/re-building-a-framework-lessons-community-and-impostor-syndrome",
+    "title": "(Re)building a Framework: Lessons, Community, and Impostor Syndrome | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/taste-designing-ai-products-people-actually-want-to-use",
+    "canonical": "https://conf.zurichjs.com/talks/taste-designing-ai-products-people-actually-want-to-use",
+    "title": "Taste: Designing AI Products People Actually Want to Use | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/talks/the-true-cost-of-ai-coding",
+    "canonical": "https://conf.zurichjs.com/talks/the-true-cost-of-ai-coding",
+    "title": "The True Cost of AI Coding | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/trip-cost",
+    "canonical": "https://conf.zurichjs.com/trip-cost",
+    "title": "Trip Cost Calculator — Estimate Your Total Cost | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/volunteer",
+    "canonical": "https://conf.zurichjs.com/volunteer",
+    "title": "Volunteer | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/workshops",
+    "canonical": "https://conf.zurichjs.com/workshops",
+    "title": "Workshops | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/workshops/ai-inside-your-documents-build-a-next-gen-rich-text-editor-with-tiptap",
+    "canonical": "https://conf.zurichjs.com/workshops/ai-inside-your-documents-build-a-next-gen-rich-text-editor-with-tiptap",
+    "title": "AI inside your documents: build a next-gen rich text editor with Tiptap | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/workshops/building-and-deploying-a-multi-agent-ai-d-d-with-typescript",
+    "canonical": "https://conf.zurichjs.com/workshops/building-and-deploying-a-multi-agent-ai-d-d-with-typescript",
+    "title": "Building and Deploying a Multi-Agent AI D&amp;D with TypeScript | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/workshops/chaos-to-calm-an-advanced-full-stack-guide-to-reliability",
+    "canonical": "https://conf.zurichjs.com/workshops/chaos-to-calm-an-advanced-full-stack-guide-to-reliability",
+    "title": "Chaos to Calm: An Advanced Full-Stack Guide to Reliability | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/workshops/react-internals-and-advanced-performance-patterns",
+    "canonical": "https://conf.zurichjs.com/workshops/react-internals-and-advanced-performance-patterns",
+    "title": "React: Internals and Advanced Performance Patterns | ZurichJS Conf 2026",
+    "noindex": false
+  },
+  {
+    "path": "/workshops/tanstack-query-beyond-the-basics",
+    "canonical": "https://conf.zurichjs.com/workshops/tanstack-query-beyond-the-basics",
+    "title": "TanStack Query - Beyond the Basics | ZurichJS Conf 2026",
+    "noindex": false
+  }
+]

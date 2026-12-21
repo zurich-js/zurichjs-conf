@@ -199,6 +199,12 @@ Netlify setup:
 - **Function limits:** 60 seconds and 6 MB per request or response. The admin badge
   export and apparel reminders ask for 300 seconds and can exceed this.
 
+Before pointing the domain at a new host, check every public URL against it:
+
+```bash
+node scripts/check-public-urls.mjs https://<deployment-url>
+```
+
 Apply database migrations to production Supabase before deploying code that needs them.
 
 ## Contributing
