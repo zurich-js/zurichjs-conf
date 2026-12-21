@@ -205,6 +205,17 @@ Before pointing the domain at a new host, check every public URL against it:
 node scripts/check-public-urls.mjs https://<deployment-url>
 ```
 
+### Archived edition
+
+`src/config/edition.ts` says whether the edition has ended. While `hasEnded` is `true`:
+
+- Public pages, public APIs and social cards read `src/data/editions/2026/` and `public/images/editions/2026/`, not the database.
+- Public checkout, waitlist, student and discount routes answer 410.
+- Admin tools, emails, ticket pages and the Stripe webhook still use the live database.
+
+To open sales for a new edition, set `hasEnded` to `false`. Before that, give the 2026 pages
+their own `/2026/` URLs and redirect the old ones, or the new edition replaces them.
+
 Apply database migrations to production Supabase before deploying code that needs them.
 
 ## Contributing

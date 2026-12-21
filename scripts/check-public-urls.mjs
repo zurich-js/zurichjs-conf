@@ -4,12 +4,15 @@
  *   node scripts/check-public-urls.mjs https://deploy-preview-1--example.netlify.app
  *   node scripts/check-public-urls.mjs https://conf.zurichjs.com --record
  *
- * Each URL must answer 200 with the recorded canonical, title and no new noindex, or
- * redirect permanently, in one hop, to a page that answers 200.
+ * Each URL must answer 200 with the recorded canonical, title and noindex, or redirect
+ * permanently, in one hop, to a page that answers 200. The HTML, before any JavaScript
+ * runs, must include everything under "contains" and must not sell tickets.
+ * Blog posts are dated articles, so they may mention the tickets of their day.
  * --record replaces the baseline's expected values with what the deployment serves now.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 
+const PRODUCTION = 'https://conf.zurichjs.com';
 const BASELINE = new URL('./public-urls.json', import.meta.url);
 const [base, flag] = process.argv.slice(2);
 if (!base) {
@@ -17,22 +20,45 @@ if (!base) {
   process.exit(2);
 }
 
+const SELLS_TICKETS = [
+  /href="\/?#tickets"/,
+  /schema\.org\/(InStock|LimitedAvailability)/,
+  /(get|grab|book) your (vip )?ticket/i,
+  /VIP tickets available/,
+  /early bird tickets\./,
+];
+
+/** Page text and image alt text, without scripts, tags, or React's comment separators. */
+const visibleText = (html) =>
+  html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<img[^>]*? alt="([^"]*)"[^>]*>/g, ' $1 ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
+
 const get = (url) => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(45_000) });
 
 async function inspect(path) {
   const res = await get(new URL(path, base));
   const body = await res.text();
-  const canonical = body.match(/rel="canonical"[^>]*href="([^"]+)"/)?.[1] ?? null;
+  // A preview names itself in its canonicals; production must name production.
+  const canonical =
+    body.match(/rel="canonical"[^>]*href="([^"]+)"/)?.[1].replace(new URL(base).origin, PRODUCTION) ?? null;
   const title = body.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? null;
   const robots = body.match(/name="robots"[^>]*content="([^"]+)"/)?.[1] ?? '';
   return {
     status: res.status,
     location: res.headers.get('location'),
+    body,
     expected: { canonical, title, noindex: robots.includes('noindex') },
   };
 }
 
-async function problemsWith({ path, ...want }) {
+async function problemsWith({ path, contains = [], ...want }) {
   const got = await inspect(path);
   if (got.status === 301 || got.status === 308) {
     const target = new URL(got.location, new URL(path, base));
@@ -40,9 +66,15 @@ async function problemsWith({ path, ...want }) {
     return status === 200 ? [] : [`redirects to ${target.href}, which answers ${status}`];
   }
   if (got.status !== 200) return [`answers ${got.status}`];
-  return Object.keys(got.expected)
-    .filter((key) => got.expected[key] !== want[key])
-    .map((key) => `${key} is ${JSON.stringify(got.expected[key])}, was ${JSON.stringify(want[key])}`);
+  const text = visibleText(got.body);
+  const missing = contains.filter((needle) => !text.includes(needle.replace(/\s+/g, ' ').trim()));
+  return [
+    ...Object.keys(got.expected)
+      .filter((key) => got.expected[key] !== want[key])
+      .map((key) => `${key} is ${JSON.stringify(got.expected[key])}, was ${JSON.stringify(want[key])}`),
+    ...(missing.length > 0 ? [`missing ${missing.length} of ${contains.length}: ${missing.slice(0, 3).join(' | ')}`] : []),
+    ...SELLS_TICKETS.filter((pattern) => !path.startsWith('/blog/') && pattern.test(got.body)).map((pattern) => `sells tickets: ${pattern}`),
+  ];
 }
 
 async function mapInBatches(items, fn, size = 6) {
@@ -56,10 +88,10 @@ async function mapInBatches(items, fn, size = 6) {
 const urls = JSON.parse(await readFile(BASELINE, 'utf8'));
 
 if (flag === '--record') {
-  const recorded = await mapInBatches(urls, async ({ path }) => {
+  const recorded = await mapInBatches(urls, async ({ path, contains }) => {
     const { status, expected } = await inspect(path);
     if (status !== 200) throw new Error(`${path} answers ${status}; the baseline was not changed`);
-    return { path, ...expected };
+    return { path, ...expected, ...(contains && { contains }) };
   });
   await writeFile(BASELINE, `${JSON.stringify(recorded, null, 2)}\n`);
   console.log(`Recorded ${recorded.length} URLs`);
