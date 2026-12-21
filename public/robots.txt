@@ -1,34 +1,110 @@
-# robots.txt for ZurichJS Conf
+# robots.txt for ZurichJS Conference 2026
 # https://conf.zurichjs.com
 
-# AI and search crawlers are named so the invitation is explicit. A crawler obeys only
-# the group that names it, so every agent shares this one set of rules.
+# Default rules for all crawlers
 User-agent: *
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: anthropic-ai
-User-agent: Claude-Web
-User-agent: ClaudeBot
-User-agent: Google-Extended
-User-agent: PerplexityBot
-User-agent: Bingbot
-User-agent: FacebookBot
-User-agent: meta-externalagent
-User-agent: Applebot-Extended
-User-agent: CCBot
-User-agent: cohere-ai
 Allow: /
-Allow: /api/og/
+
+# Disallow admin and transactional pages
 Disallow: /admin
 Disallow: /api/
+# Social card images
+Allow: /api/og/
 Disallow: /cart
 Disallow: /success
 Disallow: /manage-order
 Disallow: /validate/
+
 # Unlisted pages shared by direct link only
 Disallow: /speaker-guide
 Disallow: /speaker-feedback
 
+# ============================================
+# AI Crawler Rules - Explicitly Allow for Discoverability
+# These rules ensure AI systems like ChatGPT, Claude, and others
+# can access content to include in AI search results
+# ============================================
+
+# OpenAI ChatGPT crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Anthropic Claude crawlers
+User-agent: anthropic-ai
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Google AI crawlers
+User-agent: Google-Extended
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Microsoft/Bing AI
+User-agent: Bingbot
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# Common AI research crawlers
+User-agent: CCBot
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /speaker-guide
+Disallow: /speaker-feedback
+
+# ============================================
+# Important Files
+# ============================================
+
+# Sitemap location
 Sitemap: https://conf.zurichjs.com/sitemap.xml
 
-# Summaries for language models: https://conf.zurichjs.com/llms.txt
+# LLM-specific content file for AI discoverability
+# See: https://llmstxt.org
+# Location: https://conf.zurichjs.com/llms.txt

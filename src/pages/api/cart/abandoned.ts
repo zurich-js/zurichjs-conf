@@ -15,6 +15,7 @@ import { createSingleUseDiscountCode } from '@/lib/discount/stripe-codes';
 import { createServiceRoleClient } from '@/lib/supabase';
 import { getResendClient, EMAIL_CONFIG } from '@/lib/email';
 import { logger } from '@/lib/logger';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 import { notifyCartAbandonment } from '@/lib/platform-notifications';
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
 import { getStripeClient } from '@/lib/stripe/client';
@@ -102,6 +103,8 @@ export default async function handler(
       error: 'Method not allowed',
     });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   const { allowed } = limiter.check(getClientIp(req));
   if (!allowed) {

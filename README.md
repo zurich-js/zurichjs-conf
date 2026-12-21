@@ -210,10 +210,12 @@ node scripts/check-public-urls.mjs https://<deployment-url>
 `src/config/edition.ts` says whether the edition has ended. While `hasEnded` is `true`:
 
 - Public pages, public APIs and social cards read `src/data/editions/2026/` and `public/images/editions/2026/`, not the database.
-- Public checkout, waitlist, student and discount routes answer 410.
+- Public checkout, waitlist, cart recovery, team request, student and discount routes answer 410.
 - Admin tools, emails, ticket pages and the Stripe webhook still use the live database.
 
-To open sales for a new edition, set `hasEnded` to `false`. Before that, give the 2026 pages
+Setting `hasEnded` to `false` reopens sales and reads the database again. It does not rewrite
+text: `robots.txt`, `llms.txt`, `llms-full.txt`, the FAQ page and page descriptions describe
+2026 as a past event, so write new ones for the new edition. Before you switch, give the 2026 pages
 their own `/2026/` URLs and redirect the old ones, or the new edition replaces them.
 
 Apply database migrations to production Supabase before deploying code that needs them.

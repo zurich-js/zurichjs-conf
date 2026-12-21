@@ -14,6 +14,7 @@ import type { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useQuery, useMutation, useQueryClient, dehydrate, type DehydratedState } from '@tanstack/react-query';
 import { Ticket as TicketIcon, Lock, MailCheck, ArrowRightLeft } from 'lucide-react';
+import { edition } from '@/config/edition';
 import { Layout } from '@/components/Layout';
 import { Heading, Kicker, Button } from '@/components/atoms';
 import { useToast } from '@/contexts/ToastContext';
@@ -254,7 +255,7 @@ const ManageOrderPage: React.FC<ManageOrderPageProps> = ({ token, tokenStatus })
                 </div>
               )}
 
-              {orderDetails.ticket.ticket_category !== 'vip' && !orderDetails.pendingUpgrade && (
+              {!edition.hasEnded && orderDetails.ticket.ticket_category !== 'vip' && !orderDetails.pendingUpgrade && (
                 <div id={MANAGE_ORDER_SECTIONS.vipUpgrade} className="scroll-mt-28">
                   <UpgradeCta
                     ticketId={orderDetails.ticket.id}

@@ -226,7 +226,7 @@ export const eventSchema = {
   },
   // Recommended properties
   description:
-    "ZurichJS Conf 2026 took place on September 11th, 2026 at Technopark Zürich. Switzerland's premier JavaScript conference brought together 300+ developers for expert talks on JavaScript, TypeScript, React, Node.js, and web development, with hands-on workshops, networking, and industry-leading speakers.",
+    "ZurichJS Conf 2026 took place on September 11th, 2026 at Technopark Zürich. Switzerland's premier JavaScript conference featured expert talks on JavaScript, TypeScript, React, Node.js, and web development, with hands-on workshops, networking, and industry-leading speakers.",
   endDate: "2026-09-11T18:30:00+02:00",
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

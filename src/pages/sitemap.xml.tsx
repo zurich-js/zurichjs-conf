@@ -27,7 +27,7 @@ const escapeXml = (str: string): string =>
 const generateSitemap = async (baseUrl: string): Promise<string> => {
   const infoSlugs = getAllPageSlugs();
   const blogPosts = getAllPosts();
-  const { speakers } = await getPublishedSpeakers();
+  const { speakers } = await getPublishedSpeakers().catch(() => ({ speakers: [] }));
   // Sessions shared by several speakers appear once.
   const sessionPaths = new Set(
     speakers.flatMap((speaker) =>

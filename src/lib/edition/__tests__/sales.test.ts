@@ -19,12 +19,17 @@ vi.mock('@/config/env', () => {
   return { env, clientEnv: env, serverEnv: env };
 });
 
+vi.mock('resend', () => ({ Resend: class {} }));
+
 const routes: Record<string, () => Promise<{ default: NextApiHandler }>> = {
   'create-checkout-session': () => import('@/pages/api/create-checkout-session'),
   'checkout/create-session': () => import('@/pages/api/checkout/create-session'),
   'tickets/waitlist': () => import('@/pages/api/tickets/waitlist'),
   'workshops/waitlist': () => import('@/pages/api/workshops/waitlist'),
   'verify-student': () => import('@/pages/api/verify-student'),
+  'cart/abandoned': () => import('@/pages/api/cart/abandoned'),
+  'easter-egg/claim': () => import('@/pages/api/easter-egg/claim'),
+  'team-request': () => import('@/pages/api/team-request'),
   'discount/generate': () => import('@/pages/api/discount/generate'),
   'discount/corporate/claim': () => import('@/pages/api/discount/corporate/claim'),
 };

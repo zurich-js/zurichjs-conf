@@ -16,6 +16,10 @@ const mocks = vi.hoisted(() => ({
   createSingleUseDiscountCode: vi.fn(),
 }));
 
+vi.mock('@/config/edition', () => ({
+  edition: { year: 2026, hasEnded: false, archivedOn: '2026-12-21' },
+}));
+
 vi.mock('resend', () => ({
   Resend: class MockResend {
     emails = {

@@ -8,6 +8,7 @@ import { Resend } from 'resend';
 import type { TeamRequestData } from '@/components/molecules';
 import { getBaseUrl } from '@/lib/url';
 import { logger } from '@/lib/logger';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 import { serverAnalytics } from '@/lib/analytics/server';
 
 const log = logger.scope('Team Request API');
@@ -69,6 +70,8 @@ export default async function handler(
       error: 'Method not allowed',
     });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const { name, email, company, ticketType, quantity, message } = req.body as TeamRequestData;

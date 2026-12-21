@@ -1,6 +1,6 @@
 # ZurichJS Conf 2026: Complete Information
 
-> ZurichJS Conf 2026 took place on September 11, 2026 at Technopark Zürich, Switzerland. Organized by the ZurichJS community, it brought together 300+ developers for talks, hands-on workshops, and networking. The edition has ended and tickets are no longer on sale.
+> ZurichJS Conf 2026 took place on September 11, 2026 at Technopark Zürich, Switzerland. Organized by the ZurichJS community, it featured talks, hands-on workshops, and networking. The edition has ended and tickets are no longer on sale.
 
 ## Facts
 
@@ -10,6 +10,8 @@
 - **Workshop day (Zurich Engineering Day)**: September 10, 2026
 - **Community meetup**: September 9, 2026
 - **Venue**: Technopark Zürich, Technoparkstrasse 1, 8005 Zürich, Switzerland
+- **Capacity**: 300+ attendees
+- **Format**: In person
 - **Language**: English
 - **Organizer**: ZurichJS, part of the Swiss JavaScript Group, a non-profit association registered in Switzerland
 - **Next edition**: Not announced yet. Sign up on the homepage to hear about it.
@@ -99,6 +101,39 @@
 - [Tracy Lee](https://conf.zurichjs.com/speakers/tracy-lee): CEO at This Dot Labs
   I am Tracy Lee - Tech Investor, Technologist & Speaker. My talent for sales, growth hacking, and entrepreneurship is informed by a passion for community building and technology. A technologist who regularly keynotes on international stages, I help companies and technologies reach their target users, and help users best understand the products and services available to them.
 
+## About the Conference
+
+ZurichJS Conf 2026 was organized by ZurichJS, Switzerland's largest JavaScript community, with regular meetups since 2014. The organizers are volunteers. The conference covered JavaScript, TypeScript, React, Angular, Nuxt, Node.js, CSS, web APIs, performance, testing, tooling, security, and AI engineering.
+
+- **September 9, 2026**: Community Day, a free informal meetup. Agenda: https://zurichjs.com/events/sep-2026
+- **September 10, 2026**: Zurich Engineering Day, hands-on workshops with separate tickets
+- **September 11, 2026**: Conference day, a single track of talks
+
+## Venue
+
+Technopark is an innovation and technology center in the Zürich West district.
+
+- **Address**: Technoparkstrasse 1, 8005 Zürich, Switzerland
+- **By train**: Zürich HB (main station) is 10 minutes away by tram
+- **By tram**: Lines 4, 13, 17 to the "Technopark" stop
+- **By air**: Zürich Airport (ZRH) is 20 minutes away by train
+- **By car**: Limited parking nearby
+- **Coordinates**: 47.3903°N, 8.5157°E
+
+## Frequently Asked Questions
+
+### Can I still buy a ticket?
+No. ZurichJS Conf 2026 has ended and tickets are no longer on sale.
+
+### Were workshops included in the ticket?
+No. The workshop day on September 10 required separate tickets. The conference ticket covered September 11.
+
+### Was the event in English?
+Yes, all talks and materials were in English.
+
+### Who do I contact about a 2026 ticket, refund, or invoice?
+Email hello@zurichjs.com with your order number.
+
 ## Key Pages
 
 - [Homepage](https://conf.zurichjs.com/): Overview of the conference
@@ -108,6 +143,7 @@
 - [Speakers](https://conf.zurichjs.com/speakers): Every speaker
 - [About](https://conf.zurichjs.com/about): The team, the venue, and the mission
 - [Blog](https://conf.zurichjs.com/blog): News and articles
+- [Call for Papers](https://conf.zurichjs.com/cfp): Closed for 2026
 - [Sponsorship](https://conf.zurichjs.com/sponsorship): Partner with the conference
 
 ## Contact

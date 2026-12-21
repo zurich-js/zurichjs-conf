@@ -18,9 +18,11 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import { aboutPageData } from '@/data/about-us';
 import { conferenceBlurbs, keyFacts, topics } from '@/data/partner-assets';
 import type { PublicProgramScheduleItem } from '@/lib/types/program-schedule';
-import { getPublishedSpeakers } from '@/lib/edition/published';
+import { edition } from '@/config/edition';
+import { getPublishedProgram, getPublishedSpeakers } from '@/lib/edition/published';
 
 interface PartnerAssetsPageProps {
+  workshops: PublicProgramScheduleItem[];
   dehydratedState: DehydratedState;
 }
 
@@ -196,7 +198,7 @@ function getWorkshopItems(items: PublicProgramScheduleItem[]) {
     .sort((a, b) => a.start_time.localeCompare(b.start_time));
 }
 
-export default function PartnerAssetsPage() {
+export default function PartnerAssetsPage({ workshops }: PartnerAssetsPageProps) {
   const { data: speakerData, isLoading: speakersLoading } = useQuery(publicSpeakersQueryOptions());
   const speakers = speakerData?.speakers ?? [];
   const programSpeakerCount = speakerData?.programSpeakerCount ?? 0;
@@ -204,8 +206,8 @@ export default function PartnerAssetsPage() {
 
   const { currency } = useCurrency();
   const workshopQueryOptions = useMemo(() => createWorkshopsScheduleQueryOptions(currency), [currency]);
-  const { data: workshopData, isLoading: workshopsLoading } = useQuery(workshopQueryOptions);
-  const workshopItems = useMemo(() => workshopData ? getWorkshopItems(workshopData.items) : [], [workshopData]);
+  const { data: workshopData, isLoading: workshopsLoading } = useQuery({ ...workshopQueryOptions, enabled: !edition.hasEnded });
+  const workshopItems = workshopData ? getWorkshopItems(workshopData.items) : workshops;
 
   const speakerListText = speakers
     .map((s) => {
@@ -409,7 +411,7 @@ export default function PartnerAssetsPage() {
               <p className="text-brand-gray-dark max-w-2xl">
                 A full day of workshops for software engineers from all domains.
                 Morning sessions run 09:00–13:00, afternoon sessions 14:00–18:00, with a lunch break in between.
-                Affordable pricing with limited seats per workshop.
+                {!edition.hasEnded && ' Affordable pricing with limited seats per workshop.'}
               </p>
             </div>
 
@@ -530,14 +532,15 @@ export const getStaticProps: GetStaticProps<PartnerAssetsPageProps> = async () =
   const queryClient = getQueryClient();
   const { optionalQuery, dehydrate } = createPrefetch(queryClient);
 
-  await Promise.all([
+  const [, program] = await Promise.all([
     optionalQuery({ ...publicSpeakersQueryOptions(), queryFn: getPublishedSpeakers }),
-    optionalQuery(createWorkshopsScheduleQueryOptions()),
+    getPublishedProgram(),
   ]);
 
   return {
     props: {
       dehydratedState: dehydrate(),
+      workshops: getWorkshopItems(program),
     },
   };
 };

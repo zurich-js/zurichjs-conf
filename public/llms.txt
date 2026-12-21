@@ -1,6 +1,6 @@
 # ZurichJS Conf 2026
 
-> ZurichJS Conf 2026 took place on September 11, 2026 at Technopark Zürich, Switzerland. Organized by the ZurichJS community, it brought together 300+ developers for talks, hands-on workshops, and networking. The edition has ended and tickets are no longer on sale.
+> ZurichJS Conf 2026 took place on September 11, 2026 at Technopark Zürich, Switzerland. Organized by the ZurichJS community, it featured talks, hands-on workshops, and networking. The edition has ended and tickets are no longer on sale.
 
 For speaker bios and abstracts, see: https://conf.zurichjs.com/llms-full.txt
 
@@ -12,6 +12,8 @@ For speaker bios and abstracts, see: https://conf.zurichjs.com/llms-full.txt
 - **Workshop day (Zurich Engineering Day)**: September 10, 2026
 - **Community meetup**: September 9, 2026
 - **Venue**: Technopark Zürich, Technoparkstrasse 1, 8005 Zürich, Switzerland
+- **Capacity**: 300+ attendees
+- **Format**: In person
 - **Language**: English
 - **Organizer**: ZurichJS, part of the Swiss JavaScript Group, a non-profit association registered in Switzerland
 - **Next edition**: Not announced yet. Sign up on the homepage to hear about it.
@@ -73,6 +75,7 @@ For speaker bios and abstracts, see: https://conf.zurichjs.com/llms-full.txt
 - [Speakers](https://conf.zurichjs.com/speakers): Every speaker
 - [About](https://conf.zurichjs.com/about): The team, the venue, and the mission
 - [Blog](https://conf.zurichjs.com/blog): News and articles
+- [Call for Papers](https://conf.zurichjs.com/cfp): Closed for 2026
 - [Sponsorship](https://conf.zurichjs.com/sponsorship): Partner with the conference
 
 ## Contact

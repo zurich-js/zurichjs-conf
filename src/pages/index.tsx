@@ -95,7 +95,7 @@ export default function Home({ blueskyFeed }: HomePageProps) {
     <>
       <SEO
         title="JavaScript Conference Sept 11 2026 Switzerland"
-        description="ZurichJS Conf 2026 brought 300+ developers to Technopark Zürich, Switzerland on September 11, 2026. Explore the speakers, talks on JavaScript, TypeScript, React and AI, and the workshops."
+        description="ZurichJS Conf 2026 took place at Technopark Zürich, Switzerland on September 11, 2026. Explore the speakers, talks on JavaScript, TypeScript, React and AI, and the workshops."
         canonical="/"
         ogType="website"
         keywords="javascript conferences 2026, javascript conference 2026, js conference europe 2026, web development conference 2026, typescript conference, react conference, node.js conference, tech conference switzerland, zurich developer conference"

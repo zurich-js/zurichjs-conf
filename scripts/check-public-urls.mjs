@@ -5,7 +5,7 @@
  *   node scripts/check-public-urls.mjs https://conf.zurichjs.com --record
  *
  * Each URL must answer 200 with the recorded canonical, title and noindex, or redirect
- * permanently, in one hop, to a page that answers 200. The HTML, before any JavaScript
+ * permanently, in one hop, to a page with the same title and content. The HTML, before any JavaScript
  * runs, must include everything under "contains" and must not sell tickets.
  * Blog posts are dated articles, so they may mention the tickets of their day.
  * --record replaces the baseline's expected values with what the deployment serves now.
@@ -49,23 +49,28 @@ async function inspect(path) {
   const canonical =
     body.match(/rel="canonical"[^>]*href="([^"]+)"/)?.[1].replace(new URL(base).origin, PRODUCTION) ?? null;
   const title = body.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? null;
+  // Previews are noindex by header on every host, so only production is held to it.
+  const header = new URL(base).origin === PRODUCTION ? (res.headers.get('x-robots-tag') ?? '') : '';
   const robots = body.match(/name="robots"[^>]*content="([^"]+)"/)?.[1] ?? '';
   return {
     status: res.status,
     location: res.headers.get('location'),
     body,
-    expected: { canonical, title, noindex: robots.includes('noindex') },
+    expected: { canonical, title, noindex: `${robots} ${header}`.includes('noindex') },
   };
 }
 
 async function problemsWith({ path, contains = [], ...want }) {
-  const got = await inspect(path);
+  let got = await inspect(path);
+  const problems = [];
   if (got.status === 301 || got.status === 308) {
+    // The new page must be the same page: same content and title, naming itself as canonical.
     const target = new URL(got.location, new URL(path, base));
-    const { status } = await get(target);
-    return status === 200 ? [] : [`redirects to ${target.href}, which answers ${status}`];
+    got = await inspect(target.href);
+    want = { ...want, canonical: `${PRODUCTION}${target.pathname}` };
+    problems.push(...(got.status === 200 ? [] : [`redirects to ${target.href}`]));
   }
-  if (got.status !== 200) return [`answers ${got.status}`];
+  if (got.status !== 200) return [...problems, `answers ${got.status}`];
   const text = visibleText(got.body);
   const missing = contains.filter((needle) => !text.includes(needle.replace(/\s+/g, ' ').trim()));
   return [
