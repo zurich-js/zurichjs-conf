@@ -1,0 +1,158 @@
+[
+  {
+    "id": "7eb483d6-f986-4142-872e-f423ec7b801e",
+    "name": "AppWizzy",
+    "logo": "/images/editions/2026/partners/appwizzy.webp",
+    "website": "https://appwizzy.com/?utm_source=zurichjs-conf-2026"
+  },
+  {
+    "id": "8882af5c-3bd9-496c-bf8a-f08bbc52166e",
+    "name": "CityJS",
+    "logo": "/images/editions/2026/partners/cityjs.webp",
+    "website": "https://cityjsconf.org/"
+  },
+  {
+    "id": "6766e174-8e1c-4c75-9448-4ef1a9e40932",
+    "name": "ConTejas",
+    "logo": "/images/editions/2026/partners/contejas.webp",
+    "website": "https://tej.as/"
+  },
+  {
+    "id": "a1668132-ba19-433b-b04a-66b9680b9787",
+    "name": "Devs.Gent",
+    "logo": "/images/editions/2026/partners/devs-gent.webp",
+    "website": "https://devs.gent/"
+  },
+  {
+    "id": "4deddddc-0bad-4ec9-b3ee-27218bb76137",
+    "name": "DotJS",
+    "logo": "/images/editions/2026/partners/dotjs.webp",
+    "website": "https://www.dotjs.io/"
+  },
+  {
+    "id": "0dd73c76-d69c-4e5f-9fa4-2ec2bdab5054",
+    "name": "EPICMAX",
+    "logo": "/images/editions/2026/partners/epicmax.webp",
+    "website": "https://epicmax.co/?utm_source=zurichjs&utm_medium=partner&utm_campaign=zurichjs-conf-2026"
+  },
+  {
+    "id": "f26917df-e5a1-498f-a4bd-779a41b329cb",
+    "name": "Future Frontend",
+    "logo": "/images/editions/2026/partners/future-frontend.webp",
+    "website": "https://futurefrontend.com/"
+  },
+  {
+    "id": "a2019ebf-0fb1-4d42-bf86-65e1ae8975db",
+    "name": "Game of Codes",
+    "logo": "/images/editions/2026/partners/game-of-codes.webp",
+    "website": null
+  },
+  {
+    "id": "d81d86a1-68ed-4493-8a7d-e1653d4519d7",
+    "name": "Hirion",
+    "logo": "/images/editions/2026/partners/hirion.webp",
+    "website": "https://hirion.ch"
+  },
+  {
+    "id": "fc4187cd-7030-4845-84bd-df46ce978a4e",
+    "name": "JSHeroes",
+    "logo": "/images/editions/2026/partners/jsheroes.webp",
+    "website": "https://jsheroes.io/"
+  },
+  {
+    "id": "27ca57ed-ef04-4d1e-93c7-cecac1a5f83a",
+    "name": "letsboot.ch",
+    "logo": "/images/editions/2026/partners/letsboot-ch.webp",
+    "website": "https://www.agenticdays.com/"
+  },
+  {
+    "id": "5552fab6-58d6-4aac-8f2e-dad6bcbe1b42",
+    "name": "LisboaJS",
+    "logo": "/images/editions/2026/partners/lisboajs.webp",
+    "website": "https://luma.com/lisboajs"
+  },
+  {
+    "id": "e1d70ac4-25bc-46d7-9e96-49410ffaeeda",
+    "name": "LyonJS",
+    "logo": "/images/editions/2026/partners/lyonjs.webp",
+    "website": "https://www.lyonjs.org/"
+  },
+  {
+    "id": "276307f0-4897-40bf-9e1a-0afb0e8c972b",
+    "name": "NodeConf EU",
+    "logo": "/images/editions/2026/partners/nodeconf-eu.webp",
+    "website": "https://www.nodeconf.eu/"
+  },
+  {
+    "id": "49ade2a9-9053-4eab-9ba0-dae78e875a0e",
+    "name": "NotebookLM - Web Clibber",
+    "logo": "/images/editions/2026/partners/notebooklm-web-clibber.webp",
+    "website": "https://web-clipper-for-notebooklm.com/?utm_source=zurichjs"
+  },
+  {
+    "id": "b9edefbe-34aa-4d39-9413-7b1c2ec42858",
+    "name": "React Paris",
+    "logo": "/images/editions/2026/partners/react-paris.webp",
+    "website": "https://react.paris/"
+  },
+  {
+    "id": "2ad8eb05-2aba-4b5f-8e4c-9110c2dfcf93",
+    "name": "ReactJS Milano",
+    "logo": "/images/editions/2026/partners/reactjs-milano.webp",
+    "website": null
+  },
+  {
+    "id": "1c4609ee-ac5c-4015-95cf-817c6651e6f5",
+    "name": "SKG-JS-Meetup",
+    "logo": "/images/editions/2026/partners/skg-js-meetup.webp",
+    "website": "https://www.meetup.com/skg-js"
+  },
+  {
+    "id": "d0f31c51-7265-4baa-88c4-4bb1c581f1b3",
+    "name": "Stormkit",
+    "logo": "/images/editions/2026/partners/stormkit.webp",
+    "website": "https://www.stormkit.io"
+  },
+  {
+    "id": "5e6c6b0a-ebf2-4263-af5a-ba3fd524493f",
+    "name": "Syntax",
+    "logo": "/images/editions/2026/partners/syntax.webp",
+    "website": "https://syntax.fm/"
+  },
+  {
+    "id": "59173f6c-6fd2-4303-912b-cc6334086f52",
+    "name": "TiranaJS",
+    "logo": "/images/editions/2026/partners/tiranajs.webp",
+    "website": "https://www.tiranajs.com/"
+  },
+  {
+    "id": "7c07778a-f864-4899-9771-7e9b282b640a",
+    "name": "TorinoJS",
+    "logo": "/images/editions/2026/partners/torinojs.webp",
+    "website": "https://torino.js.org/"
+  },
+  {
+    "id": "a4b96128-f961-4f08-b650-329b9e7648e2",
+    "name": "VueSchool",
+    "logo": "/images/editions/2026/partners/vueschool.webp",
+    "website": "https://vueschool.io/"
+  },
+  {
+    "id": "1e9084b7-481d-442b-937c-94db224784f2",
+    "name": "Vulpo",
+    "logo": "/images/editions/2026/partners/vulpo.webp",
+    "website": "https://www.vulpo.be"
+  },
+  {
+    "id": "e46a769b-1c9c-4ed2-a6cb-3e8f3774726d",
+    "name": "WarsawJS",
+    "logo": "/images/editions/2026/partners/warsawjs.webp",
+    "website": "https://warsawjs.com/"
+  },
+  {
+    "id": "77a38d70-0fc0-463c-be64-a2c6db8d3433",
+    "name": "WTS",
+    "logo": "/images/editions/2026/partners/wts.webp",
+    "website": "https://wts.sh"
+  }
+]

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "4cf9116c-ca04-4053-940d-13ea1d311bd1",
+    "name": "SAE Institute Switzerland AG",
+    "logo": "/images/editions/2026/sponsors/sae-institute-switzerland-ag.webp",
+    "logoColor": null,
+    "logoColorBackground": null,
+    "url": "https://www.sae.edu/che/",
+    "tier": "bronze",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 5
+  },
+  {
+    "id": "f1fec90c-fb9d-4d67-96f0-ae3650afcebb",
+    "name": "StickerMule",
+    "logo": "/images/editions/2026/sponsors/stickermule.webp",
+    "logoColor": "/images/editions/2026/sponsors/stickermule-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "http://stickermule.com/",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "72beb987-1504-460e-b75d-bd9f96284e54",
+    "name": "Juranosaurus Techs",
+    "logo": "/images/editions/2026/sponsors/juranosaurus-techs.webp",
+    "logoColor": null,
+    "logoColorBackground": null,
+    "url": "https://www.juranosaurustechs.com/",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "8c2d3546-afd3-4328-99aa-a7eea09fee8d",
+    "name": "Smallpdf",
+    "logo": "/images/editions/2026/sponsors/smallpdf.webp",
+    "logoColor": "/images/editions/2026/sponsors/smallpdf-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://smallpdf.com/",
+    "tier": "gold",
+    "sizes": {
+      "base": {
+        "cols": 4,
+        "rows": 2
+      },
+      "sm": {
+        "cols": 5,
+        "rows": 4
+      }
+    },
+    "priority": 3
+  },
+  {
+    "id": "6817af2f-dce4-4f46-a7bf-bc601871dc23",
+    "name": "Tiptap GmbH",
+    "logo": "/images/editions/2026/sponsors/tiptap-gmbh.webp",
+    "logoColor": "/images/editions/2026/sponsors/tiptap-gmbh-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://tiptap.dev/",
+    "tier": "silver",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 2
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 4
+  },
+  {
+    "id": "aed45ccd-46bf-44c9-8a0d-56936e059835",
+    "name": "Stormkit",
+    "logo": "/images/editions/2026/sponsors/stormkit.webp",
+    "logoColor": "/images/editions/2026/sponsors/stormkit-color.webp",
+    "logoColorBackground": "#17172a",
+    "url": "https://www.stormkit.io/",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "ea903f06-12ae-4872-aeed-f4abd0eecc4e",
+    "name": "Proton",
+    "logo": "/images/editions/2026/sponsors/proton.webp",
+    "logoColor": "/images/editions/2026/sponsors/proton-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://proton.me/",
+    "tier": "silver",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 2
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 4
+  },
+  {
+    "id": "d40fcbfa-5004-4fa8-94eb-678b97fea4b0",
+    "name": "Namespace Labs",
+    "logo": "/images/editions/2026/sponsors/namespace-labs.webp",
+    "logoColor": "/images/editions/2026/sponsors/namespace-labs-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://namespace.so",
+    "tier": "platinum",
+    "sizes": {
+      "base": {
+        "cols": 4,
+        "rows": 3
+      },
+      "xs": {
+        "cols": 6,
+        "rows": 4
+      }
+    },
+    "priority": 2
+  },
+  {
+    "id": "8d2707dc-7d8c-411f-9798-3346f8bea101",
+    "name": "Vercel, INC",
+    "logo": "/images/editions/2026/sponsors/vercel-inc.webp",
+    "logoColor": "/images/editions/2026/sponsors/vercel-inc-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://vercel.com/",
+    "tier": "gold",
+    "sizes": {
+      "base": {
+        "cols": 4,
+        "rows": 2
+      },
+      "sm": {
+        "cols": 5,
+        "rows": 4
+      }
+    },
+    "priority": 3
+  },
+  {
+    "id": "5a65a5b9-7661-4caf-9bd5-59e4e9857d07",
+    "name": "Trust FIN GmbH",
+    "logo": "/images/editions/2026/sponsors/trust-fin-gmbh.webp",
+    "logoColor": "/images/editions/2026/sponsors/trust-fin-gmbh-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://trust-fin.ch/",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "34f7ff83-cf73-474c-9aa5-c20440177497",
+    "name": "Tawkit, Inc.",
+    "logo": "/images/editions/2026/sponsors/tawkit-inc.webp",
+    "logoColor": "/images/editions/2026/sponsors/tawkit-inc-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://www.copilotkit.ai/",
+    "tier": "bronze",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 5
+  },
+  {
+    "id": "0afc1ad8-7e14-4337-86e9-7afa719e9fda",
+    "name": "PEAQ",
+    "logo": "/images/editions/2026/sponsors/peaq.webp",
+    "logoColor": "/images/editions/2026/sponsors/peaq-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://peaqhydration.com/ ",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "ef7e9a01-ed11-4b73-8008-d7444c284c82",
+    "name": "Typesense, Inc.",
+    "logo": "/images/editions/2026/sponsors/typesense-inc.webp",
+    "logoColor": "/images/editions/2026/sponsors/typesense-inc-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://typesense.org/",
+    "tier": "bronze",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 5
+  },
+  {
+    "id": "b46c360c-e561-4a41-b884-ba66b2b78554",
+    "name": "AG Grid Ltd",
+    "logo": "/images/editions/2026/sponsors/ag-grid-ltd.webp",
+    "logoColor": "/images/editions/2026/sponsors/ag-grid-ltd-color.webp",
+    "logoColorBackground": "#003672",
+    "url": "https://www.ag-grid.com/",
+    "tier": "platinum",
+    "sizes": {
+      "base": {
+        "cols": 4,
+        "rows": 3
+      },
+      "xs": {
+        "cols": 6,
+        "rows": 4
+      }
+    },
+    "priority": 2
+  },
+  {
+    "id": "69be206f-9110-4922-ac59-feec007f60d2",
+    "name": "SIX Group AG",
+    "logo": "/images/editions/2026/sponsors/six-group-ag.webp",
+    "logoColor": "/images/editions/2026/sponsors/six-group-ag-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://www.six-group.com/",
+    "tier": "bronze",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 5
+  },
+  {
+    "id": "43abb942-a2b9-4b20-b63d-31d478ff56fa",
+    "name": "Sentry",
+    "logo": "/images/editions/2026/sponsors/sentry.webp",
+    "logoColor": "/images/editions/2026/sponsors/sentry-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://sentry.io",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "873dc3e6-c6b9-4f99-8eab-415765d9a048",
+    "name": "PrimeTek Informatics Bilisim AS",
+    "logo": "/images/editions/2026/sponsors/primetek-informatics-bilisim-as.webp",
+    "logoColor": "/images/editions/2026/sponsors/primetek-informatics-bilisim-as-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://primeui.dev/",
+    "tier": "bronze",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 5
+  },
+  {
+    "id": "9bd5db02-7c9b-4bae-8a17-04c85ab08be7",
+    "name": "CodeRabbit",
+    "logo": "/images/editions/2026/sponsors/coderabbit.webp",
+    "logoColor": "/images/editions/2026/sponsors/coderabbit-color.webp",
+    "logoColorBackground": "#FFFFFF",
+    "url": "https://www.coderabbit.ai/",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "5cc01bcc-2f20-4e32-8710-ba2ad96f85e4",
+    "name": "Cloudflare",
+    "logo": "/images/editions/2026/sponsors/cloudflare.webp",
+    "logoColor": "/images/editions/2026/sponsors/cloudflare-color.webp",
+    "logoColorBackground": "#000000",
+    "url": "http://cloudflare.com",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "b90c71fb-d8c4-44eb-8565-fe34b8b649be",
+    "name": "Remotion",
+    "logo": "/images/editions/2026/sponsors/remotion.webp",
+    "logoColor": "/images/editions/2026/sponsors/remotion-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://www.remotion.dev/",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "83a0ef6b-8e44-4ea9-af84-ab485a5aa442",
+    "name": "7-Druck GmbH",
+    "logo": "/images/editions/2026/sponsors/7-druck-gmbh.webp",
+    "logoColor": "/images/editions/2026/sponsors/7-druck-gmbh-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://www.7-druck.com",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "861af3cc-7f7e-4aa2-9314-eb32472bdbbe",
+    "name": "Livingdocs",
+    "logo": "/images/editions/2026/sponsors/livingdocs.webp",
+    "logoColor": "/images/editions/2026/sponsors/livingdocs-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://livingdocs.io",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "5a54e710-7aef-4ffb-9167-9f84b4711be4",
+    "name": "novu ag",
+    "logo": "/images/editions/2026/sponsors/novu-ag.webp",
+    "logoColor": "/images/editions/2026/sponsors/novu-ag-color.webp",
+    "logoColorBackground": "#000000",
+    "url": "https://novu.ch",
+    "tier": "supporter",
+    "sizes": {
+      "base": {
+        "cols": 1,
+        "rows": 1
+      },
+      "sm": {
+        "cols": 3,
+        "rows": 2
+      }
+    },
+    "priority": 6
+  },
+  {
+    "id": "b484545b-3105-4c7e-835f-0155ecce843e",
+    "name": "mittwald",
+    "logo": "/images/editions/2026/sponsors/mittwald.webp",
+    "logoColor": "/images/editions/2026/sponsors/mittwald-color.webp",
+    "logoColorBackground": "#ffffff",
+    "url": "https://www.mittwald.de/",
+    "tier": "silver",
+    "sizes": {
+      "base": {
+        "cols": 2,
+        "rows": 2
+      },
+      "sm": {
+        "cols": 4,
+        "rows": 2
+      }
+    },
+    "priority": 4
+  }
+]
