@@ -5,6 +5,7 @@
 
 import Head from "next/head";
 import React from "react";
+import { edition } from "@/config/edition";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || "https://conf.zurichjs.com";
@@ -225,45 +226,46 @@ export const eventSchema = {
   },
   // Recommended properties
   description:
-    "ZurichJS Conf 2026 is Switzerland's premier JavaScript conference taking place September 11th, 2026 at Technopark Zürich. Join 300+ developers for expert talks on JavaScript, TypeScript, React, Node.js, and web development. Features hands-on workshops, networking, and industry-leading speakers. One of the top JavaScript conferences in Europe for 2026.",
+    "ZurichJS Conf 2026 took place on September 11th, 2026 at Technopark Zürich. Switzerland's premier JavaScript conference brought together 300+ developers for expert talks on JavaScript, TypeScript, React, Node.js, and web development, with hands-on workshops, networking, and industry-leading speakers.",
   endDate: "2026-09-11T18:30:00+02:00",
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   // Images in multiple aspect ratios per Google recommendation (16:9, 4:3, 1:1)
-  // Use a random OG image for variety
   image: [
-    `${BASE_URL}/images/og/0.png`,
+    `${BASE_URL}/images/og/0.jpg`,
     `${BASE_URL}/images/logo/zurichjs-square.png`,
   ],
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Student / Unemployed Ticket",
-      price: 175,
-      priceCurrency: "CHF",
-      availability: "https://schema.org/InStock",
-      validFrom: "2025-01-01T00:00:00+01:00",
-      url: `${BASE_URL}/#tickets`,
-    },
-    {
-      "@type": "Offer",
-      name: "Standard Ticket",
-      price: 345,
-      priceCurrency: "CHF",
-      availability: "https://schema.org/InStock",
-      validFrom: "2025-01-01T00:00:00+01:00",
-      url: `${BASE_URL}/#tickets`,
-    },
-    {
-      "@type": "Offer",
-      name: "VIP Ticket",
-      price: 545,
-      priceCurrency: "CHF",
-      availability: "https://schema.org/LimitedAvailability",
-      validFrom: "2025-01-01T00:00:00+01:00",
-      url: `${BASE_URL}/#tickets`,
-    },
-  ],
+  ...(!edition.hasEnded && {
+    offers: [
+      {
+        "@type": "Offer",
+        name: "Student / Unemployed Ticket",
+        price: 175,
+        priceCurrency: "CHF",
+        availability: "https://schema.org/InStock",
+        validFrom: "2025-01-01T00:00:00+01:00",
+        url: `${BASE_URL}/#tickets`,
+      },
+      {
+        "@type": "Offer",
+        name: "Standard Ticket",
+        price: 345,
+        priceCurrency: "CHF",
+        availability: "https://schema.org/InStock",
+        validFrom: "2025-01-01T00:00:00+01:00",
+        url: `${BASE_URL}/#tickets`,
+      },
+      {
+        "@type": "Offer",
+        name: "VIP Ticket",
+        price: 545,
+        priceCurrency: "CHF",
+        availability: "https://schema.org/LimitedAvailability",
+        validFrom: "2025-01-01T00:00:00+01:00",
+        url: `${BASE_URL}/#tickets`,
+      },
+    ],
+  }),
   organizer: {
     "@id": `${BASE_URL}/#organization`,
   },
@@ -538,7 +540,9 @@ export const generatePersonSchema = (speaker: {
       name: speaker.company,
     },
   }),
-  ...(speaker.image && { image: speaker.image }),
+  ...(speaker.image && {
+    image: speaker.image.startsWith("/") ? `${BASE_URL}${speaker.image}` : speaker.image,
+  }),
   ...(speaker.url && { url: speaker.url }),
   ...(speaker.sameAs && { sameAs: speaker.sameAs }),
 });

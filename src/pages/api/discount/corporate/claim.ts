@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { verifyCorporateCode } from '@/lib/discount/corporate-code';
 import { logger } from '@/lib/logger';
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('CorporateClaim');
 
@@ -37,6 +38,8 @@ export default async function handler(
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   const { allowed } = limiter.check(getClientIp(req));
   if (!allowed) {

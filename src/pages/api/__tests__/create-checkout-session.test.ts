@@ -19,6 +19,8 @@ const mocks = vi.hoisted(() => ({
   loggerError: vi.fn(),
 }));
 
+vi.mock('@/config/edition', () => ({ edition: { year: 2026, hasEnded: false } }));
+
 vi.mock('stripe', () => ({
   default: class MockStripe {
     customers = {

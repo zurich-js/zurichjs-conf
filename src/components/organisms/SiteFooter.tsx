@@ -49,7 +49,7 @@ const legalLinks = {
 
 const newsletterConfig = {
     title: 'Stay in the know',
-    copy: 'Get updates about speakers, schedule, and early bird tickets.',
+    copy: 'ZurichJS Conf 2026 took place on September 11, 2026. Sign up to hear about the next edition.',
     ctaLabel: 'Sign up',
     onSubscribe: async (email: string) => {
         await subscribeToNewsletter({ email, source: 'footer' });

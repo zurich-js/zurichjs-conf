@@ -22,6 +22,7 @@ import { SEO } from '@/components/SEO';
 import { Heading, Kicker } from '@/components/atoms';
 import { ShapedSection, SiteFooter } from '@/components/organisms';
 import { analytics } from '@/lib/analytics/client';
+import { edition } from '@/config/edition';
 
 const VOLUNTEER_APPLICATION_DEADLINE = '2026-08-31T23:59:59+02:00';
 
@@ -143,7 +144,7 @@ export default function VolunteerLanding() {
     setIsClosed(Date.now() > new Date(VOLUNTEER_APPLICATION_DEADLINE).getTime());
   }, []);
 
-  const applicationsOpen = !mounted || !isClosed;
+  const applicationsOpen = !edition.hasEnded && (!mounted || !isClosed);
 
   const trackApplyClick = (location: 'intro' | 'bottom_cta') => {
     analytics.track('link_clicked', {

@@ -16,6 +16,8 @@ import { cn } from '@/lib/utils';
 import { Check, ChevronDown, ArrowDownAZ, ArrowUpAZ, ArrowUpDown, Filter } from 'lucide-react';
 import { Combobox, ComboboxButton, ComboboxInput, ComboboxOption, ComboboxOptions, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import Link from "next/link";
+import { getPublishedSpeakers } from '@/lib/edition/published';
+import { edition } from '@/config/edition';
 
 type ViewMode = 'compact' | 'full';
 type SortMode = 'none' | 'asc' | 'desc';
@@ -157,7 +159,7 @@ export default function SpeakersPage() {
     <>
       <SEO
         title="Speakers"
-        description="Explore the public speakers lineup for ZurichJS Conference."
+        description="Meet the speakers of ZurichJS Conf 2026, the JavaScript conference held on September 11, 2026 in Zurich, Switzerland."
         canonical="/speakers"
         ogImage="/api/og/speakers"
         keywords="zurichjs speakers, conference speakers, public speaker lineup"
@@ -171,12 +173,14 @@ export default function SpeakersPage() {
               Meet the Speakers
             </Heading>
             <p className="mt-6 max-w-screen-md text-lg text-brand-gray-light">
-              Meet the engineers, makers, and community leaders shaping the ZurichJS Conf 2026 experience.
+              Meet the engineers, makers, and community leaders who shaped ZurichJS Conf 2026.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Button variant="primary" asChild href="/#tickets">
-                Get your ticket
-              </Button>
+              {!edition.hasEnded && (
+                <Button variant="primary" asChild href="/#tickets">
+                  Get your ticket
+                </Button>
+              )}
               <Button variant="ghost" asChild href="/schedule" className="max-sm:px-0">
                 Check out the schedule
               </Button>
@@ -366,33 +370,35 @@ export default function SpeakersPage() {
         </SectionContainer>
 
 
-        <ShapedSection shape="straight" variant="medium" compact>
-          <div className="mx-auto max-w-screen-lg">
-            <Kicker variant="dark" className="mb-4">
-              Join The Crowd
-            </Kicker>
-            <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Want to hang out more with the speakers?
-            </Heading>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              The VIP ticket includes conference access, plus exclusive access to the after-party where you can hang out with the speakers.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="black" asChild href="/#tickets">
-                Get your ticket
+        {!edition.hasEnded && (
+          <ShapedSection shape="straight" variant="medium" compact>
+            <div className="mx-auto max-w-screen-lg">
+              <Kicker variant="dark" className="mb-4">
+                Join The Crowd
+              </Kicker>
+              <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
+                Want to hang out more with the speakers?
+              </Heading>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
+                The VIP ticket includes conference access, plus exclusive access to the after-party where you can hang out with the speakers.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="black" asChild href="/#tickets">
+                  Get your ticket
+                </Button>
+              <Button variant="primary" asChild href="/#tickets">
+                  Get VIP
               </Button>
-            <Button variant="primary" asChild href="/#tickets">
-                Get VIP
-            </Button>
+              </div>
             </div>
-          </div>
-        </ShapedSection>
+          </ShapedSection>
+        )}
 
         <ShapedSection shape="straight" variant="dark" compactTop>
           <SiteFooter showContactLinks />
         </ShapedSection>
 
-        <StickyTicketCta plans={plans} currentStage={currentStage} location="speakers" />
+        {!edition.hasEnded && <StickyTicketCta plans={plans} currentStage={currentStage} location="speakers" />}
       </main>
     </>
   );
@@ -402,7 +408,7 @@ export const getStaticProps: GetStaticProps<SpeakersPageProps> = async () => {
   const queryClient = getQueryClient();
   const { optionalQuery, dehydrate } = createPrefetch(queryClient);
 
-  const speakers = await optionalQuery(publicSpeakersQueryOptions());
+  const speakers = await optionalQuery({ ...publicSpeakersQueryOptions(), queryFn: getPublishedSpeakers });
 
   return {
     props: {

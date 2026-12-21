@@ -216,7 +216,7 @@ export default function ReportIssuePage() {
     <>
       <SEO
         title="Report an Issue | ZurichJS Conference 2026"
-        description="Found a typo, broken link, or bug on our website? Report it here and help us improve. Valid reports may receive a discount code or workshop voucher as a thank you."
+        description="Found a typo, broken link, or bug on our website? Report it here and help us improve."
         canonical="/report-issue"
       />
 
@@ -235,12 +235,6 @@ export default function ReportIssuePage() {
               Found a typo, broken link, or something that doesn&apos;t look right?
               Let us know and help us improve the experience for everyone.
             </p>
-            <div className="mt-4 p-4 bg-brand-primary/10 border border-brand-primary/30 rounded-lg">
-              <p className="text-brand-primary font-medium">
-                As a thank you, if we fix an issue you reported, we&apos;ll send you a
-                conference ticket discount code or a workshop voucher!
-              </p>
-            </div>
           </div>
         </div>
 

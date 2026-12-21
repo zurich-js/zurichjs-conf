@@ -3,8 +3,7 @@ import { SEO } from '@/components/SEO';
 import { Button, Heading, Kicker } from '@/components/atoms';
 import { ProgramScheduleItemCard } from '@/components/scheduling';
 import { ShapedSection, SiteFooter } from '@/components/organisms';
-import { buildPublicProgramScheduleItems, getPublicScheduleRows } from '@/lib/program/schedule';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedProgram } from '@/lib/edition/published';
 import type { PublicProgramScheduleItem } from '@/lib/types/program-schedule';
 
 interface TalksPageProps {
@@ -26,7 +25,7 @@ export default function TalksPage({ items }: TalksPageProps) {
     <>
       <SEO
         title="Talks"
-        description="Explore ZurichJS Conf 2026 talks."
+        description="Every talk of ZurichJS Conf 2026, held on September 11, 2026 in Zurich: JavaScript, CSS, frameworks, performance, security, and AI engineering."
         canonical="/talks"
         ogImage="/api/og/talks"
         keywords="zurichjs talks, conference talks, zurichjs conf talks"
@@ -41,7 +40,7 @@ export default function TalksPage({ items }: TalksPageProps) {
             September 11, 2026
           </p>
           <p className="mt-16 max-w-screen-md text-lg md:text-xl font-bold">
-            Browse the conference program and pick the JavaScript, web, and engineering sessions you want to build your day around.
+            Browse the JavaScript, web, and engineering sessions of the conference day.
           </p>
           <p className="text-brand-gray-light absolute bottom-4 sm:bottom-10 md:bottom-20">Curated by the ZurichJS team.</p>
         </ShapedSection>
@@ -80,10 +79,10 @@ export default function TalksPage({ items }: TalksPageProps) {
               Supercharge Learning
             </Kicker>
             <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Add workshop to go deeper with industry experts
+              Workshops to go deeper with industry experts
             </Heading>
             <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              Talks give you the broad conference experience. Workshops give you the focused, hands-on follow-up. Pairing both is the best way to turn inspiration into practice.
+              Talks gave the broad conference experience. Workshops gave the focused, hands-on follow-up on the day before.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="blue" asChild href="/workshops">
@@ -102,9 +101,7 @@ export default function TalksPage({ items }: TalksPageProps) {
 }
 
 export const getStaticProps: GetStaticProps<TalksPageProps> = async () => {
-  const { speakers } = await fetchPublicSpeakers();
-  const rows = await getPublicScheduleRows();
-  const items = buildPublicProgramScheduleItems(rows, speakers);
+  const items = await getPublishedProgram();
 
   return {
     props: {

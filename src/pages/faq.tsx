@@ -7,9 +7,9 @@ const faqPage: InfoPage = {
   slug: "faq",
   title: "Frequently Asked Questions",
   description:
-    "Find answers to common questions about ZurichJS Conference 2026, including tickets, the venue, schedule, and more.",
+    "Find answers to common questions about ZurichJS Conference 2026, including the program, the venue, travel, and more.",
   kicker: "FAQ",
-  lastUpdated: "July 23, 2026",
+  lastUpdated: "December 21, 2026",
   sections: [
     // General
     { type: "heading", level: "h2", content: "General" },
@@ -17,12 +17,12 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        "Zurich JS Conf takes place at <strong>Technopark Zürich, Switzerland</strong>, on <strong>September 9–11, 2026</strong>:",
+        "Zurich JS Conf 2026 took place at <strong>Technopark Zürich, Switzerland</strong>, on <strong>September 9–11, 2026</strong>:",
     },
     {
       type: "list",
       items: [
-        'Community Day – September 9 (<a href="https://zurichjs.com/events/sep-2026" target="_blank" rel="noopener noreferrer"><strong>agenda</strong></a> · <a href="https://www.meetup.com/zurich-js/events/315488367/" target="_blank" rel="noopener noreferrer"><strong>RSVP</strong></a>)',
+        'Community Day – September 9 (<a href="https://zurichjs.com/events/sep-2026" target="_blank" rel="noopener noreferrer"><strong>agenda</strong></a>)',
         "Zurich Engineering Day (Workshops &amp; Warm-up) – September 10",
         "Conference Day – September 11",
       ],
@@ -46,7 +46,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        'Yes. Community Day (September 9) is dedicated to <strong>local JavaScript user groups and informal meetups</strong> — check out the <strong><a href="https://zurichjs.com/events/sep-2026" target="_blank" rel="noopener noreferrer">meetup agenda</a></strong> and <strong><a href="https://www.meetup.com/zurich-js/events/315488367/" target="_blank" rel="noopener noreferrer">RSVP on Meetup</a></strong>. The Zurich Engineering Day (September 10) includes workshops as well as social and networking activities to meet other attendees before the main conference day.',
+        'Yes. Community Day (September 9) was dedicated to <strong>local JavaScript user groups and informal meetups</strong>. The <strong><a href="https://zurichjs.com/events/sep-2026" target="_blank" rel="noopener noreferrer">meetup agenda</a></strong> is still online. The Zurich Engineering Day (September 10) included workshops, social activities, and networking before the main conference day.',
     },
     { type: "heading", level: "h3", content: "Who should attend?" },
     {
@@ -62,13 +62,13 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        "Your ticket includes access to the sessions and activities for the days you selected, plus scheduled networking opportunities. Details about food, drinks, and recordings depend on the ticket type. Please refer to the ticket section for details.",
+        "Tickets included the sessions and activities of the selected days, plus scheduled networking. Food, drinks, and recordings depended on the ticket type.",
     },
     { type: "heading", level: "h3", content: "Can I apply to speak?" },
     {
       type: "paragraph",
       content:
-        'Yes. The call for papers is open until <strong>April 3, 2026</strong>. You\'ll find the submission link on the "Call for Papers" section of the website.',
+        "The call for papers for 2026 closed on <strong>April 3, 2026</strong>. Sign up at the bottom of this page to hear about the next edition.",
     },
 
     // Registration
@@ -81,7 +81,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        'Go to the ticket section or find the "Tickets" button on the website and choose your ticket type.',
+        'ZurichJS Conf 2026 has ended and tickets are no longer on sale. Sign up at the bottom of this page to hear about the next edition.',
     },
     {
       type: "heading",
@@ -111,12 +111,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        "Yes. Ticket prices are inclusive of VAT where applicable, and you can request an invoice during or after registration.",
-    },
-    {
-      type: "paragraph",
-      content:
-        "For specific tax or invoicing requirements, please check the registration page or contact support.",
+        "Yes. Ticket prices included VAT where applicable. If you still need an invoice for 2026, please contact support.",
     },
     {
       type: "heading",
@@ -125,12 +120,7 @@ const faqPage: InfoPage = {
     },
     {
       type: "paragraph",
-      content: "Yes, we offer team / bulk ticket options.",
-    },
-    {
-      type: "paragraph",
-      content:
-        'If you\'re booking for a group, please contact the organizers at <strong><a href="mailto:hello@zurichjs.com">hello@zurichjs.com</a></strong> for current group pricing and conditions.',
+      content: "Tickets for 2026, including team and bulk tickets, are no longer on sale.",
     },
     {
       type: "heading",
@@ -140,7 +130,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        'Major credit cards are accepted. Additional payment or invoicing options for companies may be available. If you need support, don\'t hesitate to contact us at <strong><a href="mailto:hello@zurichjs.com">hello@zurichjs.com</a></strong>.',
+        'Major credit cards were accepted. If you have a question about a 2026 payment, contact us at <strong><a href="mailto:hello@zurichjs.com">hello@zurichjs.com</a></strong>.',
     },
 
     // Accessibility
@@ -154,12 +144,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        "The venue is fully wheelchair accessible. Facilities such as accessible restrooms and elevators are provided.",
-    },
-    {
-      type: "paragraph",
-      content:
-        "Additional services (such as hearing-impaired support, translation, prayer or quiet rooms) — these details will be published closer to the event. Please contact us if you need any support.",
+        "The venue is fully wheelchair accessible, with accessible restrooms and elevators.",
     },
     { type: "heading", level: "h3", content: "Is there a code of conduct?" },
     {
@@ -250,7 +235,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        "If you require a visa to enter Switzerland, you may request an invitation letter during registration. Ensure you apply in sufficient time for visa processing.",
+        "Invitation letters for 2026 were available during registration. They are no longer issued.",
     },
 
     // Other
@@ -258,7 +243,7 @@ const faqPage: InfoPage = {
     { type: "heading", level: "h3", content: "Is there an age requirement?" },
     {
       type: "paragraph",
-      content: "Attendees must be 18 years or older to register and attend.",
+      content: "Attendees had to be 18 years or older to register and attend.",
     },
     {
       type: "heading",
@@ -268,7 +253,7 @@ const faqPage: InfoPage = {
     {
       type: "paragraph",
       content:
-        'Yes. Sponsorship and exhibitor opportunities are available. Contact the Zurich JS team via the contact form or email to <strong><a href="mailto:hello@zurichjs.com">hello@zurichjs.com</a></strong> to receive the sponsorship prospectus.',
+        'The 2026 edition has ended. To talk about sponsoring the next one, write to <strong><a href="mailto:hello@zurichjs.com">hello@zurichjs.com</a></strong>.',
     },
     {
       type: "heading",

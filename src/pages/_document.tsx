@@ -34,10 +34,6 @@ export default function Document() {
         <meta name="geo.placename" content="Zürich" />
         <meta name="geo.position" content="47.3903;8.5157" />
         <meta name="ICBM" content="47.3903, 8.5157" />
-
-        {/* Language alternatives */}
-        <link rel="alternate" hrefLang="en" href="https://conf.zurichjs.com" />
-        <link rel="alternate" hrefLang="x-default" href="https://conf.zurichjs.com" />
       </Head>
       <body className="antialiased">
         <Main />

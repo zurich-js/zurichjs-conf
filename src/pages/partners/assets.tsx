@@ -18,6 +18,7 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import { aboutPageData } from '@/data/about-us';
 import { conferenceBlurbs, keyFacts, topics } from '@/data/partner-assets';
 import type { PublicProgramScheduleItem } from '@/lib/types/program-schedule';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 
 interface PartnerAssetsPageProps {
   dehydratedState: DehydratedState;
@@ -530,7 +531,7 @@ export const getStaticProps: GetStaticProps<PartnerAssetsPageProps> = async () =
   const { optionalQuery, dehydrate } = createPrefetch(queryClient);
 
   await Promise.all([
-    optionalQuery(publicSpeakersQueryOptions()),
+    optionalQuery({ ...publicSpeakersQueryOptions(), queryFn: getPublishedSpeakers }),
     optionalQuery(createWorkshopsScheduleQueryOptions()),
   ]);
 

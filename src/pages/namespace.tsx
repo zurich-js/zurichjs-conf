@@ -6,6 +6,7 @@ import { SEO } from '@/components/SEO';
 import { Countdown } from '@/components/molecules';
 import { ShapedSection, SiteFooter } from '@/components/organisms';
 import { NamespaceStudentSponsorshipForm } from '@/components/organisms/namespace';
+import { edition } from '@/config/edition';
 
 const googleFormFallbackUrl =
   'https://docs.google.com/forms/d/e/1FAIpQLScpq-Orha6BeQ4SCSQ5XSeowrFybb-jg8Q7Xh1oh8hZnxc0-w/viewform';
@@ -50,7 +51,7 @@ export default function NamespacePage() {
     <>
       <SEO
         title="Namespace Student Sponsorship"
-        description="Namespace is sponsoring student tickets for ZurichJS Conf 2026. Submit a project you are proud of for a chance to win a free conference ticket."
+        description="Namespace sponsored student tickets for ZurichJS Conf 2026. Students submitted a project they were proud of for a chance to win a free conference ticket."
         canonical="/namespace"
         ogImage="/images/og/namespace-student-sponsorship.png"
         ogType="website"
@@ -77,15 +78,17 @@ export default function NamespacePage() {
               Win a ZurichJS Conf ticket
             </Heading>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-brand-gray-dark md:text-md">
-              Namespace, our Platinum Sponsor, is giving away a limited number of tickets for ZurichJS Conf 2026
-              to university students graduating in 2026 who impress them most with their code.
+              Namespace, our Platinum Sponsor, gave away a limited number of tickets for ZurichJS Conf 2026
+              to university students graduating in 2026 who impressed them most with their code.
             </p>
 
             <div className="mt-8 flex flex-col-reverse items-center gap-6 lg:flex-row lg:justify-between">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button href="#apply" asChild variant="blue">
-                  Participate
-                </Button>
+                {!edition.hasEnded && (
+                  <Button href="#apply" asChild variant="blue">
+                    Participate
+                  </Button>
+                )}
               </div>
 
               <div className="lg:shrink-0 lg:pb-1 xl:mr-4">
@@ -205,11 +208,13 @@ export default function NamespacePage() {
           </div>
         </ShapedSection>
 
-        <ShapedSection shape="tighten" variant="gray-light" id="apply">
-          <div className="mx-auto max-w-4xl">
-            <NamespaceStudentSponsorshipForm fallbackUrl={googleFormFallbackUrl} />
-          </div>
-        </ShapedSection>
+        {!edition.hasEnded && (
+          <ShapedSection shape="tighten" variant="gray-light" id="apply">
+            <div className="mx-auto max-w-4xl">
+              <NamespaceStudentSponsorshipForm fallbackUrl={googleFormFallbackUrl} />
+            </div>
+          </ShapedSection>
+        )}
 
         <ShapedSection shape="widen" variant="dark" compactTop dropBottom>
           <SiteFooter showContactLinks />

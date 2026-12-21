@@ -132,7 +132,7 @@ export const aboutPageData: AboutPageData = {
     ],
     rightColumn: [
       "We believe in the power of community-driven learning and collaboration. Through engaging talks, hands-on workshops, and networking opportunities, we create an environment where ideas flourish and connections are made.",
-      "Join us for three days of inspiration, learning, and connection as we explore the future of web development together.",
+      "ZurichJS Conf 2026 was three days of inspiration, learning, and connection, exploring the future of web development together.",
     ],
   },
   stats: [
@@ -291,18 +291,18 @@ export const aboutPageData: AboutPageData = {
   },
   ctaSlides: [
     {
-      kicker: "Join Us",
-      title: "Be part of ZurichJS Conference 2026",
+      kicker: "Look Back",
+      title: "ZurichJS Conference 2026",
       leftColumn:
-        "Whether you're a seasoned JavaScript developer or just starting your journey, ZurichJS Conference 2026 offers something for everyone. Join hundreds of developers, make lasting connections, and be inspired by world-class speakers.",
+        "Hundreds of developers came to Technopark Zürich in September 2026 to learn from world-class speakers and make lasting connections.",
       rightColumn: [
-        "Don't miss this opportunity to be part of Switzerland's premier JavaScript conference. Secure your spot today and join us for three unforgettable days of learning, networking, and innovation.",
-        "We look forward to welcoming you to Technopark Zürich!",
+        "The speakers, talks, and workshops of the 2026 edition stay online.",
+        "Thank you to everyone who joined us!",
       ],
       buttons: [
         {
-          text: "Get Your Ticket",
-          url: "/#tickets",
+          text: "Browse The Talks",
+          url: "/talks",
           variant: "accent",
         },
       ],

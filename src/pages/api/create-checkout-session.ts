@@ -16,6 +16,7 @@ import { createServiceRoleClient } from '@/lib/supabase';
 import { APPAREL_SIZES, type ApparelSize } from '@/lib/types/ticket-constants';
 import { STATUS_DISCOUNTED_TICKET_VOUCHER_MESSAGE, VIP_WORKSHOP_DISCOUNT_PERCENT } from '@/lib/cart-operations';
 import type { Json } from '@/lib/types/database';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('Create Checkout Session');
 
@@ -367,6 +368,8 @@ export default async function handler(
     });
     return;
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const { cart, customerInfo } = req.body as CheckoutSessionRequest;

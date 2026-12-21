@@ -453,7 +453,7 @@ export function renderCollectionOg({ kind, speakers }: CollectionOgInput) {
   const subtitle = isWorkshop
     ? 'Packed full of knowledge.'
     : kind === 'speakers'
-      ? 'Industry leaders coming to Zurich.'
+      ? 'Industry leaders in Zurich.'
       : 'Picked by the community\nfor the community.';
 
   return (

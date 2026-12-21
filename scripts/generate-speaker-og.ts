@@ -16,6 +16,7 @@
 import { readFileSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { edition } from '@/config/edition';
 
 const OUTPUT_DIR = path.join(process.cwd(), 'public', 'og', 'speakers');
 
@@ -53,6 +54,11 @@ async function main(): Promise<void> {
   const enabled = process.env.VERCEL === '1' || process.env.NETLIFY === 'true' || process.env.OG_GENERATE === '1';
   if (!enabled) {
     console.log('[og:generate] Skipping (not a hosted build). Set OG_GENERATE=1 to force.');
+    return;
+  }
+
+  if (edition.hasEnded) {
+    console.log(`[og:generate] Skipping: the ${edition.year} images are committed.`);
     return;
   }
 

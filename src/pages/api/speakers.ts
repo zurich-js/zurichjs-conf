@@ -14,7 +14,7 @@
  */
 
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getProgramSpeakerCount, getVisibleSpeakersWithSessions } from '@/lib/cfp/speakers';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 import type { PublicSpeaker } from '@/lib/types/cfp';
 import { logger } from '@/lib/logger';
 
@@ -44,11 +44,8 @@ export default async function handler(
   }
 
   try {
-    const [visibleSpeakers, programSpeakerCount] = await Promise.all([
-      getVisibleSpeakersWithSessions(),
-      getProgramSpeakerCount(),
-    ]);
-    let speakers = visibleSpeakers;
+    const { speakers: publishedSpeakers, programSpeakerCount } = await getPublishedSpeakers();
+    let speakers = publishedSpeakers;
 
     if (req.query.featured === 'true') {
       speakers = speakers.filter((s) => s.is_featured);

@@ -10,6 +10,7 @@ import { getCurrencyFromCountry } from '@/config/currency';
 import { logger } from '@/lib/logger';
 import { getClientIp } from '@/lib/rate-limit';
 import { notifyStatusVerification } from '@/lib/platform-notifications';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('Student Verification API');
 
@@ -215,6 +216,8 @@ export default async function handler(
     });
     return;
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const body = req.body as VerificationRequest;

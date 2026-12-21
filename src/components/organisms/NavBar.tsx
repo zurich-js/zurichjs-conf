@@ -5,6 +5,7 @@ import { Menu, ShoppingCart, X } from "lucide-react";
 import { Dialog } from "@headlessui/react";
 import { Logo, Button, SocialIcon } from "@/components/atoms";
 import { useCart } from "@/contexts/CartContext";
+import { edition } from '@/config/edition';
 
 export interface NavBarProps {
   scrollThreshold?: number;
@@ -14,6 +15,7 @@ export interface NavBarProps {
 const navLinks = [
   { label: "Schedule", href: "/schedule" },
   { label: "Speakers", href: "/speakers" },
+  { label: "Talks", href: "/talks" },
   { label: "Workshops", href: "/workshops" },
 ];
 
@@ -45,7 +47,7 @@ export const NavBar: React.FC<NavBarProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const { cart } = useCart();
   const cartCount = cart.totalItems;
-  const hasCart = cartCount > 0;
+  const hasCart = cartCount > 0 && !edition.hasEnded;
 
   // Hide NavBar on admin and CFP sub-routes (but not /cfp itself)
   const shouldHideNavBar = router.pathname.startsWith('/admin') || router.pathname.startsWith('/cfp/');
@@ -128,14 +130,16 @@ export const NavBar: React.FC<NavBarProps> = ({
                 </span>
               </Link>
             )}
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleGetTickets}
-              className="h-8 px-4 text-sm font-semibold hover:bg-brand-dark"
-            >
-              Tickets
-            </Button>
+            {!edition.hasEnded && (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleGetTickets}
+                className="h-8 px-4 text-sm font-semibold hover:bg-brand-dark"
+              >
+                Tickets
+              </Button>
+            )}
           </div>
 
           <div className="lg:hidden flex items-center gap-1">
@@ -196,17 +200,19 @@ export const NavBar: React.FC<NavBarProps> = ({
                 {link.label}
               </Link>
             ))}
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => {
-                handleGetTickets();
-                setMobileMenuOpen(false);
-              }}
-              className="mt-4"
-            >
-              Tickets
-            </Button>
+            {!edition.hasEnded && (
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => {
+                  handleGetTickets();
+                  setMobileMenuOpen(false);
+                }}
+                className="mt-4"
+              >
+                Tickets
+              </Button>
+            )}
             {hasCart && (
               <Link
                 href="/cart"

@@ -8,6 +8,7 @@ import Stripe from 'stripe';
 import { getStripeRedirectUrls } from '@/lib/url';
 import { logger } from '@/lib/logger';
 import { validateCheckoutPrices } from '@/lib/stripe/validate-checkout';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('Checkout Create Session');
 
@@ -49,6 +50,8 @@ export default async function handler(
     });
     return;
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const { priceId } = req.body;

@@ -10,7 +10,7 @@
  */
 
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { getPublicSponsors } from '@/lib/sponsorship';
+import { getPublishedSponsors } from '@/lib/edition/published';
 import { logger } from '@/lib/logger';
 
 const log = logger.scope('Public Sponsors API');
@@ -22,7 +22,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const sponsors = await getPublicSponsors();
+    const sponsors = await getPublishedSponsors();
 
     res.setHeader('Cache-Control', CACHE_CONTROL);
 

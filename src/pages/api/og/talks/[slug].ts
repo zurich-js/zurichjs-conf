@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { renderSessionDetailOg } from '@/lib/og/program-images';
 import { sendOgImage } from '@/lib/og/runtime-node';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse): Promise<void> {
   if (req.method !== 'GET') {
@@ -12,7 +12,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const slug = typeof req.query.slug === 'string' ? req.query.slug : '';
 
   try {
-    const { speakers } = await fetchPublicSpeakers();
+    const { speakers } = await getPublishedSpeakers();
     const speaker = speakers.find((entry) =>
       entry.sessions.some((session) => session.type !== 'workshop' && session.slug === slug)
     );

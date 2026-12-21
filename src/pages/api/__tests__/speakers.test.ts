@@ -7,6 +7,12 @@ const mocks = vi.hoisted(() => ({
   loggerError: vi.fn(),
 }));
 
+vi.mock('@/config/edition', () => ({
+  edition: { year: 2026, hasEnded: false, archivedOn: '2026-12-21' },
+}));
+vi.mock('@/lib/sponsorship/sponsors', () => ({ getPublicSponsors: vi.fn() }));
+vi.mock('@/lib/partnerships/public', () => ({ getPublicCommunityPartners: vi.fn() }));
+vi.mock('@/lib/program/schedule', () => ({ buildPublicProgramScheduleItems: vi.fn(), getPublicScheduleRows: vi.fn() }));
 vi.mock('@/lib/cfp/speakers', () => ({
   getProgramSpeakerCount: mocks.getProgramSpeakerCount,
   getVisibleSpeakersWithSessions: mocks.getVisibleSpeakersWithSessions,

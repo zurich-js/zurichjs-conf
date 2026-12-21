@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { addTicketWaitlistContact, sendTicketWaitlistConfirmationEmail } from '@/lib/email';
 import { notifyTicketWaitlist } from '@/lib/platform-notifications/send';
 import { serverAnalytics } from '@/lib/analytics/server';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const schema = z.object({
   email: z.string().email('Please enter a valid email address'),
@@ -31,6 +32,8 @@ export default async function handler(
       error: 'Method not allowed',
     });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const parsed = schema.safeParse(req.body);
