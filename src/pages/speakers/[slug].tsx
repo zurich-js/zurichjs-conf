@@ -10,9 +10,10 @@ import { SessionCard } from '@/components/scheduling';
 import { addConferenceReminder } from '@/components/scheduling/session-actions';
 import { analytics, trackSpeakerViewed } from '@/lib/analytics';
 import { shareNatively } from '@/lib/native-share';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 import type { PublicSession, PublicSpeaker } from '@/lib/types/cfp';
 import { BellPlus, ChevronLeft, Share2 } from 'lucide-react';
+import { edition } from '@/config/edition';
 
 type SessionTabId = 'talks' | 'workshops' | 'sessions';
 
@@ -193,9 +194,9 @@ function UnannouncedSessionNotice() {
 function McProfileNotice({ firstName }: { firstName: string }) {
   return (
     <article>
-      <h2 className="text-lg font-bold leading-tight">{firstName} is the MC</h2>
+      <h2 className="text-lg font-bold leading-tight">{firstName} was the MC</h2>
       <p className="mt-3 max-w-2xl text-sm leading-7">
-        As MC, {firstName} will guide the room, introduce speakers, and keep the ZurichJS Conf program moving.
+        As MC, {firstName} guided the room, introduced the speakers, and kept the ZurichJS Conf program moving.
       </p>
     </article>
   );
@@ -285,7 +286,7 @@ export default function SpeakerDetailPage({ speaker }: SpeakerDetailPageProps) {
   const handleShare = async () => {
     await shareNatively({
       title: `${fullName} at ZurichJS Conference`,
-      text: speaker.bio || `${fullName} is speaking at ZurichJS Conference.`,
+      text: speaker.bio || `${fullName} spoke at ZurichJS Conference.`,
       url: profileUrl,
     });
   };
@@ -430,18 +431,20 @@ export default function SpeakerDetailPage({ speaker }: SpeakerDetailPageProps) {
                             />
 
                             {currentTab && currentTab.sessions.length > 0 ? (
-                                <div className="mt-8 space-y-5">
-                                    {currentTab.sessions.map((session) => (
-                                        <SessionCard
-                                            key={session.id}
-                                            id={`session-${session.id}`}
-                                            session={session}
-                                            speakers={session.speakers}
-                                            href={session.type === 'workshop' ? `/workshops/${session.slug}` : session.type === 'panel' ? undefined : `/talks/${session.slug}`}
-                                            showDuration
-                                        />
-                                    ))}
-                                </div>
+                                sessionTabs.map((tab) => (
+                                    <div key={tab.id} hidden={tab.id !== currentTab.id} className="mt-8 space-y-5">
+                                        {tab.sessions.map((session) => (
+                                            <SessionCard
+                                                key={session.id}
+                                                id={`session-${session.id}`}
+                                                session={session}
+                                                speakers={session.speakers}
+                                                href={session.type === 'workshop' ? `/workshops/${session.slug}` : session.type === 'panel' ? undefined : `/talks/${session.slug}`}
+                                                showDuration
+                                            />
+                                        ))}
+                                    </div>
+                                ))
                             ) : (
                                 <div className="mt-8">
                                     <UnannouncedSessionNotice />
@@ -453,48 +456,50 @@ export default function SpeakerDetailPage({ speaker }: SpeakerDetailPageProps) {
                     </div>
                 </SectionContainer>
 
-                <SectionContainer className="pb-16 md:pb-20">
-                    <div className="mx-auto max-w-2xl">
-                        <SpeakerActionSlider>
-                            <div>
-                                <h2 className="text-lg font-bold tracking-tight text-brand-black">
-                                    Wanna make sure you get to talk to {speaker.first_name}?
-                                </h2>
-                                <div className="mt-6 text-sm leading-7 text-brand-gray-darkest">
-                                    <p>
-                                        VIP ticket holders get exclusive goodies and exclusive access to the after-party.
-                                        There are still VIP tickets available, <b>get yours</b>!
-                                    </p>
-                                </div>
-                                <div className="flex flex-col items-center gap-4 mt-6">
-                                    <Button variant="primary" size="md" asChild href="/#tickets">
-                                        Get VIP
-                                    </Button>
-                                    <p className="text-sm text-brand-gray-darkest">... or</p>
-                                    <div className="flex flex-col gap-2.5 items-center justify-center xs:flex-row">
-                                        <Button variant="outline" size="md" onClick={handleReminder} forceDark>
-                                            <BellPlus className="size-5" /> Set reminder
-                                        </Button>
-                                        <Button variant="outline" size="md" onClick={handleShare} forceDark>
-                                            <Share2 className="size-5" /> Share with...
-                                        </Button>
-                                    </div>
-                                </div>
-                            </div>
+                {!edition.hasEnded && (
+                  <SectionContainer className="pb-16 md:pb-20">
+                      <div className="mx-auto max-w-2xl">
+                          <SpeakerActionSlider>
+                              <div>
+                                  <h2 className="text-lg font-bold tracking-tight text-brand-black">
+                                      Wanna make sure you get to talk to {speaker.first_name}?
+                                  </h2>
+                                  <div className="mt-6 text-sm leading-7 text-brand-gray-darkest">
+                                      <p>
+                                          VIP ticket holders get exclusive goodies and exclusive access to the after-party.
+                                          There are still VIP tickets available, <b>get yours</b>!
+                                      </p>
+                                  </div>
+                                  <div className="flex flex-col items-center gap-4 mt-6">
+                                      <Button variant="primary" size="md" asChild href="/#tickets">
+                                          Get VIP
+                                      </Button>
+                                      <p className="text-sm text-brand-gray-darkest">... or</p>
+                                      <div className="flex flex-col gap-2.5 items-center justify-center xs:flex-row">
+                                          <Button variant="outline" size="md" onClick={handleReminder} forceDark>
+                                              <BellPlus className="size-5" /> Set reminder
+                                          </Button>
+                                          <Button variant="outline" size="md" onClick={handleShare} forceDark>
+                                              <Share2 className="size-5" /> Share with...
+                                          </Button>
+                                      </div>
+                                  </div>
+                              </div>
 
-                            <div>
-                                <h2 className="text-lg font-bold tracking-tight text-brand-black">
-                                    Got your ticket yet?
-                                </h2>
-                                <div className="flex flex-col items-center gap-4 mt-6">
-                                    <Button variant="primary" size="md" asChild href="/#tickets">
-                                        Join the conference
-                                    </Button>
-                                </div>
-                            </div>
-                        </SpeakerActionSlider>
-                    </div>
-                </SectionContainer>
+                              <div>
+                                  <h2 className="text-lg font-bold tracking-tight text-brand-black">
+                                      Got your ticket yet?
+                                  </h2>
+                                  <div className="flex flex-col items-center gap-4 mt-6">
+                                      <Button variant="primary" size="md" asChild href="/#tickets">
+                                          Join the conference
+                                      </Button>
+                                  </div>
+                              </div>
+                          </SpeakerActionSlider>
+                      </div>
+                  </SectionContainer>
+                )}
 
                 <ShapedSection shape="straight" variant="dark" compactTop>
                     <SiteFooter showContactLinks />
@@ -505,7 +510,7 @@ export default function SpeakerDetailPage({ speaker }: SpeakerDetailPageProps) {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-    const { speakers } = await fetchPublicSpeakers();
+    const { speakers } = await getPublishedSpeakers();
     return {
         paths: speakers.map((entry) => ({ params: { slug: entry.slug } })),
         fallback: 'blocking',
@@ -514,7 +519,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps<SpeakerDetailPageProps> = async ({ params }) => {
     const slug = typeof params?.slug === 'string' ? params.slug : '';
-    const { speakers } = await fetchPublicSpeakers();
+    const { speakers } = await getPublishedSpeakers();
     const speaker = speakers.find((entry) => entry.slug === slug);
 
     if (!speaker) {

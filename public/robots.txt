@@ -8,6 +8,8 @@ Allow: /
 # Disallow admin and transactional pages
 Disallow: /admin
 Disallow: /api/
+# Social card images
+Allow: /api/og/
 Disallow: /cart
 Disallow: /success
 Disallow: /manage-order

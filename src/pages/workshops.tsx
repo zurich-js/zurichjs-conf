@@ -12,6 +12,9 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import { createWorkshopsScheduleQueryOptions } from '@/lib/queries/workshops';
 import type { PublicProgramScheduleItem } from '@/lib/types/program-schedule';
 import type { WorkshopOfferingSummary } from '@/lib/workshops/stripePriceLookup';
+import type { GetStaticProps } from 'next';
+import { getPublishedProgram } from '@/lib/edition/published';
+import { edition } from '@/config/edition';
 
 const TAB_VALUES = ['morning', 'lunch', 'afternoon'] as const;
 type TabValue = (typeof TAB_VALUES)[number];
@@ -92,7 +95,12 @@ function orderWorkshopsByOccupancy(
   });
 }
 
-export default function WorkshopsPage() {
+interface WorkshopsPageProps {
+  /** The program without prices. Prices load in the browser while sales are open. */
+  items: PublicProgramScheduleItem[];
+}
+
+export default function WorkshopsPage({ items: publishedItems }: WorkshopsPageProps) {
   // URL-driven so back-navigation and shared links preserve the slot view.
   const [activeTab, setActiveTab] = useQueryState<TabValue>(
     'slot',
@@ -105,7 +113,10 @@ export default function WorkshopsPage() {
     () => createWorkshopsScheduleQueryOptions(currency),
     [currency]
   );
-  const { data, isLoading, isError, refetch, isFetching } = useQuery(queryOptions);
+  const { data, isLoading, isError, refetch, isFetching } = useQuery({
+    ...queryOptions,
+    enabled: !edition.hasEnded,
+  });
 
   const partitioned = useMemo(
     () => (data ? partitionByTab(data.items) : null),
@@ -113,6 +124,7 @@ export default function WorkshopsPage() {
   );
 
   const visibleItems = useMemo(() => {
+    if (edition.hasEnded) return filterDay(publishedItems);
     if (!partitioned || !data) return [];
 
     const items = activeTab === 'morning'
@@ -122,7 +134,7 @@ export default function WorkshopsPage() {
         : partitioned.lunch;
 
     return orderWorkshopsByOccupancy(items, data.offeringsBySubmissionId);
-  }, [activeTab, data, partitioned]);
+  }, [activeTab, data, partitioned, publishedItems]);
 
   const showAfternoonMobileHint =
     activeTab === 'morning' && Boolean(partitioned && hasPublishedWorkshop(partitioned.afternoon));
@@ -141,7 +153,7 @@ export default function WorkshopsPage() {
     <>
       <SEO
         title="Workshops"
-        description="Explore ZurichJS Conf 2026 workshops."
+        description="The hands-on workshops of Zurich Engineering Day at ZurichJS Conf 2026, held on September 10, 2026 in Zurich, Switzerland."
         canonical="/workshops"
         ogImage="/api/og/workshops"
         keywords="zurichjs workshops, engineering day workshops, zurichjs conf workshops"
@@ -156,7 +168,7 @@ export default function WorkshopsPage() {
             Zurich Engineering Day
           </Heading>
           <p className="mt-6 max-w-screen-md text-lg text-brand-gray-light">
-            Accelerate your learning with a full day of workshops for Software Engineers from all domains.
+            A full day of workshops for software engineers from all domains.
           </p>
           <p className="mt-4 text-brand-gray-light">
             Organized by the ZurichJS team.
@@ -165,23 +177,25 @@ export default function WorkshopsPage() {
 
         <ShapedSection shape="straight" variant="light" dropTop dropBottom compact>
           <div className="mx-auto max-w-screen-lg">
-            <div ref={tabsRef}>
-              <DayTabs
-                tabs={workshopProgramSections.map((section) => ({
-                  id: section.id,
-                  label: section.label,
-                  date: section.date,
-                }))}
-                activeTab={activeTab}
-                onTabChange={(tabId) => {
-                  if ((TAB_VALUES as readonly string[]).includes(tabId)) {
-                    setActiveTab(tabId as TabValue);
-                  }
-                }}
-                color="blue"
-                className="pt-0"
-              />
-            </div>
+            {!edition.hasEnded && (
+              <div ref={tabsRef}>
+                <DayTabs
+                  tabs={workshopProgramSections.map((section) => ({
+                    id: section.id,
+                    label: section.label,
+                    date: section.date,
+                  }))}
+                  activeTab={activeTab}
+                  onTabChange={(tabId) => {
+                    if ((TAB_VALUES as readonly string[]).includes(tabId)) {
+                      setActiveTab(tabId as TabValue);
+                    }
+                  }}
+                  color="blue"
+                  className="pt-0"
+                />
+              </div>
+            )}
 
             <div className="mt-8 flex flex-col gap-4">
               {isLoading && <ScheduleSkeleton />}
@@ -193,14 +207,13 @@ export default function WorkshopsPage() {
                   No published workshops in this slot yet — check back soon.
                 </p>
               )}
-              {data &&
-                visibleItems.map((item) => (
+              {visibleItems.map((item) => (
                   <ProgramScheduleItemCard
                     key={item.id}
                     item={item}
                     placeholderVariant={activeTab === 'lunch' ? 'slot' : 'plain'}
                     expandableSessions
-                    offeringsBySubmissionId={data.offeringsBySubmissionId}
+                    offeringsBySubmissionId={data?.offeringsBySubmissionId}
                   />
                 ))}
               {showAfternoonMobileHint && (
@@ -216,38 +229,42 @@ export default function WorkshopsPage() {
           </div>
         </ShapedSection>
 
-        <ShapedSection shape="straight" variant="dark" compact>
-          <div className="mx-auto max-w-screen-lg">
-            <Kicker variant="dark" className="mb-3">Supercharge learning</Kicker>
-            <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Pair your conference experience with a workshop day
-            </Heading>
-            <p className="mt-4 max-w-2xl text-base leading-7 md:leading-8 text-brand-gray-light">
-              Workshops are designed as a focused add-on for attendees who want more hands-on time with the speakers and topics they care about most.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button variant="primary" asChild href="/#tickets">
-                Add the conference too
-              </Button>
+        {!edition.hasEnded && (
+          <ShapedSection shape="straight" variant="dark" compact>
+            <div className="mx-auto max-w-screen-lg">
+              <Kicker variant="dark" className="mb-3">Supercharge learning</Kicker>
+              <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
+                Pair your conference experience with a workshop day
+              </Heading>
+              <p className="mt-4 max-w-2xl text-base leading-7 md:leading-8 text-brand-gray-light">
+                Workshops are designed as a focused add-on for attendees who want more hands-on time with the speakers and topics they care about most.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button variant="primary" asChild href="/#tickets">
+                  Add the conference too
+                </Button>
+              </div>
             </div>
-          </div>
-        </ShapedSection>
+          </ShapedSection>
+        )}
 
-        <ShapedSection shape="straight" variant="medium" compact>
-          <div className="mx-auto max-w-screen-lg">
-            <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Enable learning for everyone
-            </Heading>
-            <p className="mt-4 text-base leading-7 md:leading-8 text-brand-gray-light">
-              Sponsorship helps us make Zurich Engineering Day accessible to more people. Partner packages include workshop seats for your team and can help fund learning opportunities for attendees who would otherwise miss out.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button variant="blue" asChild href="/sponsorship">
-                Sponsor the conference
-              </Button>
+        {!edition.hasEnded && (
+          <ShapedSection shape="straight" variant="medium" compact>
+            <div className="mx-auto max-w-screen-lg">
+              <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
+                Enable learning for everyone
+              </Heading>
+              <p className="mt-4 text-base leading-7 md:leading-8 text-brand-gray-light">
+                Sponsorship helps us make Zurich Engineering Day accessible to more people. Partner packages include workshop seats for your team and can help fund learning opportunities for attendees who would otherwise miss out.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button variant="blue" asChild href="/sponsorship">
+                  Sponsor the conference
+                </Button>
+              </div>
             </div>
-          </div>
-        </ShapedSection>
+          </ShapedSection>
+        )}
 
         <ShapedSection shape="straight" variant="dark" compactTop>
           <SiteFooter showContactLinks />
@@ -256,6 +273,11 @@ export default function WorkshopsPage() {
     </>
   );
 }
+
+export const getStaticProps: GetStaticProps<WorkshopsPageProps> = async () => ({
+  props: { items: await getPublishedProgram() },
+  revalidate: 86400,
+});
 
 function ScheduleSkeleton() {
   return (

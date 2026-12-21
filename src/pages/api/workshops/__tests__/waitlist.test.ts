@@ -31,6 +31,8 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+vi.mock('@/config/edition', () => ({ edition: { year: 2026, hasEnded: false } }));
+
 vi.mock('@/lib/email', () => ({
   addWorkshopWaitlistContact: mocks.addWorkshopWaitlistContact,
   sendWorkshopWaitlistConfirmationEmail: mocks.sendWorkshopWaitlistConfirmationEmail,

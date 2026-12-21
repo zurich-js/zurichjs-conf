@@ -4,6 +4,7 @@
  * jump to (and discover) every section of their ticket management page.
  */
 
+import { edition } from '@/config/edition';
 import {
   ArrowRightLeft,
   CalendarDays,
@@ -50,7 +51,7 @@ export function SectionNav({ isVip, hasPendingUpgrade }: SectionNavProps) {
     { id: MANAGE_ORDER_SECTIONS.ticketDetails, label: 'Ticket Details', icon: Ticket },
     ...(isVip ? [{ id: MANAGE_ORDER_SECTIONS.vipBenefits, label: 'VIP Benefits', icon: Crown }] : []),
     { id: MANAGE_ORDER_SECTIONS.apparel, label: 'Apparel', icon: Shirt },
-    ...(hasPendingUpgrade || !isVip
+    ...(hasPendingUpgrade || (!isVip && !edition.hasEnded)
       ? [{ id: MANAGE_ORDER_SECTIONS.vipUpgrade, label: 'VIP Upgrade', icon: Sparkles }]
       : []),
     { id: MANAGE_ORDER_SECTIONS.eventInfo, label: 'Event Info', icon: CalendarDays },

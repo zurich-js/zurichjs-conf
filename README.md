@@ -183,16 +183,42 @@ All write operations are idempotent:
 
 ## Deployment
 
-See [deployment.md](./docs/deployment.md) for detailed instructions.
+The site can run on Netlify (`netlify.toml`) or Vercel from the same commit. Both
+hosts resolve through `src/config/deployment.ts`; app code must not read
+`VERCEL_*` or Netlify's build variables directly.
 
-Quick deploy to Vercel:
+Netlify setup:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/your-repo/zurichjs-conf)
+- **Environment variables:** set them in the Netlify UI, not `netlify.toml`, which
+  functions cannot read. Server-side variables need the Builds and Functions scopes.
+- **Deploy Previews:** give the `deploy-preview` and `branch-deploy` contexts Stripe
+  test keys and a non-production Supabase project. The Supabase/Vercel integration
+  that binds each preview to its own branch database does not run on Netlify, so a
+  value set for all contexts points previews at production.
+- **Stripe webhook:** the endpoint is `/api/webhooks/stripe` on the production domain.
+- **Function limits:** 60 seconds and 6 MB per request or response. The admin badge
+  export and apparel reminders ask for 300 seconds and can exceed this.
 
-**Important**:
-- Set all environment variables in Vercel
-- Apply database migrations to production Supabase
-- Configure Stripe webhook URL to production endpoint
+Before pointing the domain at a new host, check every public URL against it:
+
+```bash
+node scripts/check-public-urls.mjs https://<deployment-url>
+```
+
+### Archived edition
+
+`src/config/edition.ts` says whether the edition has ended. While `hasEnded` is `true`:
+
+- Public pages, public APIs and social cards read `src/data/editions/2026/` and `public/images/editions/2026/`, not the database.
+- Public checkout, waitlist, cart recovery, team request, student and discount routes answer 410.
+- Admin tools, emails, ticket pages and the Stripe webhook still use the live database.
+
+Setting `hasEnded` to `false` reopens sales and reads the database again. It does not rewrite
+text: `robots.txt`, `llms.txt`, `llms-full.txt`, the FAQ page and page descriptions describe
+2026 as a past event, so write new ones for the new edition. Before you switch, give the 2026 pages
+their own `/2026/` URLs and redirect the old ones, or the new edition replaces them.
+
+Apply database migrations to production Supabase before deploying code that needs them.
 
 ## Contributing
 

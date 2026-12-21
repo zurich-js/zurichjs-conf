@@ -67,11 +67,9 @@ export function CalculatorSection({
 }
 
 const SPENDING_TIPS = [
-  'Book your ticket during the early bird phase',
   'Fly mid-week or with budget airlines',
   'Share an apartment with other attendees',
   'Stay 2-3 tram stops from the venue — same convenience, lower prices',
-  'Student or unemployed? Apply for a discounted ticket',
 ];
 
 /** Tips section below the cost breakdown */

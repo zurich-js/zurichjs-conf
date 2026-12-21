@@ -1,53 +1,95 @@
 # ZurichJS Conf 2026
 
-> ZurichJS Conf is Switzerland's premier JavaScript conference and one of the top JavaScript conferences in Europe for 2026. Taking place September 11th, 2026 at Technopark Zürich. Join 300+ developers for expert talks, hands-on workshops, and networking.
+> ZurichJS Conf 2026 took place on September 11, 2026 at Technopark Zürich, Switzerland. Organized by the ZurichJS community, it featured talks, hands-on workshops, and networking. The edition has ended and tickets are no longer on sale.
 
-For extended information, see: https://conf.zurichjs.com/llms-full.txt
+For speaker bios and abstracts, see: https://conf.zurichjs.com/llms-full.txt
 
-## Conference Details
+## Facts
 
 - **Event**: ZurichJS Conf 2026
-- **Date**: September 11th, 2026
-- **Location**: Technopark Zürich, Technoparkstrasse 1, 8005 Zürich, Switzerland
+- **Status**: Ended
+- **Conference day**: September 11, 2026
+- **Workshop day (Zurich Engineering Day)**: September 10, 2026
+- **Community meetup**: September 9, 2026
+- **Venue**: Technopark Zürich, Technoparkstrasse 1, 8005 Zürich, Switzerland
 - **Capacity**: 300+ attendees
+- **Format**: In person
 - **Language**: English
-- **Topics**: JavaScript, TypeScript, React, Node.js, Web Development, Frontend, Full-stack
+- **Organizer**: ZurichJS, part of the Swiss JavaScript Group, a non-profit association registered in Switzerland
+- **Next edition**: Not announced yet. Sign up on the homepage to hear about it.
 
-## Why Attend
+## Talks
 
-ZurichJS Conf 2026 is one of the top JavaScript conferences in Europe for 2026. Features include:
+- [CSS is eating JavaScript](https://conf.zurichjs.com/talks/css-is-eating-javascript): Kevin Powell
+- [Dead Code Shouldn’t Exist: How We Removed 28k Lines of Code, One Knip at a Time](https://conf.zurichjs.com/talks/dead-code-shouldn-t-exist-how-we-removed-28k-lines-of-code-one-knip-at-a-time): Dominik Dorfmeister
+- [How I Made Immer Twice as Fast: Performance Optimization in Practice](https://conf.zurichjs.com/talks/how-i-made-immer-twice-as-fast-performance-optimization-in-practice): Mark Erikson
+- [Angular in the Era of Autonomous Engineering](https://conf.zurichjs.com/talks/angular-in-the-era-of-autonomous-engineering): Tracy Lee
+- [How to make full-stack frameworks work on a platform like Netlify](https://conf.zurichjs.com/talks/how-to-make-full-stack-frameworks-work-on-a-platform-like-netlify): Philippe Serhal
+- [(Re)building a Framework: Lessons, Community, and Impostor Syndrome](https://conf.zurichjs.com/talks/re-building-a-framework-lessons-community-and-impostor-syndrome): Atila Fassina
+- [e18e & friends - Live Episode](https://conf.zurichjs.com/talks/e18e-friends-live-episode): Alexander Lichter, Debbie O'Brien, James Garbutt, Scott Tolinski, Santosh Yadav
+- [Taste: Designing AI Products People Actually Want to Use](https://conf.zurichjs.com/talks/taste-designing-ai-products-people-actually-want-to-use): Tejas Kumar
+- [Artful Defense: Let's Sketch Web Security](https://conf.zurichjs.com/talks/artful-defense-let-s-sketch-web-security): Ramona Schwering
+- [Bug Report In, Pull Request Out: Agentic CI with Playwright](https://conf.zurichjs.com/talks/bug-report-in-pull-request-out-agentic-ci-with-playwright): Debbie O'Brien
+- ["Hold My Beer": From Memory Scanning to gRPC in the Pokémon World](https://conf.zurichjs.com/talks/hold-my-beer-from-memory-scanning-to-grpc-in-the-pok-mon-world): Daniel Noel-Davies
+- [The True Cost of AI Coding](https://conf.zurichjs.com/talks/the-true-cost-of-ai-coding): Scott Tolinski
+- [Building for the Open Web](https://conf.zurichjs.com/talks/building-for-the-open-web): Daniel Roe
 
-- Expert talks from industry-leading JavaScript developers
-- Hands-on workshops on modern web technologies
-- Networking opportunities with 300+ developers
-- Located in Zürich, Switzerland's tech hub
+## Workshops
 
-## Tickets
+- [TanStack Query - Beyond the Basics](https://conf.zurichjs.com/workshops/tanstack-query-beyond-the-basics): Dominik Dorfmeister
+- [AI inside your documents: build a next-gen rich text editor with Tiptap](https://conf.zurichjs.com/workshops/ai-inside-your-documents-build-a-next-gen-rich-text-editor-with-tiptap): Arnau Gómez Farell
+- [Chaos to Calm: An Advanced Full-Stack Guide to Reliability](https://conf.zurichjs.com/workshops/chaos-to-calm-an-advanced-full-stack-guide-to-reliability): Daniel Afonso
+- [React: Internals and Advanced Performance Patterns](https://conf.zurichjs.com/workshops/react-internals-and-advanced-performance-patterns): Matheus Albuquerque
+- [Building and Deploying a Multi-Agent AI D&D with TypeScript](https://conf.zurichjs.com/workshops/building-and-deploying-a-multi-agent-ai-d-d-with-typescript): Salih Güler
 
-Tickets are available starting from CHF 175:
+## Speakers
 
-- Student / Unemployed: CHF 175
-- Standard: CHF 345
-- VIP: CHF 545
+- [Alexander Lichter](https://conf.zurichjs.com/speakers/alexander-lichter): DevRel at VoidZero
+- [Arnau Gómez Farell](https://conf.zurichjs.com/speakers/arnau-g-mez-farell): Senior Full Stack Engineer at Tiptap
+- [Atila Fassina](https://conf.zurichjs.com/speakers/atila-fassina): Fullstack Engineer at Databricks
+- [Carmen Huidobro](https://conf.zurichjs.com/speakers/carmen-huidobro): Chief Technology Officer at Incredible Holding GmbH
+- [Daniel Afonso](https://conf.zurichjs.com/speakers/daniel-afonso): Senior Developer Advocate at PagerDuty
+- [Daniel Noel-Davies](https://conf.zurichjs.com/speakers/daniel-noel-davies): Founder at Pokélink
+- [Daniel Roe](https://conf.zurichjs.com/speakers/daniel-roe): Nuxt Core Team Lead at Vercel
+- [Debbie O'Brien](https://conf.zurichjs.com/speakers/debbie-o-brien): Developer Educator
+- [Dominik Dorfmeister](https://conf.zurichjs.com/speakers/dominik-dorfmeister): Maintainer of TanStack Query, Software Engineer at Sentry
+- [James Garbutt](https://conf.zurichjs.com/speakers/james-garbutt): Lead at e18e
+- [Kevin Powell](https://conf.zurichjs.com/speakers/kevin-powell): Educator at Embrace the Cascade
+- [Mark Erikson](https://conf.zurichjs.com/speakers/mark-erikson): Senior Engineer at Replay.io
+- [Matheus Albuquerque](https://conf.zurichjs.com/speakers/matheus-albuquerque): Staff Software Engineer at Medallia
+- [Philippe Serhal](https://conf.zurichjs.com/speakers/philippe-serhal): Staff Software Engineer at Netlify
+- [Ramona Schwering](https://conf.zurichjs.com/speakers/ramona-schwering): Developer Relations Engineer at Mittwald
+- [Salih Güler](https://conf.zurichjs.com/speakers/salih-g-ler): Senior Developer Advocate at AWS
+- [Santosh Yadav](https://conf.zurichjs.com/speakers/santosh-yadav): Principal Developer Advocate at CodeRabbit
+- [Scott Tolinski](https://conf.zurichjs.com/speakers/scott-tolinski): Co-Host of Syntax.fm at Sentry
+- [Tejas Kumar](https://conf.zurichjs.com/speakers/tejas-kumar): ConTejas Host & Developer Advocate at IBM
+- [Tony Edwards](https://conf.zurichjs.com/speakers/tony-edwards): Lead Mobile Developer at Sapphire Holidays
+- [Tracy Lee](https://conf.zurichjs.com/speakers/tracy-lee): CEO at This Dot Labs
+
+## Key Pages
+
+- [Homepage](https://conf.zurichjs.com/): Overview of the conference
+- [Schedule](https://conf.zurichjs.com/schedule): The program of all three days
+- [Talks](https://conf.zurichjs.com/talks): Every talk
+- [Workshops](https://conf.zurichjs.com/workshops): Every workshop
+- [Speakers](https://conf.zurichjs.com/speakers): Every speaker
+- [About](https://conf.zurichjs.com/about): The team, the venue, and the mission
+- [Blog](https://conf.zurichjs.com/blog): News and articles
+- [Call for Papers](https://conf.zurichjs.com/cfp): Closed for 2026
+- [Sponsorship](https://conf.zurichjs.com/sponsorship): Partner with the conference
 
 ## Contact
 
 - Website: https://conf.zurichjs.com
 - Email: hello@zurichjs.com
 - LinkedIn: https://www.linkedin.com/company/zurichjs
+- Bluesky: https://bsky.app/profile/zurichjs.com
 - Instagram: https://www.instagram.com/zurich.js
-- Twitter: https://twitter.com/zurichjs
-
-## Key Pages
-
-- [Homepage](https://conf.zurichjs.com/): Main conference information and ticket purchase
-- [About](https://conf.zurichjs.com/about): About the ZurichJS team and mission
-- [Call for Papers](https://conf.zurichjs.com/cfp): Submit a talk proposal
-- [Sponsorship](https://conf.zurichjs.com/sponsorship): Partner with the conference
+- X: https://twitter.com/zurichjs
 
 ## Legal
 
-- [Terms of Service](https://conf.zurichjs.com/info/terms-of-service): Legal terms
-- [Privacy Policy](https://conf.zurichjs.com/info/privacy-policy): Privacy information
-- [Refund Policy](https://conf.zurichjs.com/info/refund-policy): Ticket refund details
-- [Code of Conduct](https://conf.zurichjs.com/info/code-of-conduct): Event conduct guidelines
+- [Terms of Service](https://conf.zurichjs.com/info/terms-of-service)
+- [Privacy Policy](https://conf.zurichjs.com/info/privacy-policy)
+- [Refund Policy](https://conf.zurichjs.com/info/refund-policy)
+- [Code of Conduct](https://conf.zurichjs.com/info/code-of-conduct)

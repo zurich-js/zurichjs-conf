@@ -24,9 +24,9 @@ import {
 } from '@/lib/feedback/schedule-status';
 import { PREVIEW_CLOCK_PARAM, resolvePreviewInstant } from '@/lib/feedback/preview-clock';
 import type { ScheduleDayParam, ZurichClock } from '@/lib/types/session-feedback';
-import { buildPublicProgramScheduleItems, getPublicScheduleRows } from '@/lib/program/schedule';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedProgram } from '@/lib/edition/published';
 import type { PublicProgramScheduleItem } from '@/lib/types/program-schedule';
+import { edition } from '@/config/edition';
 
 interface SchedulePageProps {
   items: PublicProgramScheduleItem[];
@@ -79,7 +79,10 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
   // Workshop offerings so workshop rows show their price + add-to-cart chip
   // here too, not only on /workshops. Shares the TanStack cache with that page.
   const { currency } = useCurrency();
-  const { data: workshopsData } = useQuery(createWorkshopsScheduleQueryOptions(currency));
+  const { data: workshopsData } = useQuery({
+    ...createWorkshopsScheduleQueryOptions(currency),
+    enabled: !edition.hasEnded,
+  });
   const dayItems = activeScheduleTab.sessionDate
     ? items.filter((item) => item.date === activeScheduleTab.sessionDate)
     : items.filter((item) => item.date === '2026-09-09');
@@ -88,7 +91,7 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
     : dayItems;
 
   const getEventActions = (item: PublicProgramScheduleItem): ReactNode => {
-    if (item.type === 'event' && item.date === '2026-09-09' && item.title.toLowerCase().includes('meetup')) {
+    if (!edition.hasEnded && item.type === 'event' && item.date === '2026-09-09' && item.title.toLowerCase().includes('meetup')) {
       return (
         <div className="flex flex-wrap gap-3">
           <Button variant="primary" asChild href={communityDayMeetup.agendaUrl}>
@@ -138,7 +141,7 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
     <>
       <SEO
         title="Schedule"
-        description="Explore the ZurichJS Conf 2026 public schedule."
+        description="The schedule of ZurichJS Conf 2026: community day on September 9, workshops on September 10, and the conference on September 11, 2026 in Zurich."
         canonical="/schedule"
         ogImage="/api/og/schedule"
         keywords="zurichjs schedule, conference schedule, workshop schedule, talk schedule"
@@ -153,7 +156,7 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
             ZurichJS Conf 2026 Schedule
           </Heading>
           <p className="mt-6 max-w-screen-md text-lg text-brand-gray-light">
-            Take a bird&#39;s-eye view of all learning opportunities, and the activities that make up the conf experience in Zurich.
+            A bird&#39;s-eye view of all the learning opportunities and activities that made up the conf experience in Zurich.
           </p>
         </ShapedSection>
 
@@ -190,7 +193,7 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
                     placeholderVariant="plain"
                     expandableSessions
                     eventActions={getEventActions(item)}
-                    eventLink={item.id === warmupChillRunScheduleItem.id
+                    eventLink={!edition.hasEnded && item.id === warmupChillRunScheduleItem.id
                       ? { label: 'Info and RSVP', href: warmupChillRun.rsvpUrl }
                       : undefined}
                     offeringsBySubmissionId={workshopsData?.offeringsBySubmissionId}
@@ -219,7 +222,7 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
               Explore the speakers behind the sessions
             </Heading>
             <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              Once you spot a session you like, head over to the speakers page to get more context on the people bringing the ideas, stories, and hands-on experience to the conference.
+              Head over to the speakers page to get more context on the people who brought the ideas, stories, and hands-on experience to the conference.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="primary" asChild href="/speakers">
@@ -229,43 +232,47 @@ export default function SchedulePage({ items, initialDay, previewAt }: ScheduleP
           </div>
         </ShapedSection>
 
-        <ShapedSection shape="straight" variant="medium" compact>
-          <div className="mx-auto max-w-screen-lg">
-            <Kicker variant="dark" className="mb-4">
-              Join Us
-            </Kicker>
-            <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Get your ticket and plan your conference week
-            </Heading>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              Use the public schedule to decide how you want to spend your time, then secure your spot for the talks, the workshops, and the people you want to meet in person.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="primary" asChild href="/#tickets">
-                Get your ticket
-              </Button>
+        {!edition.hasEnded && (
+          <ShapedSection shape="straight" variant="medium" compact>
+            <div className="mx-auto max-w-screen-lg">
+              <Kicker variant="dark" className="mb-4">
+                Join Us
+              </Kicker>
+              <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
+                Get your ticket and plan your conference week
+              </Heading>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
+                Use the public schedule to decide how you want to spend your time, then secure your spot for the talks, the workshops, and the people you want to meet in person.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="primary" asChild href="/#tickets">
+                  Get your ticket
+                </Button>
+              </div>
             </div>
-          </div>
-        </ShapedSection>
+          </ShapedSection>
+        )}
 
-        <ShapedSection shape="straight" variant="dark" compact>
-          <div className="mx-auto max-w-screen-lg">
-            <Kicker variant="dark" className="mb-4">
-              Bring Your Team
-            </Kicker>
-            <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Want to bring your team or support the conference?
-            </Heading>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              Sponsorship helps us make the conference possible and gives companies a strong way to support learning, visibility, and shared team experiences across workshops and talks.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="blue" asChild href="/sponsorship">
-                Bring your team
-              </Button>
+        {!edition.hasEnded && (
+          <ShapedSection shape="straight" variant="dark" compact>
+            <div className="mx-auto max-w-screen-lg">
+              <Kicker variant="dark" className="mb-4">
+                Bring Your Team
+              </Kicker>
+              <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
+                Want to bring your team or support the conference?
+              </Heading>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
+                Sponsorship helps us make the conference possible and gives companies a strong way to support learning, visibility, and shared team experiences across workshops and talks.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="blue" asChild href="/sponsorship">
+                  Bring your team
+                </Button>
+              </div>
             </div>
-          </div>
-        </ShapedSection>
+          </ShapedSection>
+        )}
 
         <ShapedSection shape="straight" variant="dark" compactTop>
           <SiteFooter showContactLinks />
@@ -293,9 +300,7 @@ export const getServerSideProps: GetServerSideProps<SchedulePageProps> = async (
   // rehearsal render is never cached at all.
   ctx.res.setHeader('Cache-Control', previewInstant ? 'private, no-store, max-age=0' : scheduleCacheControl(clock));
 
-  const { speakers } = await fetchPublicSpeakers();
-  const rows = await getPublicScheduleRows();
-  const items = buildPublicProgramScheduleItems(rows, speakers);
+  const items = await getPublishedProgram();
 
   return {
     props: {

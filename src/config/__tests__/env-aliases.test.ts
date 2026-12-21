@@ -21,10 +21,8 @@ beforeEach(() => {
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY = 'pk_test_123';
   delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  delete process.env.VERCEL_ENV;
-  delete process.env.VERCEL_URL;
-  delete process.env.NEXT_PUBLIC_VERCEL_ENV;
-  delete process.env.NEXT_PUBLIC_VERCEL_URL;
+  delete process.env.NEXT_PUBLIC_DEPLOY_ENV;
+  delete process.env.NEXT_PUBLIC_DEPLOY_URL;
 });
 
 afterEach(() => {
@@ -32,14 +30,14 @@ afterEach(() => {
 });
 
 describe('base url on a preview deployment', () => {
-  it('does not require NEXT_PUBLIC_BASE_URL on a Vercel preview', async () => {
+  it('does not require NEXT_PUBLIC_BASE_URL on a preview', async () => {
     // This module throws at import time on a missing required variable, so
     // without the fallback a preview build fails before rendering anything —
     // for a variable whose value would have been wrong on a preview anyway.
     delete process.env.NEXT_PUBLIC_BASE_URL;
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'k';
-    process.env.VERCEL_ENV = 'preview';
-    process.env.VERCEL_URL = 'zurichjs-conf-abc123.vercel.app';
+    process.env.NEXT_PUBLIC_DEPLOY_ENV = 'preview';
+    process.env.NEXT_PUBLIC_DEPLOY_URL = 'https://zurichjs-conf-abc123.vercel.app';
 
     const { clientEnv } = await import('../env');
     expect(clientEnv.baseUrl).toBe('https://zurichjs-conf-abc123.vercel.app');
@@ -57,8 +55,8 @@ describe('base url on a preview deployment', () => {
     // it names production. The preview url has to win.
     process.env.NEXT_PUBLIC_BASE_URL = 'https://zurichjs.com';
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'k';
-    process.env.VERCEL_ENV = 'preview';
-    process.env.VERCEL_URL = 'zurichjs-conf-abc123.vercel.app';
+    process.env.NEXT_PUBLIC_DEPLOY_ENV = 'preview';
+    process.env.NEXT_PUBLIC_DEPLOY_URL = 'https://zurichjs-conf-abc123.vercel.app';
 
     const { clientEnv } = await import('../env');
     expect(clientEnv.baseUrl).toBe('https://zurichjs-conf-abc123.vercel.app');

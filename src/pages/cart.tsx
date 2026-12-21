@@ -44,6 +44,7 @@ import {
   type CheckoutFormData,
   type AttendeeInfo,
 } from '@/components/cart';
+import { edition } from '@/config/edition';
 
 export default function CartPage() {
   const {
@@ -124,7 +125,8 @@ export default function CartPage() {
   useCartUrlSync(cart);
 
   const orderSummary = calculateOrderSummary(cart);
-  const isEmpty = cart.items.length === 0;
+  // A cart saved before the edition ended must not reach checkout or trigger reminder emails.
+  const isEmpty = edition.hasEnded || cart.items.length === 0;
   const isPartialDiscount = cart.applicablePriceIds !== undefined &&
     cart.applicablePriceIds.length > 0 &&
     cart.applicablePriceIds.length < cart.items.length;

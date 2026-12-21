@@ -3,6 +3,7 @@
  * Type-safe base URL and endpoint management
  */
 
+import { getDeployment } from '@/config/deployment';
 import type { SupportedCurrency } from '@/config/currency';
 
 /**
@@ -24,13 +25,8 @@ export function getBaseUrl(): string {
     return '';
   }
 
-  // Server: use absolute URL
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-
-  // Default to localhost for development
-  return 'http://localhost:3000';
+  // Server: use absolute URL, defaulting to localhost for development
+  return getDeployment().url ?? 'http://localhost:3000';
 }
 
 /**

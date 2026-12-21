@@ -16,8 +16,8 @@ import { SEO, eventSchema, organizationSchema, websiteSchema, speakableSchema, g
 import { heroData, scheduleData, sponsorsData, learningData } from '@/data';
 import type { DehydratedState } from '@tanstack/react-query';
 import { getQueryClient } from '@/lib/query-client';
-import { createPrefetch } from '@/lib/prefetch';
-import { publicSponsorsQueryOptions } from '@/lib/queries/sponsors';
+import { createPrefetch, revalidateAfter } from '@/lib/prefetch';
+import { communityPartnersQueryOptions, publicSponsorsQueryOptions } from '@/lib/queries/sponsors';
 import { publicSpeakersQueryOptions } from '@/lib/queries/speakers';
 import { ticketPricingQueryOptions } from '@/lib/queries/tickets';
 import { serverAnalytics } from '@/lib/analytics/server';
@@ -25,6 +25,11 @@ import { BLUESKY_FEED_TIMEOUT_MS, getCachedBlueskyFeed } from '@/lib/bluesky';
 import type { BlueskyFeedResult } from '@/lib/bluesky';
 import type { GetStaticProps } from 'next';
 import React from "react";
+import { getPublishedCommunityPartners, getPublishedSpeakers, getPublishedSponsors } from '@/lib/edition/published';
+import { edition } from '@/config/edition';
+import { editionFaq } from '@/data/edition-faq';
+import { EditionEndedSection } from '@/components/organisms/EditionEndedSection';
+import { useRouter } from 'next/router';
 
 /**
  * Page props passed through _app.tsx for hydration
@@ -61,7 +66,13 @@ const faqSchemaData = [
 ];
 
 export default function Home({ blueskyFeed }: HomePageProps) {
+  const router = useRouter();
+
   const handleCtaClick = () => {
+    if (edition.hasEnded) {
+      void router.push('/talks');
+      return;
+    }
     // Scroll smoothly to the tickets section
     const ticketsSection = document.getElementById('tickets');
     if (ticketsSection) {
@@ -77,14 +88,14 @@ export default function Home({ blueskyFeed }: HomePageProps) {
     organizationSchema,
     websiteSchema,
     speakableSchema,
-    generateFAQSchema(faqSchemaData),
+    generateFAQSchema(edition.hasEnded ? editionFaq : faqSchemaData),
   ];
 
   return (
     <>
       <SEO
         title="JavaScript Conference Sept 11 2026 Switzerland"
-        description="ZurichJS Conf 2026 - One of the top JavaScript conferences in Europe. Join 300+ developers September 11th, 2026 at Technopark Zürich for expert talks on JS, TypeScript, React, Node.js. Workshops & networking. From CHF 175."
+        description="ZurichJS Conf 2026 took place at Technopark Zürich, Switzerland on September 11, 2026. Explore the speakers, talks on JavaScript, TypeScript, React and AI, and the workshops."
         canonical="/"
         ogType="website"
         keywords="javascript conferences 2026, javascript conference 2026, js conference europe 2026, web development conference 2026, typescript conference, react conference, node.js conference, tech conference switzerland, zurich developer conference"
@@ -101,7 +112,7 @@ export default function Home({ blueskyFeed }: HomePageProps) {
             dateTimeISO={heroData.dateTimeISO}
             venue={heroData.venue}
             city={heroData.city}
-            ctaLabel={heroData.ctaLabel}
+            ctaLabel={edition.hasEnded ? 'Browse the talks' : heroData.ctaLabel}
             onCtaClick={handleCtaClick}
             background={heroData.background}
           />
@@ -138,7 +149,7 @@ export default function Home({ blueskyFeed }: HomePageProps) {
         </ShapedSection>
 
         <ShapedSection shape="tighten" variant="yellow" id="tickets">
-          <TicketsSectionWithStripe />
+          {edition.hasEnded ? <EditionEndedSection /> : <TicketsSectionWithStripe />}
         </ShapedSection>
 
         <ShapedSection shape="widen" variant="medium" id="faq">
@@ -162,7 +173,7 @@ export default function Home({ blueskyFeed }: HomePageProps) {
 /**
  * Server-side data fetching with prefetch utility
  *
- * All queries use optionalQuery — if any fail or exceed the 1 s timeout,
+ * All queries use optionalQuery — if any fail or exceed the prefetch timeout,
  * the page still renders and the client recovers via useQuery with the
  * same query keys (TanStack Query sees no cached data and refetches).
  *
@@ -173,9 +184,16 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
   const { optionalQuery, dehydrate } = createPrefetch(queryClient);
 
   const results = await Promise.allSettled([
-    optionalQuery(publicSponsorsQueryOptions),
-    optionalQuery(publicSpeakersQueryOptions()),
-    optionalQuery(ticketPricingQueryOptions),
+    optionalQuery({
+      ...publicSponsorsQueryOptions,
+      queryFn: async () => ({ sponsors: await getPublishedSponsors() }),
+    }),
+    optionalQuery({
+      ...communityPartnersQueryOptions,
+      queryFn: async () => ({ partners: await getPublishedCommunityPartners() }),
+    }),
+    optionalQuery({ ...publicSpeakersQueryOptions(), queryFn: getPublishedSpeakers }),
+    edition.hasEnded ? undefined : optionalQuery(ticketPricingQueryOptions),
     getCachedBlueskyFeed({ timeoutMs: BLUESKY_FEED_TIMEOUT_MS }),
   ]);
 
@@ -192,7 +210,7 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
     }
   }
 
-  const blueskyResult = results[3];
+  const blueskyResult = results[4];
   const blueskyFeed =
     blueskyResult?.status === 'fulfilled' && blueskyResult.value
       ? blueskyResult.value
@@ -203,6 +221,8 @@ export const getStaticProps: GetStaticProps<HomePageProps> = async () => {
       dehydratedState: dehydrate(),
       blueskyFeed,
     },
-    revalidate: 86400,
+    revalidate: revalidateAfter(
+      results.slice(0, 4).map((result) => (result.status === 'fulfilled' ? result.value : null)),
+    ),
   };
 };

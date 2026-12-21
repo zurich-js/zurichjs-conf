@@ -6,6 +6,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { TicketXIcon } from 'lucide-react';
 import { Button } from '@/components/atoms';
+import { edition } from '@/config/edition';
+import { SALES_CLOSED_MESSAGE } from '@/lib/edition/sales';
 
 export function EmptyCartState() {
   return (
@@ -20,14 +22,16 @@ export function EmptyCartState() {
           <div className="w-full flex justify-center">
             <TicketXIcon size={48} className="stroke-brand-red" />
           </div>
-          <h1 className="text-3xl font-bold text-brand-white mb-3">Your cart is empty</h1>
+          <h1 className="text-3xl font-bold text-brand-white mb-3">{edition.hasEnded ? 'Ticket sales are closed' : 'Your cart is empty'}</h1>
           <p className="text-brand-gray-light mb-8">
-            Add a conference ticket, a workshop seat, or both — they all check out together.
+            {edition.hasEnded
+              ? SALES_CLOSED_MESSAGE
+              : 'Add a conference ticket, a workshop seat, or both — they all check out together.'}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/#tickets">
+            <Link href={edition.hasEnded ? '/talks' : '/#tickets'}>
               <Button variant="primary" asChild>
-                View Tickets
+                {edition.hasEnded ? 'Browse the talks' : 'View Tickets'}
               </Button>
             </Link>
             <Link href="/workshops">

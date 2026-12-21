@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 import { renderCollectionOg } from '@/lib/og/program-images';
 import { sendOgImage } from '@/lib/og/runtime-node';
 
@@ -10,7 +10,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { speakers } = await fetchPublicSpeakers();
+    const { speakers } = await getPublishedSpeakers();
     await sendOgImage(res, renderCollectionOg({ kind: 'speakers', speakers }));
   } catch (error) {
     console.error('[OG] Failed to render speakers image:', error);

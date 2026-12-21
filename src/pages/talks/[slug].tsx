@@ -4,9 +4,10 @@ import { SEO } from '@/components/SEO';
 import { Button, Heading, Kicker } from '@/components/atoms';
 import { ShapedSection, SiteFooter } from '@/components/organisms';
 import { SessionCard, SessionDetailHero, type SessionDetailSpeaker } from '@/components/scheduling';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 import type { PublicSession } from '@/lib/types/cfp';
 import { ChevronLeft } from 'lucide-react';
+import { edition } from '@/config/edition';
 
 interface TalkDetailPageProps {
   session: PublicSession;
@@ -18,14 +19,14 @@ export default function TalkDetailPage({ session, speaker }: TalkDetailPageProps
     <>
       <SEO
         title={session.title}
-        description={`Talk details for ${session.title}.`}
+        description={`${session.title}, a talk by ${speaker.name} at ZurichJS Conf 2026 in Zurich, Switzerland.`}
         canonical={`/talks/${session.slug}`}
         ogImage={`/api/og/talks/${session.slug}`}
         keywords={`zurichjs talk, ${session.title}`}
       />
 
       <main className="min-h-screen bg-brand-white">
-        <SessionDetailHero session={session} kind="talk" ctaHref="/#tickets" ctaLabel="Get your ticket" />
+        <SessionDetailHero session={session} kind="talk" ctaHref={edition.hasEnded ? '/speakers/' + speaker.slug : '/#tickets'} ctaLabel={edition.hasEnded ? `More about ${speaker.name}` : 'Get your ticket'} />
 
         <ShapedSection shape="straight" variant="light" dropTop dropBottom>
           <div className="mx-auto max-w-screen-lg">
@@ -61,7 +62,7 @@ export default function TalkDetailPage({ session, speaker }: TalkDetailPageProps
               Discover more of the lineup
             </Heading>
             <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              Browse the full talks overview and meet the speakers joining us at ZurichJS Conf.
+              Browse the full talks overview and meet the speakers of ZurichJS Conf 2026.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="primary" asChild href="/talks">
@@ -74,24 +75,26 @@ export default function TalkDetailPage({ session, speaker }: TalkDetailPageProps
           </div>
         </ShapedSection>
 
-        <ShapedSection shape="straight" variant="dark">
-          <div className="mx-auto max-w-screen-lg">
-            <Kicker variant="dark" className="mb-4">
-              Join Us
-            </Kicker>
-            <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
-              Did you get your ticket yet?
-            </Heading>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
-              The talks are better live. Get your ticket and plan your conference day around the sessions and people you want to spend time with.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="primary" asChild href="/#tickets">
-                Get your ticket
-              </Button>
+        {!edition.hasEnded && (
+          <ShapedSection shape="straight" variant="dark">
+            <div className="mx-auto max-w-screen-lg">
+              <Kicker variant="dark" className="mb-4">
+                Join Us
+              </Kicker>
+              <Heading level="h2" variant="dark" className="text-lg sm:text-2xl font-bold leading-tight">
+                Did you get your ticket yet?
+              </Heading>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-brand-gray-light">
+                The talks are better live. Get your ticket and plan your conference day around the sessions and people you want to spend time with.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button variant="primary" asChild href="/#tickets">
+                  Get your ticket
+                </Button>
+              </div>
             </div>
-          </div>
-        </ShapedSection>
+          </ShapedSection>
+        )}
 
         <ShapedSection shape="straight" variant="dark" compactTop>
           <SiteFooter showContactLinks />
@@ -105,7 +108,7 @@ export const getServerSideProps: GetServerSideProps<TalkDetailPageProps> = async
   ctx.res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
 
   const slug = typeof ctx.params?.slug === 'string' ? ctx.params.slug : '';
-  const { speakers } = await fetchPublicSpeakers();
+  const { speakers } = await getPublishedSpeakers();
   const speaker = speakers.find((entry) =>
     entry.sessions.some((session) => (session.type === 'standard' || session.type === 'lightning') && session.slug === slug)
   );

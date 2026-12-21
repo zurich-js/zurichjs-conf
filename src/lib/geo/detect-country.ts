@@ -8,6 +8,7 @@
 
 import type { GetServerSidePropsContext, NextApiRequest } from 'next';
 import type { IncomingMessage } from 'http';
+import { getNetlifyContext } from '@/lib/netlify/context';
 
 type RequestLike = NextApiRequest | IncomingMessage | GetServerSidePropsContext['req'];
 
@@ -77,7 +78,12 @@ export function detectCountryFromRequest(req: RequestLike): string | null {
     return detectedCountry.toUpperCase();
   }
 
-  // Fallback: Check Vercel's geo header directly (works on first visit before cookie is set)
+  // Fallback: the host's own geo data (works on first visit before cookie is set)
+  const netlifyCountry = getNetlifyContext()?.geo?.country?.code;
+  if (netlifyCountry && isValidCountryCode(netlifyCountry)) {
+    return netlifyCountry.toUpperCase();
+  }
+
   const vercelCountry = headers['x-vercel-ip-country'];
   if (vercelCountry) {
     const country = Array.isArray(vercelCountry) ? vercelCountry[0] : vercelCountry;

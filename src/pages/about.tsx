@@ -10,6 +10,7 @@ import {TeamMemberCard} from "@/components/molecules/TeamMemberCard";
 import {ValueCard} from "@/components/molecules/ValueCard";
 import { useCart } from "@/contexts/CartContext";
 import { useTicketPricing } from "@/hooks/useTicketPricing";
+import { edition } from '@/config/edition';
 
 function AfterPartyCarousel() {
   const images = aboutPageData.afterParty.images;
@@ -323,9 +324,11 @@ export default function AboutUs() {
               </ul>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                <Button variant="accent" onClick={handleBookVip}>
-                  {aboutPageData.afterParty.ctaLabel}
-                </Button>
+                {!edition.hasEnded && (
+                  <Button variant="accent" onClick={handleBookVip}>
+                    {aboutPageData.afterParty.ctaLabel}
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   asChild
@@ -407,7 +410,7 @@ export default function AboutUs() {
         <SiteFooter />
       </ShapedSection>
 
-      <StickyTicketCta plans={ticketPlans} currentStage={currentStage} location="about" />
+      {!edition.hasEnded && <StickyTicketCta plans={ticketPlans} currentStage={currentStage} location="about" />}
     </main>
   </>
   );

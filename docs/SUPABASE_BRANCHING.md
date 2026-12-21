@@ -86,6 +86,9 @@ ran on the branch rather than assuming.
 
 ### 5. Point Vercel at the branches
 
+> This integration is Vercel-only. On Netlify, previews use whatever Supabase
+> project the `deploy-preview` context names. See Deployment in the README.
+
 **Do not set these by hand.** Every preview deployment needs the credentials of
 *its own* branch database, and with automatic branching that is a different
 database per pull request. A single Vercel "Preview" value cannot describe all of
@@ -127,10 +130,9 @@ badges. On a preview it would mean a volunteer clicking their sign-in link lands
 on the **production** app and signs in against the **production** database,
 checking real attendees in while trying to rehearse.
 
-`getBaseUrl()` now returns the deployment's own URL when `VERCEL_ENV` is
-`preview`, and is unchanged everywhere else. It needs Vercel's
-"Automatically expose System Environment Variables" setting left on (the
-default). Covered by `src/lib/__tests__/url-preview.test.ts`.
+`getBaseUrl()` now returns the deployment's own URL on a preview, and is
+unchanged everywhere else. `src/config/deployment.ts` works out which it is at
+build time, on Vercel and on Netlify. Covered by `src/lib/__tests__/url-preview.test.ts`.
 
 #### What you still set manually in Vercel
 

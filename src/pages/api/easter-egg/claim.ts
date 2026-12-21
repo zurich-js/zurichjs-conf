@@ -10,6 +10,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { randomBytes } from 'crypto';
 import { logger } from '@/lib/logger';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 import { getStripeClient } from '@/lib/stripe/client';
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
 import { getEasterEggConfig } from '@/lib/easter-egg';
@@ -46,6 +47,8 @@ export default async function handler(
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   const config = getEasterEggConfig();
 

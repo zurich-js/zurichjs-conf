@@ -1,155 +1,163 @@
-# ZurichJS Conf 2026 - Complete Conference Information
+# ZurichJS Conf 2026: Complete Information
 
-> ZurichJS Conf is Switzerland's premier JavaScript conference and one of the top JavaScript conferences in Europe for 2026. Taking place September 11th, 2026 at Technopark Zürich, the event brings together 300+ developers for expert talks, hands-on workshops, and networking opportunities.
+> ZurichJS Conf 2026 took place on September 11, 2026 at Technopark Zürich, Switzerland. Organized by the ZurichJS community, it featured talks, hands-on workshops, and networking. The edition has ended and tickets are no longer on sale.
 
-## Quick Facts
+## Facts
 
-- **Event Name**: ZurichJS Conf 2026
-- **Date**: Friday, September 11th, 2026
-- **Time**: 8:30 AM - 6:30 PM (CEST)
-- **Venue**: Technopark Zürich
-- **Address**: Technoparkstrasse 1, 8005 Zürich, Switzerland
+- **Event**: ZurichJS Conf 2026
+- **Status**: Ended
+- **Conference day**: September 11, 2026
+- **Workshop day (Zurich Engineering Day)**: September 10, 2026
+- **Community meetup**: September 9, 2026
+- **Venue**: Technopark Zürich, Technoparkstrasse 1, 8005 Zürich, Switzerland
 - **Capacity**: 300+ attendees
+- **Format**: In person
 - **Language**: English
-- **Format**: In-person only
+- **Organizer**: ZurichJS, part of the Swiss JavaScript Group, a non-profit association registered in Switzerland
+- **Next edition**: Not announced yet. Sign up on the homepage to hear about it.
+
+## Talks
+
+- [CSS is eating JavaScript](https://conf.zurichjs.com/talks/css-is-eating-javascript): Kevin Powell
+  Modern CSS is quietly absorbing responsibilities that once belonged exclusively to JavaScript. Scroll-driven animations were an early signal, but new features like advanced attr(), style queries, and if() are going to completely reshape how we write CSS, and the role of JavaScript in front-end development. Traditionally, JavaScript has owned the full pipeline: fetching data, parsing it, and applying logic to the DOM. As CSS gains the ability to read and interpret values directly, we're moving toward a cleaner separation where JavaScript simply fetches the data and passes the relevant parts to CSS, which is increasingly capable of handling the rest. This talk explores what that handoff looks like in practice, which patterns it unlocks, and what it means for how we think about the boundary between styling and scripting. The goal isn't to crown a winner, it's to understand a shift that's already underway.
+- [Dead Code Shouldn’t Exist: How We Removed 28k Lines of Code, One Knip at a Time](https://conf.zurichjs.com/talks/dead-code-shouldn-t-exist-how-we-removed-28k-lines-of-code-one-knip-at-a-time): Dominik Dorfmeister
+  Ever wonder how much of your codebase is just… hanging around, doing nothing? At Sentry, we did too - and the answer was more than we expected. In this talk, I'll share how we used Knip, a powerful tool for detecting unused files, exports, and dependencies, to declutter our frontend codebase. You'll learn about the practical steps we took to safely identify and remove dead code, how we integrated Knip into our workflows, about unexpected edge-cases and what we learned along the way. Whether you're maintaining a massive monolith or just looking to tidy up, this session will give you practical strategies - and maybe a little inspiration - to start decluttering your own codebase, one Knip at a time.
+- [How I Made Immer Twice as Fast: Performance Optimization in Practice](https://conf.zurichjs.com/talks/how-i-made-immer-twice-as-fast-performance-optimization-in-practice): Mark Erikson
+  We all want software to run fast, and "performance" can include everything from network times to keyboard latency. But what about when you really do need Blazing Fast (TM) CPU speed from your code? How do you know what sections of your code are slow, _why_ it's slow, and how to make it faster? Like writing code and debugging, performance optimization is a skill set that anyone can (and should!) learn. We'll look at key concepts and approaches for profiling and optimizing CPU-level code performance, using real-world examples based on my experience optimizing the widely-used Immer JS library. You'll learn how to set up reliable benchmarks, capture profiles and interpret flame charts, identify hotspots in your code, and apply optimizations ranging from simple wins like local caching to larger architectural changes. These techniques can help any developer's code run faster!
+- [Angular in the Era of Autonomous Engineering](https://conf.zurichjs.com/talks/angular-in-the-era-of-autonomous-engineering): Tracy Lee
+  Most conversations about AI and software engineering focus on code generation. But senior engineers know the harder problem is not writing more code, it is coordinating more change safely. As agentic workflows become part of the engineering process, teams will need frameworks and architectures that are predictable, explicit, and easy for both humans and AI systems to reason about. This is where Angular has a real advantage, and we'll cover its new AI features! In this talk, we’ll explore why Angular’s structured, convention-driven architecture makes it uniquely positioned for the era of autonomous engineering. We’ll look at how Angular can help teams scale AI-assisted development, support coding agents, reduce ambiguity, and build systems that remain understandable as engineering throughput increases. We’ll cover deterministic vs. non-deterministic systems, workflow orchestration, supervision loops, AI-driven SDLCs, and the Angular patterns that can help teams build at scale without losing control.
+- [How to make full-stack frameworks work on a platform like Netlify](https://conf.zurichjs.com/talks/how-to-make-full-stack-frameworks-work-on-a-platform-like-netlify): Philippe Serhal
+  A lot goes on behind the scenes to make full-stack frontend frameworks like Next.js, Astro, Nuxt, Remix, SvelteKit, and Angular all work seamlessly on a deployment platform, to the full extent of their capabilities, in local dev and in production builds, through an endless stream of releases. Providers like Netlify, Vercel, and Cloudflare have dedicated teams of engineers working full time to make this happen. What exactly are they doing? I’m on the frameworks team at Netlify. Let’s dig in.
+- [(Re)building a Framework: Lessons, Community, and Impostor Syndrome](https://conf.zurichjs.com/talks/re-building-a-framework-lessons-community-and-impostor-syndrome): Atila Fassina
+  Rebuilding a popular framework is never just about the code—it is a high-stakes lesson in leadership, resilience, and architectural diplomacy. In this talk, we peel back the curtain on the reality of open-source maintenance, moving beyond the GitHub commits to the human challenges often left unspoken. We will explore how to navigate complex technical rewrites while managing community expectations, and discuss strategies to silence the loud voice of impostor syndrome that often accompanies public visibility. Attendees will leave with actionable insights on fostering healthy communities and maintaining sanity while shipping critical software.
+- [e18e & friends - Live Episode](https://conf.zurichjs.com/talks/e18e-friends-live-episode): Alexander Lichter, Debbie O'Brien, James Garbutt, Scott Tolinski, Santosh Yadav
+  The JavaScript ecosystem is massive and so is the work happening behind the scenes to make it faster, leaner, and more modern. In this live panel, library authors, framework maintainers, and tooling creators come together on stage for a thorough conversation about ecosystem performance, in all of its facets and shapes. Each panelist brings their own active work: From trimming dependency trees in a framework to replacing legacy packages to building the next generation of tooling. Of course, the audience will have the chance to ask questions and get into the nitty-gritty of how these improvements are made, what the future holds, and how we can all contribute to a faster JavaScript ecosystem. You can post your question for the panelists [here](https://e18e-panel.thealexlichter.workers.dev/)
+- [Taste: Designing AI Products People Actually Want to Use](https://conf.zurichjs.com/talks/taste-designing-ai-products-people-actually-want-to-use): Tejas Kumar
+  AI is getting added to everything, but most AI products still feel like demos. A prompt box, a loading state, a wall of generated text, and very little product thinking around the actual experience. The best AI products feel different. They are fast, clear, useful, and carefully shaped around the user’s intent. They do not make the model the interface. They use AI as part of a broader product experience. Taste is not decoration. It shows up in the technical decisions: streaming responses progressively, avoiding awkward repainting, composing rich interactive UI, handling latency well, and choosing when chat is the right interface and when it is just the easiest one. In this code-heavy session, we will look at what taste means when designing and building AI products. We will cover performance patterns, rendering decisions, interface composition, and the product instincts that separate forgettable AI wrappers from tools people actually want to use.
+- [Artful Defense: Let's Sketch Web Security](https://conf.zurichjs.com/talks/artful-defense-let-s-sketch-web-security): Ramona Schwering
+  For many developers, learning about security on the web can seem scary or boring. However, it's not one of those sessions: I will draw my sketch notes on secure web development live on stage, together with you. :heart: In this session, I will use live sketch-noting to imagine your app as a masterpiece in an art gallery... or at least a handy security sketchbook. I'll draw villains like XSS and Broken Access Control, and then we'll sketch the defenses to stop them together! You'll leave with a sketch note handout (drawn live on stage) and practical steps for making your website both beautiful and bulletproof.
+- [Bug Report In, Pull Request Out: Agentic CI with Playwright](https://conf.zurichjs.com/talks/bug-report-in-pull-request-out-agentic-ci-with-playwright): Debbie O'Brien
+  See how AI agent skills powered by Playwright can discover bugs, file issues, reproduce failures, implement fixes, and open pull requests complete with evidence and verification. With Playwright acting as the eyes and validation layer, agents can move beyond generating code to delivering working solutions.
+- ["Hold My Beer": From Memory Scanning to gRPC in the Pokémon World](https://conf.zurichjs.com/talks/hold-my-beer-from-memory-scanning-to-grpc-in-the-pok-mon-world): Daniel Noel-Davies
+  What happens when a "quick weekend project" to automate a Pokémon stream turns into a 7-year engineering odyssey involving memory injection, TypeScript-to-Lua transpilation, and a front-row seat to a multi-million dollar legal battle? In this talk, we’ll go beyond the typical "Electron + Vue" stack to explore the real-world chaos of building Pokélink—a desktop suite used by 27,000+ monthly active creators to power real-time overlays. We’ll dive into the technical "war stories" of an app where the "Source of Truth" is 20-year-old game memory that doesn't know your code exists: The Shifting RAM: How we tracked game state across 9 generations, including games that move data between 4 different memory locations depending on the player's state. The OS as the Final Boss: Navigating the chaos of Windows OneDrive file-locking, the 260-character path limit, and convincing Antivirus software that your memory-scanning isn't a Trojan. Asset Management at Scale: Architecting a system to manage 40,000+ sprites using a decorator pattern to handle the combinatorial explosion of Shiny, Gender, and Forme variations. The Pivot: Surviving the fallout of the Nintendo/Yuzu lawsuit by migrating from fragile file-watching to a robust architecture powered by gRPC and Named Pipes. This is a story about "Spite-Driven Development," scaling a community, and the technical resilience required to ship products in an ever-shifting ecosystem. No AI, just raw bits, inter-process communication, and a lot of Pokémon.
+- [The True Cost of AI Coding](https://conf.zurichjs.com/talks/the-true-cost-of-ai-coding): Scott Tolinski
+- [Building for the Open Web](https://conf.zurichjs.com/talks/building-for-the-open-web): Daniel Roe
+
+## Workshops
+
+- [TanStack Query - Beyond the Basics](https://conf.zurichjs.com/workshops/tanstack-query-beyond-the-basics): Dominik Dorfmeister
+  In this workshop, we'll go beyond the fundamentals and explore some of the more powerful features TanStack Query has to offer. You'll gain a deeper understanding of how it works under the hood and learn how to write scalable, maintainable TanStack Query code. Together, we'll build a simple example app and incrementally enhance it with one core objective in mind: delivering the best possible user experience. That means snappy interactions, minimal layout shifts, and avoiding unnecessary loading spinners wherever we can. To achieve this, we'll dive into advanced techniques like various forms of prefetching (including integration with route loaders), seeding the query cache, crafting smooth paginated experiences, and even persisting query state through full page reloads using persistence plugins. Note: You should have prior knowledge about TanStack Query if you attend this workshop.
+- [AI inside your documents: build a next-gen rich text editor with Tiptap](https://conf.zurichjs.com/workshops/ai-inside-your-documents-build-a-next-gen-rich-text-editor-with-tiptap): Arnau Gómez Farell
+  Nowadays, rich text editors have become critical infrastructure for AI applications. To help professionals do their work, AI needs to step beyond the chatbot interface and integrate inside real-world documents. However, AI models lack a system to make edits efficiently, understand custom elements like charts and tables, and keep humans in control. So rich text editor libraries, previously the interface between humans and documents, now become the glue that ties AI, documents and humans together. In this practical workshop, Tiptap’s core maintainer Arnau Gómez will show you how to create applications that combine AI and document editing, leveraging the world’s most popular open source rich text editor library, Tiptap. Attendees will leave with practical AI engineering patterns for integrating AI inside content workflows.
+- [Chaos to Calm: An Advanced Full-Stack Guide to Reliability](https://conf.zurichjs.com/workshops/chaos-to-calm-an-advanced-full-stack-guide-to-reliability): Daniel Afonso
+  Every app is reliable… until it isn’t! If there is one truth about software development, it is that eventually, something will go wrong. When a critical security exploit or performance degradation hits production, do you know how to spot it? More importantly, what do you do next? Are you equipped to triage, coordinate, and resolve a high-stress incident before it breaches customer trust? This interactive workshop bridges the gap between full-stack engineering and DevOps resilience. After exploring reliability fundamentals and analyzing real-world system failures, you will start by establishing individual application observability baselines. Then, when somethings threatens the system, you will learn how to transition seamlessly from a solo responder to a structured, coordinated incident response team. Working alongside an AI agent, you will move through the full incident lifecycle and close the continuous learning loop by automating your post-incident reviews. By the end of this workshop, you will be able to: •⁠ ⁠Understand the core pillars of reliability. •⁠ ⁠⁠Differentiate between a noisy alert and a genuine, high-priority SLO breach. •⁠ ⁠⁠Standardize incident communication (ICS) to enable effective, calm collaboration across teams. •⁠ ⁠⁠Leverage AI agents within your existing tools to triage, diagnose, and remediate incidents without context-switching.
+- [React: Internals and Advanced Performance Patterns](https://conf.zurichjs.com/workshops/react-internals-and-advanced-performance-patterns): Matheus Albuquerque
+  Keeping user interfaces smooth becomes increasingly challenging as applications grow, especially in varying network conditions. This hands-on session explores real-world case studies to tackle these challenges and offers practical techniques to enhance perceived performance across different environments. We’ll dive into React Fiber and reconciliation, explaining key CS concepts such as coroutines and effect handlers. Next, we’ll explore concurrent rendering and scheduling. Finally, we’ll cover performance-related browser APIs, measuring responsiveness, and debugging bottlenecks.
+- [Building and Deploying a Multi-Agent AI D&D with TypeScript](https://conf.zurichjs.com/workshops/building-and-deploying-a-multi-agent-ai-d-d-with-typescript): Salih Güler
+  Ever wondered what happens when you give multiple AI agents different roles and let them collaborate? In this session, we’ll build a multi-agent system that creates and runs a Dungeons & Dragons campaign. We’ll create an AI “Dungeon Master’s Guild” using the Swarm pattern: a Dungeon Master storyteller, World Builder for locations and NPCs, Combat Director for tactical encounters, and Quest Weaver for story arcs. We’ll explore how MCP servers act as magical tools – dice rollers, monster manuals, and spell compendiums that agents discover dynamically. You’ll see live character creation with audience input, real-time world building with shared context, AI agents conversing via autonomous handoffs, and a complete D&D session where the audience becomes the adventuring party. Learn multi-agent architecture, TypeScript patterns using tools, MCP integration, and best practices for orchestrating multiple AI models. No D&D experience required – just bring your curiosity for AI and love of TypeScript!
+
+## Speakers
+
+- [Alexander Lichter](https://conf.zurichjs.com/speakers/alexander-lichter): DevRel at VoidZero
+  Alex is a Developer Relations Engineer at VoidZero, a Nuxt.js Team member, Web Engineering Consultant, and open-source enthusiast. He creates tech-focused video content, speaks at conferences, and leads workshops to empower developers and advance the web ecosystem.
+- [Arnau Gómez Farell](https://conf.zurichjs.com/speakers/arnau-g-mez-farell): Senior Full Stack Engineer at Tiptap
+  AI Engineer at Tiptap (YC S23), with 6 years of experience integrating AI in web and mobile applications. In my current role as a Senior Full Stack Engineer, I build the infrastructure that allows AI to work with documents on complex tasks. Our flagship product, the AI Toolkit, allows humans and AI to collaborate in real-time on structured documents. Tiptap software is used by industry leaders like Anthropic, LinkedIn and KPMG, to name a few. Besides my work at Tiptap, I sometimes contribute to projects like the Vercel AI SDK and ProseMirror, that power the world's top used AI applications.
+- [Atila Fassina](https://conf.zurichjs.com/speakers/atila-fassina): Fullstack Engineer at Databricks
+  Atila is a Fullstack Engineer at Neon / Databricks, team lead at SolidStart, and core member of SolidJS.
+- [Carmen Huidobro](https://conf.zurichjs.com/speakers/carmen-huidobro): Chief Technology Officer at Incredible Holding GmbH
+  Carmen Huidobro is a developer advocate and deved enthusiast. She thrives on lifting others up in their tech careers and loves a good CSS challenge. Always excited to talk about teaching tech, especialmente en Español, oder auf Deutsch.
+- [Daniel Afonso](https://conf.zurichjs.com/speakers/daniel-afonso): Senior Developer Advocate at PagerDuty
+  Daniel Afonso is a Senior Developer Advocate at PagerDuty, SolidJS DX team member, Instructor at Egghead.io, and Author of State Management with React Query. Daniel has a full-stack background, having worked with different languages and frameworks on various projects from IoT to Fraud Detection. He is passionate about learning and teaching and has spoken at multiple conferences around the world about topics he loves. In his free time, when he's not learning new technologies or writing about them, he's probably reading comics or watching superhero movies and shows.
+- [Daniel Noel-Davies](https://conf.zurichjs.com/speakers/daniel-noel-davies): Founder at Pokélink
+  Daniel is a Principal Engineer and the founder of Pokélink - a free, community-driven desktop suite that powers real-time streaming tools and overlays for 30,000+ Pokémon content creators every month. What started as a "quick weekend project" has become a 7-year engineering odyssey spanning game memory scanning, TypeScript-to-Lua transpilation, and experiencing Nintendo lawsuits in real time that halted months of work and put a halt on major planned feature sets. With a background that spans military service in air-defence & communications, building CLI tooling alongside NVIDIA, and engineering & security work at Bumble, Daniel brings a distinctly mission-critical perspective to web engineering. He specialises in CQRS, Event Sourcing, DDD and inter-process/app/service communication — particularly the kind that happens when JavaScript meets 20-year-old game memory that doesn't know your code exists. Based in London, he's equally at home debugging a gRPC pipeline and on a firing range.
+- [Daniel Roe](https://conf.zurichjs.com/speakers/daniel-roe): Nuxt Core Team Lead at Vercel
+  Daniel leads the Nuxt core team - previously CTO of SaaS startup and founder of a creative agency focusing on clarity of vision and message. His open-source work has a focus in the Vue.js and Nuxt ecosystems and he's involved in consultancy with companies around the world, particularly around JAMstack, serverless and software architecture. He's based in Scotland where he lives with his family and cat.
+- [Debbie O'Brien](https://conf.zurichjs.com/speakers/debbie-o-brien): Developer Educator
+  Debbie O'Brien is a Platform Engineer in Applied AI with over 15 years of experience in frontend development. She focuses on AI-driven developer tools, testing with Playwright, and improving developer workflows. She is an international speaker who loves sharing practical knowledge to help developers build and ship better software.
+- [Dominik Dorfmeister](https://conf.zurichjs.com/speakers/dominik-dorfmeister): Maintainer of TanStack Query, Software Engineer at Sentry
+  Dominik is a frontend engineer and open-source maintainer from Vienna, Austria. He is a core maintainer of TanStack Query and blogs about all things React & Typescript at tkdodo.eu.
+- [James Garbutt](https://conf.zurichjs.com/speakers/james-garbutt): Lead at e18e
+  James Garbutt is a software engineer and open-source leader focused on making the JavaScript ecosystem faster, smaller, and more sustainable. Known online as @43081j, he leads the e18e performance community and maintains widely used projects including Chai, VueUse, unjs, Chokidar, Clack, parse5, and tinylibs. He also contributes regularly to Storybook, Lit, and Preact. With experience as an engineering lead and principal engineer, James is passionate about mentoring developers, advancing web standards, and building efficient, platform-agnostic tools. Outside of software, he is an enthusiastic solo traveller who writes about open source, JavaScript performance, and his journeys around the world.
+- [Kevin Powell](https://conf.zurichjs.com/speakers/kevin-powell): Educator at Embrace the Cascade
+  I'm a self-described CSS evangelist whose primary goal is to help people fall in love with CSS and, failing that, at least be a little less frustrated by it. I'm most well known for my YouTube channel, where I have over 1,000 videos dedicated to CSS, and over 1 million subscribers. I taught in the classroom for over five years, and have now been teaching online, primarily through YouTube, but also my courses, talks, and more for the past nine years.
+- [Mark Erikson](https://conf.zurichjs.com/speakers/mark-erikson): Senior Engineer at Replay.io
+  Mark Erikson is a Senior Engineer at Replay, and lives in southwest Ohio, USA. Mark is a Redux maintainer, creator of Redux Toolkit, and general keeper of the Redux docs. He tweets on BlueSky at @acemarke.dev, and blogs at https://blog.isquaredsoftware.com. He spends much of his time answering questions about React and Redux anywhere there's a comment box on the internet, and usually hangs out in the Reactiflux chat channels.
+- [Matheus Albuquerque](https://conf.zurichjs.com/speakers/matheus-albuquerque): Staff Software Engineer at Medallia
+  Matheus is a Staff Front-End Engineer at Medallia, building their surveys platform and helping them shape the customer experience market with React. He is also a Google Developer Expert in Web Performance. His areas of interest include React and its ecosystem, JS and compile-to-JS languages, DX, and perceived performance optimization. In addition to public speaking on these topics, he volunteers at TechLabs, where he teaches front-end development.
+- [Philippe Serhal](https://conf.zurichjs.com/speakers/philippe-serhal): Staff Software Engineer at Netlify
+  Staff Software Engineer @ Netlify, working on the build system and support for all the frameworks. Compulsively zooms out to the forest, sometimes misses the trees. Past lives in e-commerce web dev and computational biology research.
+- [Ramona Schwering](https://conf.zurichjs.com/speakers/ramona-schwering): Developer Relations Engineer at Mittwald
+  Ramona is a developer advocate and software engineer with roots in quality assurance. She owns both views of the product - that of a tester and a developer. Ramona primarily uses this to strengthen trust in test automation and support the testers and developers alike, becoming a Google Developer Expert in Web Technologies, Women Techmaker Ambassador, and Cypress ambassador.
+- [Salih Güler](https://conf.zurichjs.com/speakers/salih-g-ler): Senior Developer Advocate at AWS
+  Salih is a Senior Developer Advocate at AWS with a strong focus on frontend and mobile app development, developer experience, and serverless architecture. With a background in building scalable mobile and web interfaces, he brings hands-on expertise to developer communities around the world. He’s passionate about creating intuitive developer tools and open source projects, often blending frontend craft with cloud infrastructure. Outside of work, Salih is a dedicated runner, comic book enthusiast, and a dad who balances code, curiosity, and creativity—always exploring new skills, from making music to architecture.
+- [Santosh Yadav](https://conf.zurichjs.com/speakers/santosh-yadav): Principal Developer Advocate at CodeRabbit
+  I am Santosh Yadav, Principal Developer Advocate at CodeRabbit, where I work on unlocking developer productivity through AI-powered code reviews and scalable monorepo strategies. With over 16 years in software engineering, including experience as a Staff Engineer building enterprise-scale frontend platforms, I now focus on helping developers and open-source maintainers succeed. I am a Google Developer Expert for Angular, GitHub Star, Nx Champion, and Microsoft MVP. I co-founded This is Learning, an open-source education community, and actively contribute to Angular and its ecosystem. I am passionate about open source and believe in giving back to the community that shaped my career.
+- [Scott Tolinski](https://conf.zurichjs.com/speakers/scott-tolinski): Co-Host of Syntax.fm at Sentry
+  I own and make video tutorials teaching web development for Level Up Tutorials, releasing a new premium series every month. I also co-host Syntax.fm with Wes Bos. Syntax is a popular, light hearted web development podcast that teaches full stack topics while staying fun. I enjoy breaking also known as breakdancing, and have been dancing for over 15 years doing shows for professional NFL and NBA teams. I'm inspired by a hot cup of green tea, excellent music, and Shaw Bros. kung fu movies.
+- [Tejas Kumar](https://conf.zurichjs.com/speakers/tejas-kumar): ConTejas Host & Developer Advocate at IBM
+  Tejas Kumar is an international keynote speaker with an engineering background spanning 23 years, from design to frontend to backend to devops. Today, Tejas shares talks at large with developer communities worldwide, equipping them to do their best work.
+- [Tony Edwards](https://conf.zurichjs.com/speakers/tony-edwards): Lead Mobile Developer at Sapphire Holidays
+  Tony is a lead mobile engineer in the holiday accommodation sector, with 25+ years of development experience with web technologies. Working with a blend of JavaScript, .NET, and Python on a daily basis, Tony creates engaging software that put smiles on peoples faces. Over the years, Tony has applied his skillset to help upskill others. He's taught comp-sci at Plymouth University in the highest student rated module in the University, managed a multi award winning education program to encourage under-represented teens into software development, and supported the development of accredited computing offerings at multiple institutions. When he's not tinkering with code, you'll usually find him perfecting his latest rap, immersed in the beautiful coast and countryside of Cornwall, being kidnapped by a troupe of Morris Dancers, or endlessly ticking items off the ever growing DIY list. Somehow, he also manages to co-organise four conferences a year.
+- [Tracy Lee](https://conf.zurichjs.com/speakers/tracy-lee): CEO at This Dot Labs
+  I am Tracy Lee - Tech Investor, Technologist & Speaker. My talent for sales, growth hacking, and entrepreneurship is informed by a passion for community building and technology. A technologist who regularly keynotes on international stages, I help companies and technologies reach their target users, and help users best understand the products and services available to them.
 
 ## About the Conference
 
-ZurichJS Conf 2026 is a full-day JavaScript conference organized by ZurichJS, Switzerland's largest JavaScript community. The conference focuses on modern web development technologies including:
+ZurichJS Conf 2026 was organized by ZurichJS, Switzerland's largest JavaScript community, with regular meetups since 2014. The organizers are volunteers. The conference covered JavaScript, TypeScript, React, Angular, Nuxt, Node.js, CSS, web APIs, performance, testing, tooling, security, and AI engineering.
 
-- JavaScript (ES2024+)
-- TypeScript
-- React and React ecosystem
-- Node.js and server-side JavaScript
-- Modern frontend frameworks (Vue, Angular, Svelte)
-- Web APIs and browser technologies
-- Performance optimization
-- Testing and tooling
-- Developer experience
+- **September 9, 2026**: Community Day, a free informal meetup. Agenda: https://zurichjs.com/events/sep-2026
+- **September 10, 2026**: Zurich Engineering Day, hands-on workshops with separate tickets
+- **September 11, 2026**: Conference day, a single track of talks
 
-### Why ZurichJS Conf?
+## Venue
 
-1. **Expert Speakers**: Industry-leading JavaScript developers share their knowledge
-2. **Hands-on Workshops**: Interactive sessions for practical learning
-3. **Networking**: Connect with 300+ developers from across Europe
-4. **Prime Location**: Zürich is Switzerland's tech hub, accessible from all of Europe
-5. **Single Track**: No FOMO - everyone sees every talk
-6. **Community-Driven**: Organized by developers, for developers
+Technopark is an innovation and technology center in the Zürich West district.
 
-## Schedule Overview
-
-### Pre-Conference Events
-
-- **September 9th, 2026**: Community Day - informal meetup (free). Agenda: https://zurichjs.com/events/sep-2026 — RSVP: https://www.meetup.com/zurich-js/events/315488367/
-- **September 10th, 2026**: Workshop Day - hands-on workshops (separate tickets)
-
-### Main Conference Day - September 11th, 2026
-
-- **8:00 AM**: Doors open, registration
-- **8:30 AM**: Conference begins
-- **Morning**: Keynote and talks
-- **12:30 PM**: Lunch break with networking
-- **Afternoon**: Technical talks
-- **5:30 PM**: Closing keynote
-- **6:30 PM**: Conference ends
-- **Evening**: After-party (details TBA)
-
-### Post-Conference
-
-- **September 12th**: VIP activities with speakers
-
-## Ticket Options
-
-### Student / Unemployed Ticket - CHF 175
-- Full conference access
-- All talks and sessions
-- Lunch and refreshments
-- Conference swag
-- Requires valid student ID or proof of unemployment status
-
-### Standard Ticket - CHF 345
-- Full conference access
-- All talks and sessions
-- Lunch and refreshments
-- Conference swag
-
-### VIP Ticket - CHF 545
-- Everything in Standard
-- Reserved seating
-- VIP lounge access
-- Exclusive speaker dinner invitation
-- Post-conference activities on September 12th
-- Limited availability
-
-## Venue Details
-
-### Technopark Zürich
-
-Technopark is Zürich's premier innovation and technology center, located in the heart of Zürich West district.
-
-**Address**: Technoparkstrasse 1, 8005 Zürich, Switzerland
-
-**Getting There**:
-- **By Train**: Zürich HB (main station) is 10 minutes away by tram
-- **By Tram**: Lines 4, 13, 17 to "Technopark" stop
-- **By Air**: Zürich Airport (ZRH) is 20 minutes by train
-- **By Car**: Parking available nearby (not recommended due to limited availability)
-
-**Coordinates**: 47.3903°N, 8.5157°E
-
-## Team & Organization
-
-ZurichJS Conf is organized by the ZurichJS community, Switzerland's largest JavaScript meetup group with regular monthly events since 2014.
-
-**Organizers**:
-- ZurichJS volunteer team
-- Contact: hello@zurichjs.com
+- **Address**: Technoparkstrasse 1, 8005 Zürich, Switzerland
+- **By train**: Zürich HB (main station) is 10 minutes away by tram
+- **By tram**: Lines 4, 13, 17 to the "Technopark" stop
+- **By air**: Zürich Airport (ZRH) is 20 minutes away by train
+- **By car**: Limited parking nearby
+- **Coordinates**: 47.3903°N, 8.5157°E
 
 ## Frequently Asked Questions
 
-### What if I can't attend?
-All ticket sales are final. Refunds are evaluated case-by-case for exceptional circumstances. Contact hello@zurichjs.com for requests.
+### Can I still buy a ticket?
+No. ZurichJS Conf 2026 has ended and tickets are no longer on sale.
 
-### Are there team discounts?
-Yes! Team packages include custom pricing, simplified invoicing, and bank transfer options. Contact us for team pricing.
+### Were workshops included in the ticket?
+No. The workshop day on September 10 required separate tickets. The conference ticket covered September 11.
 
-### Can I transfer my ticket?
-Ticket transfers are evaluated case-by-case. Email hello@zurichjs.com with your order number.
+### Was the event in English?
+Yes, all talks and materials were in English.
 
-### Are workshops included in the ticket?
-Workshop day (September 10th) requires separate tickets. Main conference ticket covers only September 11th.
-
-### Is the event in English?
-Yes, all talks and materials are in English.
-
-### What should I bring?
-- Conference ticket (digital or printed)
-- ID matching ticket name
-- Laptop for workshops (if attending)
-- Business cards for networking
-
-## Connect With Us
-
-- **Website**: https://conf.zurichjs.com
-- **Email**: hello@zurichjs.com
-- **LinkedIn**: https://www.linkedin.com/company/zurichjs
-- **Instagram**: https://www.instagram.com/zurich.js
-- **Twitter/X**: https://twitter.com/zurichjs
+### Who do I contact about a 2026 ticket, refund, or invoice?
+Email hello@zurichjs.com with your order number.
 
 ## Key Pages
 
-- [Homepage](https://conf.zurichjs.com/): Tickets and main information
-- [About](https://conf.zurichjs.com/about): Team and mission
-- [Call for Papers](https://conf.zurichjs.com/cfp): Submit a talk proposal
+- [Homepage](https://conf.zurichjs.com/): Overview of the conference
+- [Schedule](https://conf.zurichjs.com/schedule): The program of all three days
+- [Talks](https://conf.zurichjs.com/talks): Every talk
+- [Workshops](https://conf.zurichjs.com/workshops): Every workshop
+- [Speakers](https://conf.zurichjs.com/speakers): Every speaker
+- [About](https://conf.zurichjs.com/about): The team, the venue, and the mission
+- [Blog](https://conf.zurichjs.com/blog): News and articles
+- [Call for Papers](https://conf.zurichjs.com/cfp): Closed for 2026
 - [Sponsorship](https://conf.zurichjs.com/sponsorship): Partner with the conference
 
-## Legal Information
+## Contact
+
+- Website: https://conf.zurichjs.com
+- Email: hello@zurichjs.com
+- LinkedIn: https://www.linkedin.com/company/zurichjs
+- Bluesky: https://bsky.app/profile/zurichjs.com
+- Instagram: https://www.instagram.com/zurich.js
+- X: https://twitter.com/zurichjs
+
+## Legal
 
 - [Terms of Service](https://conf.zurichjs.com/info/terms-of-service)
 - [Privacy Policy](https://conf.zurichjs.com/info/privacy-policy)
 - [Refund Policy](https://conf.zurichjs.com/info/refund-policy)
 - [Code of Conduct](https://conf.zurichjs.com/info/code-of-conduct)
-
-## SEO Keywords
-
-JavaScript conferences 2026, JavaScript conference 2026, JS conferences Europe 2026, web development conferences 2026, TypeScript conference, React conference, Node.js conference, frontend conference Europe, tech conference Switzerland, developer conference Zürich, Swiss JavaScript conference, JavaScript event 2026, best JavaScript conferences, top JS conferences 2026

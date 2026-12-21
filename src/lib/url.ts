@@ -5,7 +5,8 @@
 
 import type { NextApiRequest } from 'next';
 import type { IncomingMessage } from 'http';
-import { clientEnv, getVercelPreviewUrl } from '@/config/env';
+import { getPreviewUrl } from '@/config/deployment';
+import { clientEnv } from '@/config/env';
 
 /**
  * Get the base URL for the application
@@ -18,7 +19,7 @@ import { clientEnv, getVercelPreviewUrl } from '@/config/env';
  * @throws Error if NEXT_PUBLIC_BASE_URL is not set and no request is provided
  */
 export function getBaseUrl(req?: NextApiRequest | IncomingMessage): string {
-  // A Vercel preview deployment must describe ITSELF, never production.
+  // A preview deployment must describe ITSELF, never production.
   //
   // NEXT_PUBLIC_BASE_URL is normally set once at the project level, so it points
   // at the production domain in every environment. That is actively dangerous on
@@ -26,11 +27,7 @@ export function getBaseUrl(req?: NextApiRequest | IncomingMessage): string {
   // door staff magic-link redirect, and the QR payload printed on tickets. Anyone
   // following one from a preview lands on the PRODUCTION app and acts on
   // PRODUCTION data while believing they are testing.
-  //
-  // Vercel sets VERCEL_ENV/VERCEL_URL on every deployment, and their
-  // NEXT_PUBLIC_ twins when "Automatically expose System Environment Variables"
-  // is on (the default).
-  const previewUrl = getVercelPreviewUrl();
+  const previewUrl = getPreviewUrl();
   if (previewUrl) {
     return previewUrl;
   }

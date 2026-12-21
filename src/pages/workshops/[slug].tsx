@@ -6,10 +6,11 @@ import { Button, Heading, Kicker } from '@/components/atoms';
 import { ShapedSection, SiteFooter } from '@/components/organisms';
 import { SessionCard, SessionDetailHero, type SessionDetailSpeaker } from '@/components/scheduling';
 import { WorkshopPurchasePanel } from '@/components/workshops/WorkshopPurchasePanel';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 import { trackWorkshopViewed } from '@/lib/analytics';
 import type { PublicSession } from '@/lib/types/cfp';
 import { ChevronLeft } from 'lucide-react';
+import { edition } from '@/config/edition';
 
 interface WorkshopDetailPageProps {
   session: PublicSession;
@@ -32,14 +33,14 @@ export default function WorkshopDetailPage({ session, speaker }: WorkshopDetailP
     <>
       <SEO
         title={session.title}
-        description={`Workshop details for ${session.title}.`}
+        description={`${session.title}, a hands-on workshop by ${speaker.name} at ZurichJS Conf 2026 in Zurich, Switzerland.`}
         canonical={`/workshops/${session.slug}`}
         ogImage={`/api/og/workshops/${session.slug}`}
         keywords={`zurichjs workshop, ${session.title}`}
       />
 
       <main className="min-h-screen bg-brand-white">
-        <SessionDetailHero session={session} kind="workshop" ctaHref="#purchase" ctaLabel="Buy workshop seat" />
+        <SessionDetailHero session={session} kind="workshop" ctaHref={edition.hasEnded ? '/speakers/' + speaker.slug : '#purchase'} ctaLabel={edition.hasEnded ? `More about ${speaker.name}` : 'Buy workshop seat'} />
 
         <ShapedSection shape="straight" variant="light" dropTop dropBottom compact>
           <div className="mx-auto max-w-screen-lg space-y-6">
@@ -63,12 +64,14 @@ export default function WorkshopDetailPage({ session, speaker }: WorkshopDetailP
               actionMode="detail"
               className="rounded-none border-0 bg-transparent p-0"
             />
-            <WorkshopPurchasePanel
-              sessionId={session.id}
-              cfpSubmissionId={session.cfp_submission_id}
-              sessionSlug={session.slug}
-              title={session.title}
-            />
+            {!edition.hasEnded && (
+              <WorkshopPurchasePanel
+                sessionId={session.id}
+                cfpSubmissionId={session.cfp_submission_id}
+                sessionSlug={session.slug}
+                title={session.title}
+              />
+            )}
           </div>
         </ShapedSection>
 
@@ -81,14 +84,15 @@ export default function WorkshopDetailPage({ session, speaker }: WorkshopDetailP
               Browse the rest of the program
             </Heading>
             <p className="mt-4 max-w-2xl text-base leading-8 text-brand-gray-light">
-              Want more hands-on sessions, or a lighter conference day? Browse the rest of the
-              workshops and talks — the conference follows on September 11 at the same venue, and
-              VIP tickets include 20% off all workshops, including this one.
+              See the other workshops of Zurich Engineering Day on September 10, 2026, and the talks of the
+              conference day that followed.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Button variant="primary" asChild href="/#tickets">
-                See conference tickets
-              </Button>
+              {!edition.hasEnded && (
+                <Button variant="primary" asChild href="/#tickets">
+                  See conference tickets
+                </Button>
+              )}
               <Button variant="blue" asChild href="/workshops">
                 See other workshops
               </Button>
@@ -111,7 +115,7 @@ export const getServerSideProps: GetServerSideProps<WorkshopDetailPageProps> = a
   ctx.res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
 
   const slug = typeof ctx.params?.slug === 'string' ? ctx.params.slug : '';
-  const { speakers } = await fetchPublicSpeakers();
+  const { speakers } = await getPublishedSpeakers();
   const speaker = speakers.find((entry) =>
     entry.sessions.some((session) => session.type === 'workshop' && session.slug === slug)
   );

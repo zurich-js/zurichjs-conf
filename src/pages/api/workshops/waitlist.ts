@@ -12,6 +12,7 @@ import { serverAnalytics } from '@/lib/analytics/server';
 import { createServiceRoleClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 import type { WorkshopStatus } from '@/lib/types/database';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('Workshop Waitlist API');
 
@@ -36,6 +37,8 @@ export default async function handler(
       error: 'Method not allowed',
     });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const parsed = schema.safeParse(req.body);

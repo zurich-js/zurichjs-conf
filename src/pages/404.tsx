@@ -183,10 +183,10 @@ export default function Custom404() {
                   retry();
                 </button>
                 <Link
-                  href="/#tickets"
+                  href="/talks"
                   className="px-6 py-3 border border-brand-primary/50 text-brand-primary font-semibold rounded-lg hover:bg-brand-primary/10 transition-all hover:scale-105 active:scale-95"
                 >
-                  getTickets()
+                  getTalks()
                 </Link>
               </motion.div>
 
@@ -226,8 +226,8 @@ export default function Custom404() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/#tickets" className="text-brand-primary hover:text-white transition-colors text-sm flex items-center gap-2">
-                      <span className="text-white/50">→</span> Get Your Tickets
+                    <Link href="/talks" className="text-brand-primary hover:text-white transition-colors text-sm flex items-center gap-2">
+                      <span className="text-white/50">→</span> Browse The Talks
                     </Link>
                   </li>
                   <li>

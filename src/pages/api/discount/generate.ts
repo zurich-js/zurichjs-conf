@@ -21,6 +21,7 @@ import { isRecurringVisitor } from '@/lib/discount/visit-tracker';
 import { logger } from '@/lib/logger';
 import { createRateLimiter, getClientIp } from '@/lib/rate-limit';
 import type { GenerateDiscountResponse } from '@/lib/discount/types';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('DiscountGenerate');
 
@@ -50,6 +51,8 @@ export default async function handler(
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   // The offer is off from conference day onwards. The popup never renders past
   // that point, so this only catches a stale tab (or a direct call) — no new

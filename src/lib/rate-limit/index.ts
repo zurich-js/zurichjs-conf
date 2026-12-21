@@ -9,6 +9,8 @@
  *   const { allowed, remaining, resetAt } = limiter.check(ip);
  */
 
+import { getNetlifyContext } from '@/lib/netlify/context';
+
 interface RateLimitConfig {
   /** Time window in milliseconds */
   windowMs: number;
@@ -136,6 +138,9 @@ export function createRateLimiter(config: RateLimitConfig) {
  * Extract client IP from Next.js request
  */
 export function getClientIp(req: { headers: { [key: string]: string | string[] | undefined }; socket?: { remoteAddress?: string } }): string {
+  const netlifyIp = getNetlifyContext()?.ip;
+  if (netlifyIp) return netlifyIp;
+
   // Check common proxy headers
   const forwarded = req.headers['x-forwarded-for'];
   if (forwarded) {

@@ -8,7 +8,9 @@ import { sendVerificationRequestEmail } from '@/lib/email';
 import { createServiceRoleClient } from '@/lib/supabase';
 import { getCurrencyFromCountry } from '@/config/currency';
 import { logger } from '@/lib/logger';
+import { getClientIp } from '@/lib/rate-limit';
 import { notifyStatusVerification } from '@/lib/platform-notifications';
+import { rejectIfSalesClosed } from '@/lib/edition/sales';
 
 const log = logger.scope('Student Verification API');
 
@@ -90,26 +92,6 @@ const validateRequest = (body: VerificationRequest): string | null => {
 };
 
 /**
- * Get the client's real IP address from request headers
- * (Same logic as src/pages/api/geo/detect.ts)
- */
-function getClientIP(req: NextApiRequest): string | null {
-  const forwardedFor = req.headers['x-forwarded-for'];
-  if (forwardedFor) {
-    const ip = Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor.split(',')[0];
-    return ip.trim();
-  }
-  const realIP = req.headers['x-real-ip'];
-  if (realIP) return Array.isArray(realIP) ? realIP[0] : realIP;
-  const vercelIP = req.headers['x-vercel-forwarded-for'];
-  if (vercelIP) {
-    const ip = Array.isArray(vercelIP) ? vercelIP[0] : vercelIP.split(',')[0];
-    return ip.trim();
-  }
-  return req.socket?.remoteAddress || null;
-}
-
-/**
  * Detect country code from request (cookie first, then IP geolocation)
  */
 async function detectCountry(req: NextApiRequest): Promise<string | null> {
@@ -120,8 +102,8 @@ async function detectCountry(req: NextApiRequest): Promise<string | null> {
     return cookieCountry;
   }
 
-  const ip = getClientIP(req);
-  if (!ip || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
+  const ip = getClientIp(req);
+  if (ip === 'unknown' || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
     return null;
   }
 
@@ -234,6 +216,8 @@ export default async function handler(
     });
     return;
   }
+
+  if (rejectIfSalesClosed(res)) return;
 
   try {
     const body = req.body as VerificationRequest;

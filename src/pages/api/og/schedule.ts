@@ -1,8 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { renderScheduleOg } from '@/lib/og/program-images';
 import { sendOgImage } from '@/lib/og/runtime-node';
-import { buildPublicProgramScheduleItems, getPublicScheduleRows } from '@/lib/program/schedule';
-import { fetchPublicSpeakers } from '@/lib/queries/speakers';
+import { getPublishedProgram } from '@/lib/edition/published';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse): Promise<void> {
   if (req.method !== 'GET') {
@@ -11,9 +10,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const { speakers } = await fetchPublicSpeakers();
-    const rows = await getPublicScheduleRows();
-    const items = buildPublicProgramScheduleItems(rows, speakers);
+    const items = await getPublishedProgram();
 
     await sendOgImage(res, renderScheduleOg({
       counts: {

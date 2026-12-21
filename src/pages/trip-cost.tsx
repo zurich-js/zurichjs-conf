@@ -45,6 +45,7 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import { analytics } from '@/lib/analytics/client';
 import type { SupportedCurrency } from '@/config/currency';
 import {SiteFooter, ShapedSection} from "@/components/organisms";
+import { edition } from '@/config/edition';
 
 const DEFAULT_INPUT: TripCostInput = {
   ticketCHF: DEFAULT_TICKET_PRICE_CHF,
@@ -270,6 +271,11 @@ export default function TripCostPage() {
             <p className="text-base md:text-lg text-gray-600 leading-relaxed">
               Estimate ticket + travel + hotel in under 30 seconds. All prices are estimates — your actual costs may vary.
             </p>
+            {edition.hasEnded && (
+              <p className="mt-3 font-semibold text-brand-black">
+                ZurichJS Conf {edition.year} has ended. The calculator uses its prices, so treat the result as a guide.
+              </p>
+            )}
             <div className="text-sm text-gray-500 mt-3 space-y-2">
               <p>We know that travelling to Switzerland can seem costly at first, but with early booking, attending ZurichJS can be more accessible than you might think.</p>
               <p>Our goal is to make the conference open to everyone who wants to be part of it, and financial barriers shouldn&apos;t prevent anyone from joining the community.</p>
@@ -323,9 +329,11 @@ export default function TripCostPage() {
             </span>
             {isConverted && <span className="block text-xs text-brand-gray-medium">{secondaryCurrencyLabel(breakdown.totalCHF, displayCurrency)}</span>}
           </div>
-          <Button variant="primary" size="md" onClick={handleGetTickets} className="shrink-0">
-            Grab a ticket<ArrowRight className="w-4 h-4 ml-1" />
-          </Button>
+          {!edition.hasEnded && (
+            <Button variant="primary" size="md" onClick={handleGetTickets} className="shrink-0">
+              Grab a ticket<ArrowRight className="w-4 h-4 ml-1" />
+            </Button>
+          )}
         </div>
       </div>
     </>

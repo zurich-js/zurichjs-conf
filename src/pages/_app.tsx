@@ -20,6 +20,7 @@ import { PostHogProvider } from 'posthog-js/react';
 import type { Cart } from '@/types/cart';
 import { NavBar } from '@/components/organisms';
 import dynamic from 'next/dynamic';
+import { edition } from '@/config/edition';
 import { initEasterEgg } from '@/lib/easter-egg/client';
 import { initTechStackDetection } from '@/lib/analytics/techStackDetector';
 import {
@@ -182,7 +183,7 @@ export default function App({ Component, pageProps }: AppProps<ExtendedPageProps
 
   // Initialize console easter egg
   useEffect(() => {
-    initEasterEgg();
+    if (!edition.hasEnded) initEasterEgg();
   }, []);
 
   // Hide NavBar on admin, share (networking), and door pages. Door station is a

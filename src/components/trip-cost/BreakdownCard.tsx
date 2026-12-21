@@ -18,6 +18,7 @@ import { getFinalStage } from '@/config/pricing-stages';
 import type { TripCostBreakdown } from '@/lib/trip-cost/calculations';
 import type { ExchangeRates } from '@/lib/trip-cost/use-exchange-rate';
 import type { TravelRegion } from '@/config/trip-cost';
+import { edition } from '@/config/edition';
 
 interface BreakdownCardProps {
   breakdown: TripCostBreakdown;
@@ -167,10 +168,12 @@ export function BreakdownCard({
         )}
 
         <div className="mt-6 space-y-3">
-          <Button variant="primary" size="lg" onClick={onGetTickets} className="w-full justify-center">
-            Grab a ticket
-            <ArrowRight className="w-4 h-4 ml-1" />
-          </Button>
+          {!edition.hasEnded && (
+            <Button variant="primary" size="lg" onClick={onGetTickets} className="w-full justify-center">
+              Grab a ticket
+              <ArrowRight className="w-4 h-4 ml-1" />
+            </Button>
+          )}
           <button
             onClick={onShare}
             className="cursor-pointer w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-brand-gray-light hover:text-white border border-brand-gray-dark hover:border-brand-gray-medium transition-colors"

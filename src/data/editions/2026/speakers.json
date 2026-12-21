@@ -1,0 +1,1496 @@
+[
+  {
+    "id": "88af311d-3b9b-40f0-a6c7-bf8e64e72fbb",
+    "slug": "daniel-roe",
+    "first_name": "Daniel",
+    "last_name": "Roe",
+    "job_title": "Nuxt Core Team Lead",
+    "company": "Vercel",
+    "bio": "Daniel leads the Nuxt core team - previously CTO of SaaS startup and founder of a creative agency focusing on clarity of vision and message. His open-source work has a focus in the Vue.js and Nuxt ecosystems and he's involved in consultancy with companies around the world, particularly around JAMstack, serverless and software architecture. He's based in Scotland where he lives with his family and cat.",
+    "profile_image_url": "/images/editions/2026/speakers/daniel-roe-profile.jpg",
+    "header_image_url": "/images/editions/2026/speakers/daniel-roe-header.webp",
+    "portrait_foreground_url": "/images/editions/2026/speakers/daniel-roe-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/daniel-roe-background.webp",
+    "is_featured": true,
+    "speaker_role": "speaker",
+    "tags": [],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/daniel-roe",
+      "github_url": "https://github.com/danielroe",
+      "twitter_handle": null,
+      "bluesky_handle": "@danielroe.dev",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-07-28T09:09:31.083179+00:00",
+    "sessions": [
+      {
+        "id": "46bdef64-cece-4eee-aa80-c23269513959",
+        "cfp_submission_id": null,
+        "slug": "building-for-the-open-web",
+        "title": "Building for the Open Web",
+        "abstract": "TBD",
+        "tags": [],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Daniel Roe",
+            "role": "Nuxt Core Team Lead @ Vercel",
+            "imageUrl": "/images/editions/2026/speakers/daniel-roe-profile.jpg",
+            "slug": "daniel-roe",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "16:55:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "52d2ca7b-9b1c-443e-868a-47e03ab0948b",
+    "slug": "dominik-dorfmeister",
+    "first_name": "Dominik",
+    "last_name": "Dorfmeister",
+    "job_title": "Maintainer of TanStack Query, Software Engineer",
+    "company": "Sentry",
+    "bio": "Dominik is a frontend engineer and open-source maintainer from Vienna, Austria. He is a core maintainer of TanStack Query and blogs about all things React & Typescript at tkdodo.eu.",
+    "profile_image_url": "/images/editions/2026/speakers/dominik-dorfmeister-profile.png",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/dominik-dorfmeister-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/dominik-dorfmeister-background.webp",
+    "is_featured": true,
+    "speaker_role": "speaker",
+    "tags": [
+      "Best Practices",
+      "DevX",
+      "Developer Tooling"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/dominik-dorfmeister-8a71051b9/",
+      "github_url": "https://github.com/tkdodo",
+      "twitter_handle": "@TkDodo",
+      "bluesky_handle": "@tkdodo.eu",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": true
+    },
+    "updated_at": "2026-07-28T09:38:55.632427+00:00",
+    "sessions": [
+      {
+        "id": "e3e10cac-2a0d-48c9-b222-d6d950db8f4a",
+        "cfp_submission_id": null,
+        "slug": "tanstack-query-beyond-the-basics",
+        "title": "TanStack Query - Beyond the Basics",
+        "abstract": "In this workshop, we'll go beyond the fundamentals and explore some of the more powerful features TanStack Query has to offer. You'll gain a deeper understanding of how it works under the hood and learn how to write scalable, maintainable TanStack Query code.\n\nTogether, we'll build a simple example app and incrementally enhance it with one core objective in mind: delivering the best possible user experience. That means snappy interactions, minimal layout shifts, and avoiding unnecessary loading spinners wherever we can.\n\nTo achieve this, we'll dive into advanced techniques like various forms of prefetching (including integration with route loaders), seeding the query cache, crafting smooth paginated experiences, and even persisting query state through full page reloads using persistence plugins.\n\nNote: You should have prior knowledge about TanStack Query if you attend this workshop.",
+        "tags": [],
+        "type": "workshop",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Dominik Dorfmeister",
+            "role": "Maintainer of TanStack Query, Software Engineer @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/dominik-dorfmeister-profile.png",
+            "slug": "dominik-dorfmeister",
+            "participantRole": "instructor"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-10",
+          "start_time": "09:00:00",
+          "duration_minutes": 240,
+          "room": "Livingdocs - Headline"
+        }
+      },
+      {
+        "id": "60f55c2a-0c5e-44cc-b3b0-5e476f636be2",
+        "cfp_submission_id": null,
+        "slug": "dead-code-shouldn-t-exist-how-we-removed-28k-lines-of-code-one-knip-at-a-time",
+        "title": "Dead Code Shouldn’t Exist: How We Removed 28k Lines of Code, One Knip at a Time",
+        "abstract": "Ever wonder how much of your codebase is just… hanging around, doing nothing? At Sentry, we did too - and the answer was more than we expected. In this talk, I'll share how we used Knip, a powerful tool for detecting unused files, exports, and dependencies, to declutter our frontend codebase. You'll learn about the practical steps we took to safely identify and remove dead code, how we integrated Knip into our workflows, about unexpected edge-cases and what we learned along the way. Whether you're maintaining a massive monolith or just looking to tidy up, this session will give you practical strategies - and maybe a little inspiration - to start decluttering your own codebase, one Knip at a time.",
+        "tags": [
+          "Best Practices",
+          "DevX",
+          "Developer Tooling"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Dominik Dorfmeister",
+            "role": "Maintainer of TanStack Query, Software Engineer @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/dominik-dorfmeister-profile.png",
+            "slug": "dominik-dorfmeister",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "09:35:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "9f322e13-eb71-4cd6-9108-5c3cbc913378",
+    "slug": "ramona-schwering",
+    "first_name": "Ramona",
+    "last_name": "Schwering",
+    "job_title": "Developer Relations Engineer",
+    "company": "Mittwald",
+    "bio": "Ramona is a developer advocate and software engineer with roots in quality assurance. She owns both views of the product - that of a tester and a developer. Ramona primarily uses this to strengthen trust in test automation and support the testers and developers alike, becoming a Google Developer Expert in Web Technologies, Women Techmaker Ambassador, and Cypress ambassador.",
+    "profile_image_url": "/images/editions/2026/speakers/ramona-schwering-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/ramona-schwering-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/ramona-schwering-background.webp",
+    "is_featured": true,
+    "speaker_role": "speaker",
+    "tags": [
+      "Best Practices",
+      "Browser",
+      "Security"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/ramona-schwering/",
+      "github_url": "https://github.com/leichteckig",
+      "twitter_handle": "@leichteckig",
+      "bluesky_handle": "@leichteckig.bsky.social",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-08-23T16:04:16.953694+00:00",
+    "sessions": [
+      {
+        "id": "0f124cb3-0f57-4dde-8309-6f54288c630d",
+        "cfp_submission_id": null,
+        "slug": "artful-defense-let-s-sketch-web-security",
+        "title": "Artful Defense: Let's Sketch Web Security",
+        "abstract": "For many developers, learning about security on the web can seem scary or boring. However, it's not one of those sessions: I will draw my sketch notes on secure web development live on stage, together with you. :heart: \nIn this session, I will use live sketch-noting to imagine your app as a masterpiece in an art gallery... or at least a handy security sketchbook. I'll draw villains like XSS and Broken Access Control, and then we'll sketch the defenses to stop them together! You'll leave with a sketch note handout (drawn live on stage) and practical steps for making your website both beautiful and bulletproof.",
+        "tags": [
+          "Best Practices",
+          "Browser",
+          "Security"
+        ],
+        "type": "standard",
+        "level": "beginner",
+        "speakers": [
+          {
+            "name": "Ramona Schwering",
+            "role": "Developer Relations Engineer @ Mittwald",
+            "imageUrl": "/images/editions/2026/speakers/ramona-schwering-profile.jpg",
+            "slug": "ramona-schwering",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "14:35:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "1997857c-7093-44e6-88d6-87a4c33bb836",
+    "slug": "scott-tolinski",
+    "first_name": "Scott",
+    "last_name": "Tolinski",
+    "job_title": "Co-Host of Syntax.fm",
+    "company": "Sentry",
+    "bio": "I own and make video tutorials teaching web development for Level Up Tutorials, releasing a new premium series every month.\n\nI also co-host Syntax.fm with Wes Bos. Syntax is a popular, light hearted web development podcast that teaches full stack topics while staying fun.\n\nI enjoy breaking also known as breakdancing, and have been dancing for over 15 years doing shows for professional NFL and NBA teams. I'm inspired by a hot cup of green tea, excellent music, and Shaw Bros. kung fu movies.",
+    "profile_image_url": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/scott-tolinski-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/scott-tolinski-background.webp",
+    "is_featured": true,
+    "speaker_role": "speaker",
+    "tags": [
+      "Career",
+      "JavaScript",
+      "Panel",
+      "Performance"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/stolinski/",
+      "github_url": "https://github.com/stolinski",
+      "twitter_handle": null,
+      "bluesky_handle": "@tolin.ski",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-08-02T18:50:26.386041+00:00",
+    "sessions": [
+      {
+        "id": "ec437e51-89b6-4935-889b-0fc1b37cfe61",
+        "cfp_submission_id": "e1bf718f-ef08-43fd-88eb-ed978c80c7c1",
+        "slug": "e18e-friends-live-episode",
+        "title": "e18e & friends - Live Episode",
+        "abstract": "The JavaScript ecosystem is massive and so is the work happening behind the scenes to make it faster, leaner, and more modern. In this live panel, library authors, framework maintainers, and tooling creators come together on stage for a thorough conversation about ecosystem performance, in all of its facets and shapes.\n\nEach panelist brings their own active work: From trimming dependency trees in a framework to replacing legacy packages to building the next generation of tooling.\n\nOf course, the audience will have the chance to ask questions and get into the nitty-gritty of how these improvements are made, what the future holds, and how we can all contribute to a faster JavaScript ecosystem.\n\nYou can post your question for the panelists [here](https://e18e-panel.thealexlichter.workers.dev/)",
+        "tags": [
+          "Career",
+          "JavaScript",
+          "Panel",
+          "Performance"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Alexander Lichter",
+            "role": "DevRel @ VoidZero",
+            "imageUrl": "/images/editions/2026/speakers/alexander-lichter-profile.jpg",
+            "slug": "alexander-lichter",
+            "participantRole": "host"
+          },
+          {
+            "name": "Debbie O'Brien",
+            "role": "Developer Educator",
+            "imageUrl": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+            "slug": "debbie-o-brien",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "James Garbutt",
+            "role": "Lead @ e18e",
+            "imageUrl": "/images/editions/2026/speakers/james-garbutt-profile.jpg",
+            "slug": "james-garbutt",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Scott Tolinski",
+            "role": "Co-Host of Syntax.fm @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+            "slug": "scott-tolinski",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Santosh Yadav",
+            "role": "Principal Developer Advocate @ CodeRabbit",
+            "imageUrl": "/images/editions/2026/speakers/santosh-yadav-profile.jpg",
+            "slug": "santosh-yadav",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "13:05:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      },
+      {
+        "id": "30be6b43-ff1d-4266-b6d1-06d50449709c",
+        "cfp_submission_id": null,
+        "slug": "the-true-cost-of-ai-coding",
+        "title": "The True Cost of AI Coding",
+        "abstract": "",
+        "tags": [],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Scott Tolinski",
+            "role": "Co-Host of Syntax.fm @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+            "slug": "scott-tolinski",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "16:20:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fc996038-c5cd-4029-bfd3-9c73fac48a75",
+    "slug": "tejas-kumar",
+    "first_name": "Tejas",
+    "last_name": "Kumar",
+    "job_title": "ConTejas Host & Developer Advocate",
+    "company": "IBM",
+    "bio": "Tejas Kumar is an international keynote speaker with an engineering background spanning 23 years, from design to frontend to backend to devops. Today, Tejas shares talks at large with developer communities worldwide, equipping them to do their best work. ",
+    "profile_image_url": "/images/editions/2026/speakers/tejas-kumar-profile.png",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/tejas-kumar-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/tejas-kumar-background.webp",
+    "is_featured": true,
+    "speaker_role": "speaker",
+    "tags": [
+      "AI",
+      "AI Engineering",
+      "AI-Agents",
+      "RAG",
+      "UX"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/tejasq",
+      "github_url": "https://github.com/tejasq",
+      "twitter_handle": "https://x.com/tejask",
+      "bluesky_handle": "https://bsky.app/profile/tej.as",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": true
+    },
+    "updated_at": "2026-07-28T16:27:54.980459+00:00",
+    "sessions": [
+      {
+        "id": "ffde99f1-f663-4768-a791-7e5eb47f387d",
+        "cfp_submission_id": null,
+        "slug": "taste-designing-ai-products-people-actually-want-to-use",
+        "title": "Taste: Designing AI Products People Actually Want to Use",
+        "abstract": "AI is getting added to everything, but most AI products still feel like demos. A prompt box, a loading state, a wall of generated text, and very little product thinking around the actual experience.\n\nThe best AI products feel different. They are fast, clear, useful, and carefully shaped around the user’s intent. They do not make the model the interface. They use AI as part of a broader product experience.\n\nTaste is not decoration. It shows up in the technical decisions: streaming responses progressively, avoiding awkward repainting, composing rich interactive UI, handling latency well, and choosing when chat is the right interface and when it is just the easiest one.\n\nIn this code-heavy session, we will look at what taste means when designing and building AI products. We will cover performance patterns, rendering decisions, interface composition, and the product instincts that separate forgettable AI wrappers from tools people actually want to use.",
+        "tags": [
+          "AI",
+          "UX"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Tejas Kumar",
+            "role": "ConTejas Host & Developer Advocate @ IBM",
+            "imageUrl": "/images/editions/2026/speakers/tejas-kumar-profile.png",
+            "slug": "tejas-kumar",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "14:00:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "5555add9-162b-4ed7-bd01-61486b921844",
+    "slug": "alexander-lichter",
+    "first_name": "Alexander",
+    "last_name": "Lichter",
+    "job_title": "DevRel",
+    "company": "VoidZero",
+    "bio": "Alex is a Developer Relations Engineer at VoidZero, a Nuxt.js Team member, Web Engineering Consultant, and open-source enthusiast. He creates tech-focused video content, speaks at conferences, and leads workshops to empower developers and advance the web ecosystem.",
+    "profile_image_url": "/images/editions/2026/speakers/alexander-lichter-profile.jpg",
+    "header_image_url": "/images/editions/2026/speakers/alexander-lichter-header.webp",
+    "portrait_foreground_url": "/images/editions/2026/speakers/alexander-lichter-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/alexander-lichter-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "Career",
+      "JavaScript",
+      "Panel",
+      "Performance"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/alexanderlichter/",
+      "github_url": "https://github.com/TheAlexLichter",
+      "twitter_handle": "@TheAlexLichter",
+      "bluesky_handle": "@thealexlichter.com",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-05-02T09:29:54.600285+00:00",
+    "sessions": [
+      {
+        "id": "ec437e51-89b6-4935-889b-0fc1b37cfe61",
+        "cfp_submission_id": "e1bf718f-ef08-43fd-88eb-ed978c80c7c1",
+        "slug": "e18e-friends-live-episode",
+        "title": "e18e & friends - Live Episode",
+        "abstract": "The JavaScript ecosystem is massive and so is the work happening behind the scenes to make it faster, leaner, and more modern. In this live panel, library authors, framework maintainers, and tooling creators come together on stage for a thorough conversation about ecosystem performance, in all of its facets and shapes.\n\nEach panelist brings their own active work: From trimming dependency trees in a framework to replacing legacy packages to building the next generation of tooling.\n\nOf course, the audience will have the chance to ask questions and get into the nitty-gritty of how these improvements are made, what the future holds, and how we can all contribute to a faster JavaScript ecosystem.\n\nYou can post your question for the panelists [here](https://e18e-panel.thealexlichter.workers.dev/)",
+        "tags": [
+          "Career",
+          "JavaScript",
+          "Panel",
+          "Performance"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Alexander Lichter",
+            "role": "DevRel @ VoidZero",
+            "imageUrl": "/images/editions/2026/speakers/alexander-lichter-profile.jpg",
+            "slug": "alexander-lichter",
+            "participantRole": "host"
+          },
+          {
+            "name": "Debbie O'Brien",
+            "role": "Developer Educator",
+            "imageUrl": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+            "slug": "debbie-o-brien",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "James Garbutt",
+            "role": "Lead @ e18e",
+            "imageUrl": "/images/editions/2026/speakers/james-garbutt-profile.jpg",
+            "slug": "james-garbutt",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Scott Tolinski",
+            "role": "Co-Host of Syntax.fm @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+            "slug": "scott-tolinski",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Santosh Yadav",
+            "role": "Principal Developer Advocate @ CodeRabbit",
+            "imageUrl": "/images/editions/2026/speakers/santosh-yadav-profile.jpg",
+            "slug": "santosh-yadav",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "13:05:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "f754fbee-1191-4bd1-8572-0fedde1672d6",
+    "slug": "arnau-g-mez-farell",
+    "first_name": "Arnau",
+    "last_name": "Gómez Farell",
+    "job_title": "Senior Full Stack Engineer",
+    "company": "Tiptap",
+    "bio": "AI Engineer at Tiptap (YC S23), with 6 years of experience integrating AI in web and mobile applications.\n\nIn my current role as a Senior Full Stack Engineer, I build the infrastructure that allows AI to work with documents on complex tasks. Our flagship product, the AI Toolkit, allows humans and AI to collaborate in real-time on structured documents. Tiptap software is used by industry leaders like Anthropic, LinkedIn and KPMG, to name a few.\n\nBesides my work at Tiptap, I sometimes contribute to projects like the Vercel AI SDK and ProseMirror, that power the world's top used AI applications.",
+    "profile_image_url": "/images/editions/2026/speakers/arnau-g-mez-farell-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/arnau-g-mez-farell-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/arnau-g-mez-farell-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "AI Engineering",
+      "AI/ML",
+      "JavaScript",
+      "Rich text editors",
+      "Tiptap"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/arnaugomez/",
+      "github_url": "https://github.com/arnaugomez",
+      "twitter_handle": "",
+      "bluesky_handle": "",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": false,
+      "workshops": true
+    },
+    "updated_at": "2026-05-10T14:09:13.886115+00:00",
+    "sessions": [
+      {
+        "id": "fcfeaf6b-e96e-46f4-83ad-1f48c90c0abf",
+        "cfp_submission_id": "eabf84fc-17c2-43fa-bc15-94c368e92c40",
+        "slug": "ai-inside-your-documents-build-a-next-gen-rich-text-editor-with-tiptap",
+        "title": "AI inside your documents: build a next-gen rich text editor with Tiptap",
+        "abstract": "Nowadays, rich text editors have become critical infrastructure for AI applications. To help professionals do their work, AI needs to step beyond the chatbot interface and integrate inside real-world documents. However, AI models lack a system to make edits efficiently, understand custom elements like charts and tables, and keep humans in control. So rich text editor libraries, previously the interface between humans and documents, now become the glue that ties AI, documents and humans together. In this practical workshop, Tiptap’s core maintainer Arnau Gómez will show you how to create applications that combine AI and document editing, leveraging the world’s most popular open source rich text editor library, Tiptap. Attendees will leave with practical AI engineering patterns for integrating AI inside content workflows.",
+        "tags": [
+          "AI Engineering",
+          "AI/ML",
+          "JavaScript",
+          "Rich text editors",
+          "Tiptap"
+        ],
+        "type": "workshop",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Arnau Gómez Farell",
+            "role": "Senior Full Stack Engineer @ Tiptap",
+            "imageUrl": "/images/editions/2026/speakers/arnau-g-mez-farell-profile.jpg",
+            "slug": "arnau-g-mez-farell",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-10",
+          "start_time": "09:00:00",
+          "duration_minutes": 120,
+          "room": "Livingdocs - Lead"
+        }
+      }
+    ]
+  },
+  {
+    "id": "016f92d7-c141-48f1-975c-9059d296016d",
+    "slug": "atila-fassina",
+    "first_name": "Atila",
+    "last_name": "Fassina",
+    "job_title": "Fullstack Engineer",
+    "company": "Databricks",
+    "bio": "Atila is a Fullstack Engineer at Neon / Databricks, team lead at SolidStart,  and core member of SolidJS. ",
+    "profile_image_url": "/images/editions/2026/speakers/atila-fassina-profile.png",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/atila-fassina-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/atila-fassina-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "JavaScript",
+      "Open-Source",
+      "carreer",
+      "framework"
+    ],
+    "socials": {
+      "linkedin_url": "https://linkedin.com/in/atilafassina",
+      "github_url": "https://github.com/atilafassina",
+      "twitter_handle": "@atilafassina",
+      "bluesky_handle": "@atila.io",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-09-09T15:32:55.994339+00:00",
+    "sessions": [
+      {
+        "id": "09ba7036-8812-41d8-be55-4362ffb06def",
+        "cfp_submission_id": "f22fcc76-885a-4753-917f-12b35bac181a",
+        "slug": "re-building-a-framework-lessons-community-and-impostor-syndrome",
+        "title": "(Re)building a Framework: Lessons, Community, and Impostor Syndrome",
+        "abstract": "Rebuilding a popular framework is never just about the code—it is a high-stakes lesson in leadership, resilience, and architectural diplomacy. In this talk, we peel back the curtain on the reality of open-source maintenance, moving beyond the GitHub commits to the human challenges often left unspoken. We will explore how to navigate complex technical rewrites while managing community expectations, and discuss strategies to silence the loud voice of impostor syndrome that often accompanies public visibility. Attendees will leave with actionable insights on fostering healthy communities and maintaining sanity while shipping critical software.",
+        "tags": [
+          "JavaScript",
+          "Open-Source",
+          "carreer",
+          "framework"
+        ],
+        "type": "standard",
+        "level": "beginner",
+        "speakers": [
+          {
+            "name": "Atila Fassina",
+            "role": "Fullstack Engineer @ Databricks",
+            "imageUrl": "/images/editions/2026/speakers/atila-fassina-profile.png",
+            "slug": "atila-fassina",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "12:10:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "905a91e1-2631-4347-af41-4ca809fb431f",
+    "slug": "carmen-huidobro",
+    "first_name": "Carmen",
+    "last_name": "Huidobro",
+    "job_title": "Chief Technology Officer",
+    "company": "Incredible Holding GmbH",
+    "bio": "Carmen Huidobro is a developer advocate and deved enthusiast. She thrives on lifting others up in their tech careers and loves a good CSS challenge. Always excited to talk about teaching tech, especialmente en Español, oder auf Deutsch.",
+    "profile_image_url": "/images/editions/2026/speakers/carmen-huidobro-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/carmen-huidobro-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/carmen-huidobro-background.webp",
+    "is_featured": false,
+    "speaker_role": "mc",
+    "tags": [],
+    "socials": {
+      "linkedin_url": "https://linkedin.com/in/carmen-huidobro",
+      "github_url": "https://github.com/hola-soy-milk",
+      "twitter_handle": "",
+      "bluesky_handle": "@hola-soy-milk.online",
+      "mastodon_handle": "@hola-soy-milk.online/@hola_soy_milk"
+    },
+    "assigned_session_kinds": {
+      "talks": false,
+      "workshops": false
+    },
+    "updated_at": "2026-05-06T17:10:47.352405+00:00",
+    "sessions": []
+  },
+  {
+    "id": "ed99106f-7153-4469-bba3-d29fe02436cd",
+    "slug": "daniel-noel-davies",
+    "first_name": "Daniel",
+    "last_name": "Noel-Davies",
+    "job_title": "Founder",
+    "company": "Pokélink",
+    "bio": "Daniel is a Principal Engineer and the founder of Pokélink - a free, community-driven desktop suite that powers real-time streaming tools and overlays for 30,000+ Pokémon content creators every month. What started as a \"quick weekend project\" has become a 7-year engineering odyssey spanning game memory scanning, TypeScript-to-Lua transpilation, and experiencing Nintendo lawsuits in real time that halted months of work and put a halt on major planned feature sets.\n\nWith a background that spans military service in air-defence & communications, building CLI tooling alongside NVIDIA, and engineering & security work at Bumble, Daniel brings a distinctly mission-critical perspective to web engineering. He specialises in CQRS, Event Sourcing, DDD and inter-process/app/service communication — particularly the kind that happens when JavaScript meets 20-year-old game memory that doesn't know your code exists.\nBased in London, he's equally at home debugging a gRPC pipeline and on a firing range.",
+    "profile_image_url": "/images/editions/2026/speakers/daniel-noel-davies-profile.jpg",
+    "header_image_url": "/images/editions/2026/speakers/daniel-noel-davies-header.webp",
+    "portrait_foreground_url": "/images/editions/2026/speakers/daniel-noel-davies-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/daniel-noel-davies-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "Architecture",
+      "Electron",
+      "Real-time systems",
+      "Reverse Engineering",
+      "Typescript"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/danielnoeldavies/",
+      "github_url": "https://github.com/NoelDavies",
+      "twitter_handle": "",
+      "bluesky_handle": "",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-05-06T17:44:10.184751+00:00",
+    "sessions": [
+      {
+        "id": "2fb32ed4-b089-42e9-a707-05ed7bbeb89e",
+        "cfp_submission_id": "916a9ec8-eda0-44bc-8e58-7255964c3bce",
+        "slug": "hold-my-beer-from-memory-scanning-to-grpc-in-the-pok-mon-world",
+        "title": "\"Hold My Beer\": From Memory Scanning to gRPC in the Pokémon World",
+        "abstract": "What happens when a \"quick weekend project\" to automate a Pokémon stream turns into a 7-year engineering odyssey involving memory injection, TypeScript-to-Lua transpilation, and a front-row seat to a multi-million dollar legal battle?\n\nIn this talk, we’ll go beyond the typical \"Electron + Vue\" stack to explore the real-world chaos of building Pokélink—a desktop suite used by 27,000+ monthly active creators to power real-time overlays. We’ll dive into the technical \"war stories\" of an app where the \"Source of Truth\" is 20-year-old game memory that doesn't know your code exists:\n\nThe Shifting RAM: How we tracked game state across 9 generations, including games that move data between 4 different memory locations depending on the player's state.\n\nThe OS as the Final Boss: Navigating the chaos of Windows OneDrive file-locking, the 260-character path limit, and convincing Antivirus software that your memory-scanning isn't a Trojan.\n\nAsset Management at Scale: Architecting a system to manage 40,000+ sprites using a decorator pattern to handle the combinatorial explosion of Shiny, Gender, and Forme variations.\n\nThe Pivot: Surviving the fallout of the Nintendo/Yuzu lawsuit by migrating from fragile file-watching to a robust architecture powered by gRPC and Named Pipes.\n\nThis is a story about \"Spite-Driven Development,\" scaling a community, and the technical resilience required to ship products in an ever-shifting ecosystem. No AI, just raw bits, inter-process communication, and a lot of Pokémon.",
+        "tags": [
+          "Architecture",
+          "Electron",
+          "Real-time systems",
+          "Reverse Engineering",
+          "Typescript"
+        ],
+        "type": "standard",
+        "level": "advanced",
+        "speakers": [
+          {
+            "name": "Daniel Noel-Davies",
+            "role": "Founder @ Pokélink",
+            "imageUrl": "/images/editions/2026/speakers/daniel-noel-davies-profile.jpg",
+            "slug": "daniel-noel-davies",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "15:45:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "58c7af2e-be50-47f6-a80f-4353fdfed513",
+    "slug": "daniel-afonso",
+    "first_name": "Daniel",
+    "last_name": "Afonso",
+    "job_title": "Senior Developer Advocate",
+    "company": "PagerDuty",
+    "bio": "Daniel Afonso is a Senior Developer Advocate at PagerDuty, SolidJS DX team member, Instructor at Egghead.io, and Author of State Management with React Query. Daniel has a full-stack background, having worked with different languages and frameworks on various projects from IoT to Fraud Detection. He is passionate about learning and teaching and has spoken at multiple conferences around the world about topics he loves. In his free time, when he's not learning new technologies or writing about them, he's probably reading comics or watching superhero movies and shows.",
+    "profile_image_url": "/images/editions/2026/speakers/daniel-afonso-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/daniel-afonso-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/daniel-afonso-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "Best Practices",
+      "Debugging",
+      "DevOps",
+      "Security",
+      "Testing"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/danieljcafonso/",
+      "github_url": "https://github.com/danieljcafonso",
+      "twitter_handle": "@danieljcafonso",
+      "bluesky_handle": "@danieljcafonso.bsky.social",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": false,
+      "workshops": true
+    },
+    "updated_at": "2026-06-06T10:31:56.608434+00:00",
+    "sessions": [
+      {
+        "id": "2e528c18-4778-4a3f-af18-e53791baf9cf",
+        "cfp_submission_id": null,
+        "slug": "chaos-to-calm-an-advanced-full-stack-guide-to-reliability",
+        "title": "Chaos to Calm: An Advanced Full-Stack Guide to Reliability",
+        "abstract": "Every app is reliable… until it isn’t! If there is one truth about software development, it is that eventually, something will go wrong. When a critical security exploit or performance degradation hits production, do you know how to spot it? More importantly, what do you do next? Are you equipped to triage, coordinate, and resolve a high-stress incident before it breaches customer trust?\n\nThis interactive workshop bridges the gap between full-stack engineering and DevOps resilience. After exploring reliability fundamentals and analyzing real-world system failures, you will start by establishing individual application observability baselines. Then, when somethings threatens the system, you will learn how to transition seamlessly from a solo responder to a structured, coordinated incident response team.\n\nWorking alongside an AI agent, you will move through the full incident lifecycle and close the continuous learning loop by automating your post-incident reviews.\n\nBy the end of this workshop, you will be able to:\n•⁠  ⁠Understand the core pillars of reliability.\n•⁠  ⁠⁠Differentiate between a noisy alert and a genuine, high-priority SLO breach.\n•⁠  ⁠⁠Standardize incident communication (ICS) to enable effective, calm collaboration across teams.\n•⁠  ⁠⁠Leverage AI agents within your existing tools to triage, diagnose, and remediate incidents without context-switching.",
+        "tags": [
+          "Best Practices",
+          "Debugging",
+          "DevOps",
+          "Security",
+          "Testing"
+        ],
+        "type": "workshop",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Daniel Afonso",
+            "role": "Senior Developer Advocate @ PagerDuty",
+            "imageUrl": "/images/editions/2026/speakers/daniel-afonso-profile.jpg",
+            "slug": "daniel-afonso",
+            "participantRole": "instructor"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-10",
+          "start_time": "14:00:00",
+          "duration_minutes": 240,
+          "room": "Livingdocs - Headline"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cfab5267-be85-4249-8fd7-3b8cb66908b8",
+    "slug": "debbie-o-brien",
+    "first_name": "Debbie",
+    "last_name": "O'Brien",
+    "job_title": "Developer Educator",
+    "company": null,
+    "bio": "Debbie O'Brien is a Platform Engineer in Applied AI with over 15 years of experience in frontend development. She focuses on AI-driven developer tools, testing with Playwright, and improving developer workflows. She is an international speaker who loves sharing practical knowledge to help developers build and ship better software.",
+    "profile_image_url": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/debbie-o-brien-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/debbie-o-brien-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "AI-Agents",
+      "Career",
+      "JavaScript",
+      "Panel",
+      "Performance",
+      "Playwright",
+      "Testing"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/debbie-o-brien-1a199975/",
+      "github_url": "https://github.com/debs-obrien",
+      "twitter_handle": "debs_obrien",
+      "bluesky_handle": "debbie.codes",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-09-02T07:03:14.124845+00:00",
+    "sessions": [
+      {
+        "id": "ec437e51-89b6-4935-889b-0fc1b37cfe61",
+        "cfp_submission_id": "e1bf718f-ef08-43fd-88eb-ed978c80c7c1",
+        "slug": "e18e-friends-live-episode",
+        "title": "e18e & friends - Live Episode",
+        "abstract": "The JavaScript ecosystem is massive and so is the work happening behind the scenes to make it faster, leaner, and more modern. In this live panel, library authors, framework maintainers, and tooling creators come together on stage for a thorough conversation about ecosystem performance, in all of its facets and shapes.\n\nEach panelist brings their own active work: From trimming dependency trees in a framework to replacing legacy packages to building the next generation of tooling.\n\nOf course, the audience will have the chance to ask questions and get into the nitty-gritty of how these improvements are made, what the future holds, and how we can all contribute to a faster JavaScript ecosystem.\n\nYou can post your question for the panelists [here](https://e18e-panel.thealexlichter.workers.dev/)",
+        "tags": [
+          "Career",
+          "JavaScript",
+          "Panel",
+          "Performance"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Alexander Lichter",
+            "role": "DevRel @ VoidZero",
+            "imageUrl": "/images/editions/2026/speakers/alexander-lichter-profile.jpg",
+            "slug": "alexander-lichter",
+            "participantRole": "host"
+          },
+          {
+            "name": "Debbie O'Brien",
+            "role": "Developer Educator",
+            "imageUrl": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+            "slug": "debbie-o-brien",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "James Garbutt",
+            "role": "Lead @ e18e",
+            "imageUrl": "/images/editions/2026/speakers/james-garbutt-profile.jpg",
+            "slug": "james-garbutt",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Scott Tolinski",
+            "role": "Co-Host of Syntax.fm @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+            "slug": "scott-tolinski",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Santosh Yadav",
+            "role": "Principal Developer Advocate @ CodeRabbit",
+            "imageUrl": "/images/editions/2026/speakers/santosh-yadav-profile.jpg",
+            "slug": "santosh-yadav",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "13:05:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      },
+      {
+        "id": "7b4b6ed7-d3e5-46f2-b841-b11d7f7c9dc1",
+        "cfp_submission_id": null,
+        "slug": "bug-report-in-pull-request-out-agentic-ci-with-playwright",
+        "title": "Bug Report In, Pull Request Out: Agentic CI with Playwright",
+        "abstract": "See how AI agent skills powered by Playwright can discover bugs, file issues, reproduce failures, implement fixes, and open pull requests complete with evidence and verification.\n\nWith Playwright acting as the eyes and validation layer, agents can move beyond generating code to delivering working solutions.",
+        "tags": [
+          "AI-Agents",
+          "Playwright",
+          "Testing"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Debbie O'Brien",
+            "role": "Developer Educator",
+            "imageUrl": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+            "slug": "debbie-o-brien",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "15:10:00",
+          "duration_minutes": 15,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "426d4ee4-513c-4536-afb5-1459d38099ad",
+    "slug": "james-garbutt",
+    "first_name": "James",
+    "last_name": "Garbutt",
+    "job_title": "Lead",
+    "company": "e18e",
+    "bio": "James Garbutt is a software engineer and open-source leader focused on making the JavaScript ecosystem faster, smaller, and more sustainable. Known online as @43081j, he leads the e18e performance community and maintains widely used projects including Chai, VueUse, unjs, Chokidar, Clack, parse5, and tinylibs. He also contributes regularly to Storybook, Lit, and Preact.\n\nWith experience as an engineering lead and principal engineer, James is passionate about mentoring developers, advancing web standards, and building efficient, platform-agnostic tools. Outside of software, he is an enthusiastic solo traveller who writes about open source, JavaScript performance, and his journeys around the world.",
+    "profile_image_url": "/images/editions/2026/speakers/james-garbutt-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/james-garbutt-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/james-garbutt-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "Career",
+      "JavaScript",
+      "Panel",
+      "Performance"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/43081j/",
+      "github_url": "https://github.com/43081j",
+      "twitter_handle": "https://x.com/43081j",
+      "bluesky_handle": "https://bsky.app/profile/43081j.com",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-08-23T13:29:08.091799+00:00",
+    "sessions": [
+      {
+        "id": "ec437e51-89b6-4935-889b-0fc1b37cfe61",
+        "cfp_submission_id": "e1bf718f-ef08-43fd-88eb-ed978c80c7c1",
+        "slug": "e18e-friends-live-episode",
+        "title": "e18e & friends - Live Episode",
+        "abstract": "The JavaScript ecosystem is massive and so is the work happening behind the scenes to make it faster, leaner, and more modern. In this live panel, library authors, framework maintainers, and tooling creators come together on stage for a thorough conversation about ecosystem performance, in all of its facets and shapes.\n\nEach panelist brings their own active work: From trimming dependency trees in a framework to replacing legacy packages to building the next generation of tooling.\n\nOf course, the audience will have the chance to ask questions and get into the nitty-gritty of how these improvements are made, what the future holds, and how we can all contribute to a faster JavaScript ecosystem.\n\nYou can post your question for the panelists [here](https://e18e-panel.thealexlichter.workers.dev/)",
+        "tags": [
+          "Career",
+          "JavaScript",
+          "Panel",
+          "Performance"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Alexander Lichter",
+            "role": "DevRel @ VoidZero",
+            "imageUrl": "/images/editions/2026/speakers/alexander-lichter-profile.jpg",
+            "slug": "alexander-lichter",
+            "participantRole": "host"
+          },
+          {
+            "name": "Debbie O'Brien",
+            "role": "Developer Educator",
+            "imageUrl": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+            "slug": "debbie-o-brien",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "James Garbutt",
+            "role": "Lead @ e18e",
+            "imageUrl": "/images/editions/2026/speakers/james-garbutt-profile.jpg",
+            "slug": "james-garbutt",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Scott Tolinski",
+            "role": "Co-Host of Syntax.fm @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+            "slug": "scott-tolinski",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Santosh Yadav",
+            "role": "Principal Developer Advocate @ CodeRabbit",
+            "imageUrl": "/images/editions/2026/speakers/santosh-yadav-profile.jpg",
+            "slug": "santosh-yadav",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "13:05:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "086807f5-f607-4dbe-91ba-efa3fd253ac7",
+    "slug": "kevin-powell",
+    "first_name": "Kevin",
+    "last_name": "Powell",
+    "job_title": "Educator",
+    "company": "Embrace the Cascade",
+    "bio": "I'm a self-described CSS evangelist whose primary goal is to help people fall in love with CSS and, failing that, at least be a little less frustrated by it. I'm most well known for my YouTube channel, where I have over 1,000 videos dedicated to CSS, and over 1 million subscribers.\n\nI taught in the classroom for over five years, and have now been teaching online, primarily through YouTube, but also my courses, talks, and more for the past nine years.",
+    "profile_image_url": "/images/editions/2026/speakers/kevin-powell-profile.jpg",
+    "header_image_url": "/images/editions/2026/speakers/kevin-powell-header.webp",
+    "portrait_foreground_url": "/images/editions/2026/speakers/kevin-powell-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/kevin-powell-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "CSS",
+      "JavaScript"
+    ],
+    "socials": {
+      "linkedin_url": null,
+      "github_url": "https://github.com/kevin-powell",
+      "twitter_handle": "",
+      "bluesky_handle": "@kevinpowell.co",
+      "mastodon_handle": "@kevinpowell@front-end.social"
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-05-08T12:33:11.001273+00:00",
+    "sessions": [
+      {
+        "id": "dec7b605-3d79-4334-a1d2-e21346be45c5",
+        "cfp_submission_id": "0aed1852-a873-406d-a39b-e65aaeec3d77",
+        "slug": "css-is-eating-javascript",
+        "title": "CSS is eating JavaScript",
+        "abstract": "Modern CSS is quietly absorbing responsibilities that once belonged exclusively to JavaScript. Scroll-driven animations were an early signal, but new features like advanced attr(), style queries, and if() are going to completely reshape how we write CSS, and the role of JavaScript in front-end development.\n\nTraditionally, JavaScript has owned the full pipeline: fetching data, parsing it, and applying logic to the DOM. As CSS gains the ability to read and interpret values directly, we're moving toward a cleaner separation where JavaScript simply fetches the data and passes the relevant parts to CSS, which is increasingly capable of handling the rest.\n\nThis talk explores what that handoff looks like in practice, which patterns it unlocks, and what it means for how we think about the boundary between styling and scripting. The goal isn't to crown a winner, it's to understand a shift that's already underway.",
+        "tags": [
+          "CSS",
+          "JavaScript"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Kevin Powell",
+            "role": "Educator @ Embrace the Cascade",
+            "imageUrl": "/images/editions/2026/speakers/kevin-powell-profile.jpg",
+            "slug": "kevin-powell",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "09:00:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "e66e8adb-0101-4d2f-85aa-5a55ee124117",
+    "slug": "mark-erikson",
+    "first_name": "Mark",
+    "last_name": "Erikson",
+    "job_title": "Senior Engineer",
+    "company": "Replay.io",
+    "bio": "Mark Erikson is a Senior Engineer at Replay, and lives in southwest Ohio, USA.  Mark is a Redux maintainer, creator of Redux Toolkit, and general keeper of the Redux docs.  He tweets on BlueSky at @acemarke.dev, and blogs at https://blog.isquaredsoftware.com. He spends much of his time answering questions about React and Redux anywhere there's a comment box on the internet, and usually hangs out in the Reactiflux chat channels.",
+    "profile_image_url": "/images/editions/2026/speakers/mark-erikson-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/mark-erikson-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/mark-erikson-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "JavaScript",
+      "Optimization",
+      "Performance"
+    ],
+    "socials": {
+      "linkedin_url": null,
+      "github_url": "https://github.com/markerikson",
+      "twitter_handle": "@acemarke",
+      "bluesky_handle": "@acemarke.dev",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-05-02T09:29:48.588596+00:00",
+    "sessions": [
+      {
+        "id": "ad8db861-e98e-4553-b907-ca9f1759377f",
+        "cfp_submission_id": "abff999a-d323-4ccd-9069-639cefb724d2",
+        "slug": "how-i-made-immer-twice-as-fast-performance-optimization-in-practice",
+        "title": "How I Made Immer Twice as Fast: Performance Optimization in Practice",
+        "abstract": "We all want software to run fast, and \"performance\" can include everything from network times to keyboard latency. But what about when you really do need Blazing Fast (TM) CPU speed from your code?  How do you know what sections of your code are slow, _why_ it's slow, and how to make it faster?\n\nLike writing code and debugging, performance optimization is a skill set that anyone can (and should!) learn. We'll look at key concepts and approaches for profiling and optimizing CPU-level code performance, using real-world examples based on my experience optimizing the widely-used Immer JS library.  \n\nYou'll learn how to set up reliable benchmarks, capture profiles and interpret flame charts, identify hotspots in your code, and apply optimizations ranging from simple wins like local caching to larger architectural changes.  These techniques can help any developer's code run faster! ",
+        "tags": [
+          "JavaScript",
+          "Optimization",
+          "Performance"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Mark Erikson",
+            "role": "Senior Engineer @ Replay.io",
+            "imageUrl": "/images/editions/2026/speakers/mark-erikson-profile.jpg",
+            "slug": "mark-erikson",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "10:10:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "aabfdedc-d6d5-4f34-a941-4a911c6da12a",
+    "slug": "matheus-albuquerque",
+    "first_name": "Matheus",
+    "last_name": "Albuquerque",
+    "job_title": "Staff Software Engineer",
+    "company": "Medallia",
+    "bio": "Matheus is a Staff Front-End Engineer at Medallia, building their surveys platform and helping them shape the customer experience market with React. He is also a Google Developer Expert in Web Performance.\n\nHis areas of interest include React and its ecosystem, JS and compile-to-JS languages, DX, and perceived performance optimization. In addition to public speaking on these topics, he volunteers at TechLabs, where he teaches front-end development.",
+    "profile_image_url": "/images/editions/2026/speakers/matheus-albuquerque-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/matheus-albuquerque-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/matheus-albuquerque-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "metrics",
+      "performance"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/ythecombinator",
+      "github_url": "https://github.com/ythecombinator",
+      "twitter_handle": "@ythecombinator",
+      "bluesky_handle": "",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": false,
+      "workshops": true
+    },
+    "updated_at": "2026-04-23T19:53:05.458404+00:00",
+    "sessions": [
+      {
+        "id": "0990fb28-3dfb-412e-82a4-3ea031a147ad",
+        "cfp_submission_id": "0baa5886-6dc3-4c70-8238-4889277d996b",
+        "slug": "react-internals-and-advanced-performance-patterns",
+        "title": "React: Internals and Advanced Performance Patterns",
+        "abstract": "Keeping user interfaces smooth becomes increasingly challenging as applications grow, especially in varying network conditions.\n\nThis hands-on session explores real-world case studies to tackle these challenges and offers practical techniques to enhance perceived performance across different environments.\n\nWe’ll dive into React Fiber and reconciliation, explaining key CS concepts such as coroutines and effect handlers. Next, we’ll explore concurrent rendering and scheduling. Finally, we’ll cover performance-related browser APIs, measuring responsiveness, and debugging bottlenecks.",
+        "tags": [
+          "metrics",
+          "performance"
+        ],
+        "type": "workshop",
+        "level": "advanced",
+        "speakers": [
+          {
+            "name": "Matheus Albuquerque",
+            "role": "Staff Software Engineer @ Medallia",
+            "imageUrl": "/images/editions/2026/speakers/matheus-albuquerque-profile.jpg",
+            "slug": "matheus-albuquerque",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-10",
+          "start_time": "14:00:00",
+          "duration_minutes": 240,
+          "room": "Livingdocs - Lead"
+        }
+      }
+    ]
+  },
+  {
+    "id": "a4f3cb65-a679-4672-8e9f-fb1b893492d3",
+    "slug": "philippe-serhal",
+    "first_name": "Philippe",
+    "last_name": "Serhal",
+    "job_title": "Staff Software Engineer",
+    "company": "Netlify",
+    "bio": "Staff Software Engineer @ Netlify, working on the build system and support for all the frameworks. Compulsively zooms out to the forest, sometimes misses the trees. Past lives in e-commerce web dev and computational biology research.",
+    "profile_image_url": "/images/editions/2026/speakers/philippe-serhal-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/philippe-serhal-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/philippe-serhal-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "Astro",
+      "Next.js",
+      "Nuxt",
+      "Remix",
+      "Svelte"
+    ],
+    "socials": {
+      "linkedin_url": "https://linkedin.com/in/philippe-serhal",
+      "github_url": "https://github.com/serhalp",
+      "twitter_handle": "",
+      "bluesky_handle": "@philippeserhal.com",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-04-27T14:19:24.139132+00:00",
+    "sessions": [
+      {
+        "id": "ac1a8268-987b-4698-86f8-83c4ab7c35d5",
+        "cfp_submission_id": "e83b9275-034c-4a56-ba5c-9321e29dc1d3",
+        "slug": "how-to-make-full-stack-frameworks-work-on-a-platform-like-netlify",
+        "title": "How to make full-stack frameworks work on a platform like Netlify",
+        "abstract": "A lot goes on behind the scenes to make full-stack frontend frameworks like Next.js, Astro, Nuxt, Remix, SvelteKit, and Angular all work seamlessly on a deployment platform, to the full extent of their capabilities, in local dev and in production builds, through an endless stream of releases. Providers like Netlify, Vercel, and Cloudflare have dedicated teams of engineers working full time to make this happen. What exactly are they doing? I’m on the frameworks team at Netlify. Let’s dig in.",
+        "tags": [
+          "Astro",
+          "Next.js",
+          "Nuxt",
+          "Remix",
+          "Svelte"
+        ],
+        "type": "standard",
+        "level": "advanced",
+        "speakers": [
+          {
+            "name": "Philippe Serhal",
+            "role": "Staff Software Engineer @ Netlify",
+            "imageUrl": "/images/editions/2026/speakers/philippe-serhal-profile.jpg",
+            "slug": "philippe-serhal",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "11:35:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fc0fbd7b-a654-46a5-91b2-380eb94797bf",
+    "slug": "salih-g-ler",
+    "first_name": "Salih",
+    "last_name": "Güler",
+    "job_title": "Senior Developer Advocate",
+    "company": "AWS",
+    "bio": "Salih is a Senior Developer Advocate at AWS with a strong focus on frontend and mobile app development, developer experience, and serverless architecture. With a background in building scalable mobile and web interfaces, he brings hands-on expertise to developer communities around the world. He’s passionate about creating intuitive developer tools and open source projects, often blending frontend craft with cloud infrastructure. Outside of work, Salih is a dedicated runner, comic book enthusiast, and a dad who balances code, curiosity, and creativity—always exploring new skills, from making music to architecture.",
+    "profile_image_url": "/images/editions/2026/speakers/salih-g-ler-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/salih-g-ler-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/salih-g-ler-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "AI/ML",
+      "Best Practices"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/salihgueler/",
+      "github_url": "https://github.com/salihgueler",
+      "twitter_handle": "@salihgueler",
+      "bluesky_handle": "@salih.dev",
+      "mastodon_handle": ""
+    },
+    "assigned_session_kinds": {
+      "talks": false,
+      "workshops": true
+    },
+    "updated_at": "2026-08-14T08:18:53.643484+00:00",
+    "sessions": [
+      {
+        "id": "fd018ffe-6e07-4fab-93e8-05fcdbff3101",
+        "cfp_submission_id": "7db8a196-ba9f-457a-a1b1-8878f72e06c2",
+        "slug": "building-and-deploying-a-multi-agent-ai-d-d-with-typescript",
+        "title": "Building and Deploying a Multi-Agent AI D&D with TypeScript",
+        "abstract": "Ever wondered what happens when you give multiple AI agents different roles and let them collaborate? In this session, we’ll build a multi-agent system that creates and runs a Dungeons & Dragons campaign.\n\nWe’ll create an AI “Dungeon Master’s Guild” using the Swarm pattern: a Dungeon Master storyteller, World Builder for locations and NPCs, Combat Director for tactical encounters, and Quest Weaver for story arcs.\n\nWe’ll explore how MCP servers act as magical tools – dice rollers, monster manuals, and spell compendiums that agents discover dynamically. You’ll see live character creation with audience input, real-time world building with shared context, AI agents conversing via autonomous handoffs, and a complete D&D session where the audience becomes the adventuring party.\n\nLearn multi-agent architecture, TypeScript patterns using tools, MCP integration, and best practices for orchestrating multiple AI models.\n\nNo D&D experience required – just bring your curiosity for AI and love of TypeScript!",
+        "tags": [
+          "AI/ML",
+          "Best Practices"
+        ],
+        "type": "workshop",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Salih Güler",
+            "role": "Senior Developer Advocate @ AWS",
+            "imageUrl": "/images/editions/2026/speakers/salih-g-ler-profile.jpg",
+            "slug": "salih-g-ler",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-10",
+          "start_time": "14:00:00",
+          "duration_minutes": 240,
+          "room": "Technopark"
+        }
+      }
+    ]
+  },
+  {
+    "id": "43515538-d922-40c9-b188-47eafdbfaef4",
+    "slug": "santosh-yadav",
+    "first_name": "Santosh",
+    "last_name": "Yadav",
+    "job_title": "Principal Developer Advocate",
+    "company": "CodeRabbit",
+    "bio": "I am Santosh Yadav, Principal Developer Advocate at CodeRabbit, where I work on unlocking developer productivity through AI-powered code reviews and scalable monorepo strategies. With over 16 years in software engineering, including experience as a Staff Engineer building enterprise-scale frontend platforms, I now focus on helping developers and open-source maintainers succeed. I am a Google Developer Expert for Angular, GitHub Star, Nx Champion, and Microsoft MVP. I co-founded This is Learning, an open-source education community, and actively contribute to Angular and its ecosystem. I am passionate about open source and believe in giving back to the community that shaped my career.",
+    "profile_image_url": "/images/editions/2026/speakers/santosh-yadav-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/santosh-yadav-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/santosh-yadav-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "Career",
+      "JavaScript",
+      "Panel",
+      "Performance"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/santoshyadavdev/",
+      "github_url": "https://github.com/santoshyadavdev",
+      "twitter_handle": "https://x.com/SantoshYadavDev",
+      "bluesky_handle": "https://bsky.app/profile/santoshyadav.dev",
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-08-21T10:19:57.127957+00:00",
+    "sessions": [
+      {
+        "id": "ec437e51-89b6-4935-889b-0fc1b37cfe61",
+        "cfp_submission_id": "e1bf718f-ef08-43fd-88eb-ed978c80c7c1",
+        "slug": "e18e-friends-live-episode",
+        "title": "e18e & friends - Live Episode",
+        "abstract": "The JavaScript ecosystem is massive and so is the work happening behind the scenes to make it faster, leaner, and more modern. In this live panel, library authors, framework maintainers, and tooling creators come together on stage for a thorough conversation about ecosystem performance, in all of its facets and shapes.\n\nEach panelist brings their own active work: From trimming dependency trees in a framework to replacing legacy packages to building the next generation of tooling.\n\nOf course, the audience will have the chance to ask questions and get into the nitty-gritty of how these improvements are made, what the future holds, and how we can all contribute to a faster JavaScript ecosystem.\n\nYou can post your question for the panelists [here](https://e18e-panel.thealexlichter.workers.dev/)",
+        "tags": [
+          "Career",
+          "JavaScript",
+          "Panel",
+          "Performance"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Alexander Lichter",
+            "role": "DevRel @ VoidZero",
+            "imageUrl": "/images/editions/2026/speakers/alexander-lichter-profile.jpg",
+            "slug": "alexander-lichter",
+            "participantRole": "host"
+          },
+          {
+            "name": "Debbie O'Brien",
+            "role": "Developer Educator",
+            "imageUrl": "/images/editions/2026/speakers/debbie-o-brien-profile.jpg",
+            "slug": "debbie-o-brien",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "James Garbutt",
+            "role": "Lead @ e18e",
+            "imageUrl": "/images/editions/2026/speakers/james-garbutt-profile.jpg",
+            "slug": "james-garbutt",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Scott Tolinski",
+            "role": "Co-Host of Syntax.fm @ Sentry",
+            "imageUrl": "/images/editions/2026/speakers/scott-tolinski-profile.jpg",
+            "slug": "scott-tolinski",
+            "participantRole": "panelist"
+          },
+          {
+            "name": "Santosh Yadav",
+            "role": "Principal Developer Advocate @ CodeRabbit",
+            "imageUrl": "/images/editions/2026/speakers/santosh-yadav-profile.jpg",
+            "slug": "santosh-yadav",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "13:05:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  },
+  {
+    "id": "e46cbb05-6878-418a-acd1-bee418801835",
+    "slug": "tony-edwards",
+    "first_name": "Tony",
+    "last_name": "Edwards",
+    "job_title": "Lead Mobile Developer",
+    "company": "Sapphire Holidays",
+    "bio": "Tony is a lead mobile engineer in the holiday accommodation sector, with 25+ years of development experience with web technologies. Working with a blend of JavaScript, .NET, and Python on a daily basis, Tony creates engaging software that put smiles on peoples faces.\n\nOver the years, Tony has applied his skillset to help upskill others. He's taught comp-sci at Plymouth University in the highest student rated module in the University, managed a multi award winning education program to encourage under-represented teens into software development, and supported the development of accredited computing offerings at multiple institutions.\n\nWhen he's not tinkering with code, you'll usually find him perfecting his latest rap, immersed in the beautiful coast and countryside of Cornwall, being kidnapped by a troupe of Morris Dancers, or endlessly ticking items off the ever growing DIY list.  Somehow, he also manages to co-organise four conferences a year.",
+    "profile_image_url": "/images/editions/2026/speakers/tony-edwards-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/tony-edwards-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/tony-edwards-background.webp",
+    "is_featured": false,
+    "speaker_role": "mc",
+    "tags": [],
+    "socials": {
+      "linkedin_url": "https://linkedin.com/in/tonyedwardspz",
+      "github_url": "https://github.com/tonyedwardspz",
+      "twitter_handle": "@tonyedwardspz",
+      "bluesky_handle": "@tonyedwardspz",
+      "mastodon_handle": "@tonyedwardspz"
+    },
+    "assigned_session_kinds": {
+      "talks": false,
+      "workshops": false
+    },
+    "updated_at": "2026-05-06T17:10:45.999672+00:00",
+    "sessions": []
+  },
+  {
+    "id": "5345769d-68d0-4d4e-a13e-db1198aea57e",
+    "slug": "tracy-lee",
+    "first_name": "Tracy",
+    "last_name": "Lee",
+    "job_title": "CEO",
+    "company": "This Dot Labs",
+    "bio": "I am Tracy Lee - Tech Investor, Technologist & Speaker. My talent for sales, growth hacking, and entrepreneurship is informed by a passion for community building and technology.  A technologist who regularly keynotes on international stages, I help companies and technologies reach their target users, and help users best understand the products and services available to them.",
+    "profile_image_url": "/images/editions/2026/speakers/tracy-lee-profile.jpg",
+    "header_image_url": null,
+    "portrait_foreground_url": "/images/editions/2026/speakers/tracy-lee-portrait.webp",
+    "portrait_background_url": "/images/editions/2026/speakers/tracy-lee-background.webp",
+    "is_featured": false,
+    "speaker_role": "speaker",
+    "tags": [
+      "AI",
+      "Angular",
+      "Best Practices",
+      "Tooling"
+    ],
+    "socials": {
+      "linkedin_url": "https://www.linkedin.com/in/tracyslee",
+      "github_url": "https://github.com/ladyleet",
+      "twitter_handle": "ladyleet",
+      "bluesky_handle": null,
+      "mastodon_handle": null
+    },
+    "assigned_session_kinds": {
+      "talks": true,
+      "workshops": false
+    },
+    "updated_at": "2026-09-04T16:39:59.282156+00:00",
+    "sessions": [
+      {
+        "id": "e463e7ce-dbad-44b0-bcb2-004515a6466a",
+        "cfp_submission_id": null,
+        "slug": "angular-in-the-era-of-autonomous-engineering",
+        "title": "Angular in the Era of Autonomous Engineering",
+        "abstract": "Most conversations about AI and software engineering focus on code generation. But senior engineers know the harder problem is not writing more code, it is coordinating more change safely.\n\nAs agentic workflows become part of the engineering process, teams will need frameworks and architectures that are predictable, explicit, and easy for both humans and AI systems to reason about. This is where Angular has a real advantage, and we'll cover its new AI features!\n\nIn this talk, we’ll explore why Angular’s structured, convention-driven architecture makes it uniquely positioned for the era of autonomous engineering. We’ll look at how Angular can help teams scale AI-assisted development, support coding agents, reduce ambiguity, and build systems that remain understandable as engineering throughput increases.\n\n\nWe’ll cover deterministic vs. non-deterministic systems, workflow orchestration, supervision loops, AI-driven SDLCs, and the Angular patterns that can help teams build at scale without losing control.",
+        "tags": [
+          "AI",
+          "Angular",
+          "Best Practices",
+          "Tooling"
+        ],
+        "type": "standard",
+        "level": "intermediate",
+        "speakers": [
+          {
+            "name": "Tracy Lee",
+            "role": "CEO @ This Dot Labs",
+            "imageUrl": "/images/editions/2026/speakers/tracy-lee-profile.jpg",
+            "slug": "tracy-lee",
+            "participantRole": "speaker"
+          }
+        ],
+        "schedule": {
+          "date": "2026-09-11",
+          "start_time": "11:00:00",
+          "duration_minutes": 30,
+          "room": "Auditorium"
+        }
+      }
+    ]
+  }
+]

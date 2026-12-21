@@ -1,5 +1,8 @@
 import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from "next";
+import { resolveDeployment } from "./src/config/deployment";
+
+const deployment = resolveDeployment(process.env);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -81,7 +84,7 @@ const nextConfig: NextConfig = {
   },
 
   // Configure image optimization for Supabase storage
-  // Optimized to reduce Vercel Image Optimization usage
+  // Optimized to reduce image transformation usage
   images: {
     // Only allow Supabase storage images (removed unused Unsplash)
     dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
@@ -123,6 +126,11 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+    // Read through src/config/deployment.ts, never directly.
+    NEXT_PUBLIC_DEPLOY_ENV: deployment.env ?? '',
+    NEXT_PUBLIC_DEPLOY_URL: deployment.url ?? '',
+    NEXT_PUBLIC_DEPLOY_GIT_BRANCH: deployment.gitBranch ?? '',
+    NEXT_PUBLIC_DEPLOY_GIT_SHA: deployment.gitCommitSha ?? '',
   },
 
   // The door station uses the CAMERA and nothing else. The microphone is
@@ -132,6 +140,10 @@ const nextConfig: NextConfig = {
   // itself is covered too.
   async headers() {
     return [
+      // Previews must never compete with the real site in search results.
+      ...(deployment.env === 'preview'
+        ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }]
+        : []),
       {
         source: '/checkin/:path*',
         headers: [

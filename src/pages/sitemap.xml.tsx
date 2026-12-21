@@ -6,7 +6,8 @@
 import { GetServerSideProps } from 'next';
 import { getAllPageSlugs } from '@/data/info-pages';
 import { getAllPosts } from '@/lib/blog';
-import { getVisibleSpeakersWithSessions } from '@/lib/cfp/speakers';
+import { edition } from '@/config/edition';
+import { getPublishedSpeakers } from '@/lib/edition/published';
 
 interface SitemapUrl {
   loc: string;
@@ -26,8 +27,16 @@ const escapeXml = (str: string): string =>
 const generateSitemap = async (baseUrl: string): Promise<string> => {
   const infoSlugs = getAllPageSlugs();
   const blogPosts = getAllPosts();
-  const speakers = await getVisibleSpeakersWithSessions().catch(() => []);
-  const currentDate = new Date().toISOString().split('T')[0];
+  const { speakers } = await getPublishedSpeakers().catch(() => ({ speakers: [] }));
+  // Sessions shared by several speakers appear once.
+  const sessionPaths = new Set(
+    speakers.flatMap((speaker) =>
+      speaker.sessions
+        .filter((session) => session.type !== 'panel')
+        .map((session) => `${session.type === 'workshop' ? 'workshops' : 'talks'}/${session.slug}`)
+    )
+  );
+  const currentDate = edition.hasEnded ? edition.archivedOn : new Date().toISOString().split('T')[0];
 
   // Define all pages with their SEO properties
   const pages: SitemapUrl[] = [
@@ -103,6 +112,13 @@ const generateSitemap = async (baseUrl: string): Promise<string> => {
       loc: `${baseUrl}/speakers/${speaker.slug}`,
       lastmod: speaker.updated_at?.slice(0, 10) ?? currentDate,
       changefreq: 'weekly' as const,
+      priority: '0.7',
+    })),
+    // Program
+    ...['schedule', 'talks', 'workshops', ...sessionPaths].map((path) => ({
+      loc: `${baseUrl}/${path}`,
+      lastmod: currentDate,
+      changefreq: 'monthly' as const,
       priority: '0.7',
     })),
   ];
