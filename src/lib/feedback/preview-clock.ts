@@ -10,6 +10,7 @@
  */
 
 import { z } from 'zod';
+import { getDeployment } from '@/config/deployment';
 
 export const PREVIEW_CLOCK_PARAM = 'at';
 
@@ -28,10 +29,9 @@ const previewInstantSchema = z
     return year >= 2020 && year <= 2100;
   });
 
-/** True on local dev and Vercel preview deployments, false on production. */
+/** True on local dev and preview deployments, false on production. */
 export function isClockPreviewAllowed(): boolean {
-  const vercelEnv = process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV;
-  return vercelEnv !== 'production';
+  return getDeployment().env !== 'production';
 }
 
 /** Parse a user-supplied instant, or null when it isn't one. */

@@ -18,10 +18,10 @@ describe('badge base URL', () => {
     }))).toBe('https://127.0.0.1:4010');
   });
 
-  it('uses the canonical public URL instead of the Vercel preview host', () => {
+  it('uses the canonical public URL instead of the preview host', () => {
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://conf.zurichjs.com');
-    vi.stubEnv('VERCEL_ENV', 'preview');
-    vi.stubEnv('VERCEL_URL', 'zurichjs-conf-preview.vercel.app');
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_ENV', 'preview');
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_URL', 'https://zurichjs-conf-preview.vercel.app');
 
     expect(getBadgeBaseUrl(request({
       host: 'zurichjs-conf-preview.vercel.app',

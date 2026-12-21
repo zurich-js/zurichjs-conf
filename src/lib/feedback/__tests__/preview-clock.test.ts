@@ -22,19 +22,15 @@ describe('parsePreviewInstant', () => {
 
 describe('isClockPreviewAllowed / resolvePreviewInstant', () => {
   it('is allowed locally and on preview deployments', () => {
-    vi.stubEnv('VERCEL_ENV', '');
-    vi.stubEnv('NEXT_PUBLIC_VERCEL_ENV', '');
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_ENV', '');
     expect(isClockPreviewAllowed()).toBe(true);
-    vi.stubEnv('VERCEL_ENV', 'preview');
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_ENV', 'preview');
     expect(resolvePreviewInstant('2026-09-11T07:30:00Z')).not.toBeNull();
   });
 
-  it('is ignored on production, whichever spelling of the env var is present', () => {
-    vi.stubEnv('VERCEL_ENV', 'production');
+  it('is ignored on production', () => {
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_ENV', 'production');
     expect(isClockPreviewAllowed()).toBe(false);
     expect(resolvePreviewInstant('2026-09-11T07:30:00Z')).toBeNull();
-    vi.stubEnv('VERCEL_ENV', '');
-    vi.stubEnv('NEXT_PUBLIC_VERCEL_ENV', 'production');
-    expect(isClockPreviewAllowed()).toBe(false);
   });
 });

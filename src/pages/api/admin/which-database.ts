@@ -18,6 +18,7 @@
  */
 
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { getDeployment, type DeployEnv } from '@/config/deployment';
 import { verifyAdminAccess } from '@/lib/admin/auth';
 
 interface DatabaseBinding {
@@ -37,10 +38,10 @@ interface DatabaseBinding {
     | 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY'
     | 'NEXT_PUBLIC_SUPABASE_ANON_KEY'
     | null;
-  /** 'production' | 'preview' | 'development', or null off Vercel. */
-  vercelEnv: string | null;
-  /** The deployment's own host, which a preview must use as its base URL. */
-  vercelUrl: string | null;
+  /** Null outside a hosted build. */
+  deployEnv: DeployEnv | null;
+  /** The deployment's own URL, which a preview must use as its base URL. */
+  deployUrl: string | null;
   /** What the app will actually build links and QR payloads with. */
   baseUrl: string | null;
   gitBranch: string | null;
@@ -73,6 +74,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   // at BUILD time, so what this reports is what the build was given — which is
   // precisely the thing in question.
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? null;
+  const deployment = getDeployment();
 
   const binding: DatabaseBinding = {
     supabaseProjectRef: projectRefFrom(supabaseUrl ?? undefined),
@@ -87,11 +89,11 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
       : process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
         ? 'NEXT_PUBLIC_SUPABASE_ANON_KEY'
         : null,
-    vercelEnv: process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV ?? null,
-    vercelUrl: process.env.NEXT_PUBLIC_VERCEL_URL ?? process.env.VERCEL_URL ?? null,
+    deployEnv: deployment.env,
+    deployUrl: deployment.url,
     baseUrl: process.env.NEXT_PUBLIC_BASE_URL ?? null,
-    gitBranch: process.env.VERCEL_GIT_COMMIT_REF ?? null,
-    gitCommitSha: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
+    gitBranch: deployment.gitBranch,
+    gitCommitSha: deployment.gitCommitSha?.slice(0, 7) ?? null,
   };
 
   // Never cached: the whole point is what THIS deployment is bound to.

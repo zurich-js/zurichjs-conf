@@ -1,10 +1,11 @@
 /**
  * API route for geo detection using external IP geolocation service
- * This replaces Vercel's unreliable geo detection with a direct IP lookup
+ * A direct IP lookup, because the host's own geo header proved unreliable on Vercel
  */
 
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { logger } from '@/lib/logger';
+import { getClientIp } from '@/lib/rate-limit';
 
 const log = logger.scope('Geo Detection');
 
@@ -14,32 +15,6 @@ const COOKIE_MAX_AGE = 60 * 60 * 24; // 24 hours
 interface GeoResponse {
   country: string | null;
   source: string;
-}
-
-/**
- * Get the client's real IP address from various headers
- */
-function getClientIP(req: NextApiRequest): string | null {
-  // Check various headers that might contain the real IP
-  const forwardedFor = req.headers['x-forwarded-for'];
-  if (forwardedFor) {
-    const ip = Array.isArray(forwardedFor) ? forwardedFor[0] : forwardedFor.split(',')[0];
-    return ip.trim();
-  }
-
-  const realIP = req.headers['x-real-ip'];
-  if (realIP) {
-    return Array.isArray(realIP) ? realIP[0] : realIP;
-  }
-
-  // Vercel-specific header
-  const vercelIP = req.headers['x-vercel-forwarded-for'];
-  if (vercelIP) {
-    const ip = Array.isArray(vercelIP) ? vercelIP[0] : vercelIP.split(',')[0];
-    return ip.trim();
-  }
-
-  return req.socket?.remoteAddress || null;
 }
 
 /**
@@ -127,20 +102,11 @@ export default async function handler(
     }
   }
 
-  // Log all relevant headers for debugging
-  log.info('Debug info', {
-    'x-forwarded-for': req.headers['x-forwarded-for'],
-    'x-real-ip': req.headers['x-real-ip'],
-    'x-vercel-forwarded-for': req.headers['x-vercel-forwarded-for'],
-    'x-vercel-ip-country': req.headers['x-vercel-ip-country'],
-    'socket.remoteAddress': req.socket?.remoteAddress,
-  });
-
   // Get the client's IP
-  const ip = getClientIP(req);
+  const ip = getClientIp(req);
   log.info('Resolved IP', { ip });
 
-  if (!ip || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
+  if (ip === 'unknown' || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('192.168.') || ip.startsWith('10.')) {
     log.info('Local/private IP detected, cannot determine country');
     return res.status(200).json({ country: null, source: 'local_ip' });
   }

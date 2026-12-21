@@ -59,7 +59,7 @@ export const VipUpgradeEmail: React.FC<VipUpgradeEmailProps> = ({
   stripePaymentUrl = null,
   bankTransferReference = null,
   bankTransferDueDate = null,
-  manageTicketUrl = 'https://zurichjs-conf.vercel.app/manage-order',
+  manageTicketUrl = 'https://conf.zurichjs.com/manage-order',
   supportEmail = 'hello@zurichjs.com',
 }) => {
   const preheader = upgradeStatus === 'completed'

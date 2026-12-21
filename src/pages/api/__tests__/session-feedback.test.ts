@@ -125,13 +125,13 @@ describe('POST /api/feedback/session', () => {
 
   it('honours a rehearsal instant outside production', async () => {
     vi.setSystemTime(new Date('2026-09-01T10:00:00.000Z'));
-    vi.stubEnv('VERCEL_ENV', 'preview');
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_ENV', 'preview');
     expect((await call({ ...validBody, previewAt: '2026-09-11T07:30:00Z' })).status).toBe(201);
   });
 
   it('ignores the rehearsal instant on production', async () => {
     vi.setSystemTime(new Date('2026-09-01T10:00:00.000Z'));
-    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_DEPLOY_ENV', 'production');
     const result = await call({ ...validBody, previewAt: '2026-09-11T07:30:00Z' });
     expect(result.status).toBe(403);
     expect(result.body.code).toBe('NOT_OPEN');

@@ -50,9 +50,9 @@ function loadLocalEnv(): void {
 }
 
 async function main(): Promise<void> {
-  const enabled = process.env.VERCEL === '1' || process.env.OG_GENERATE === '1';
+  const enabled = process.env.VERCEL === '1' || process.env.NETLIFY === 'true' || process.env.OG_GENERATE === '1';
   if (!enabled) {
-    console.log('[og:generate] Skipping (not a Vercel build). Set OG_GENERATE=1 to force.');
+    console.log('[og:generate] Skipping (not a hosted build). Set OG_GENERATE=1 to force.');
     return;
   }
 
